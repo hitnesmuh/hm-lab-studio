@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const navItems = [{ href: "/", label: "Beranda" }, ...site.nav];
 
@@ -64,20 +65,26 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden h-full items-center rounded-full bg-surface/80 px-3 backdrop-blur lg:flex">
+        <div className="hidden h-full items-center gap-5 rounded-full bg-surface/80 pl-5 pr-3 backdrop-blur lg:flex">
+          <ThemeToggle />
           <ButtonLink href="/contact">Diskusikan Proyek</ButtonLink>
         </div>
 
-        <button
-          type="button"
-          className="flex h-full items-center rounded-full bg-surface/80 px-5 text-sm uppercase tracking-[0.2em] backdrop-blur lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Tutup menu" : "Buka menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span aria-hidden="true">{open ? "Tutup" : "Menu"}</span>
-        </button>
+        <div className="flex h-full items-center gap-2 lg:hidden">
+          <div className="flex h-full items-center rounded-full bg-surface/80 px-3 backdrop-blur">
+            <ThemeToggle />
+          </div>
+          <button
+            type="button"
+            className="flex h-full items-center rounded-full bg-surface/80 px-5 text-sm uppercase tracking-[0.2em] backdrop-blur"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Tutup menu" : "Buka menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span aria-hidden="true">{open ? "Tutup" : "Menu"}</span>
+          </button>
+        </div>
       </div>
 
       {open && (

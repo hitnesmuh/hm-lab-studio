@@ -1,7 +1,20 @@
 @import "tailwindcss";
 
+/* Varian dark: tema yang dipilih (data-theme) menang; tanpa pilihan ikut sistem. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 /* Design tokens — HM Lab Studio (lihat dokumen Tahap 3) */
 :root {
+  color-scheme: light;
   --color-bg: #ffffff;
   --color-surface: #f5f5f4;
   --color-ink: #0a0e1a;
@@ -13,7 +26,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --color-bg: #0a0e1a;
     --color-surface: #141824;
     --color-ink: #ffffff;
@@ -23,6 +37,18 @@
     --color-danger: #f87171;
     --color-success: #4ade80;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0a0e1a;
+  --color-surface: #141824;
+  --color-ink: #ffffff;
+  --color-text-muted: #a1a1aa;
+  --color-border: #27272a;
+  --color-on-ink: #0a0e1a;
+  --color-danger: #f87171;
+  --color-success: #4ade80;
 }
 
 @theme inline {
