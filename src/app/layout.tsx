@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { Inter, Montserrat } from "next/font/google";
+import "./globals.css";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { JsonLd } from "@/components/json-ld";
+import { site } from "@/lib/site";
+
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["500", "600", "700"] });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: "HM Lab Studio — Studio UI/UX, Web & Mobile App",
+    template: "%s — HM Lab Studio",
+  },
+  description: site.description,
+  openGraph: { type: "website", locale: "id_ID", siteName: site.name },
+  twitter: { card: "summary_large_image" },
+  alternates: { canonical: "/" },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="id" className={`${inter.variable} ${montserrat.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: site.name,
+            url: site.url,
+            description: site.description,
+            slogan: site.tagline,
+          }}
+        />
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

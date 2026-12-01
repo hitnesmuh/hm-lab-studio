@@ -1,0 +1,50 @@
+import type { CaseStudy } from "@/lib/content/types";
+
+// [TBD] Ganti dengan data proyek nyata. Jangan isi metrik yang belum dikonfirmasi klien.
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: "proyek-satu",
+    title: "[TBD: Nama Proyek 1]",
+    client: "[TBD: Klien]",
+    industry: "[TBD: Industri]",
+    year: "[TBD]",
+    services: ["ui-ux-design", "web-app-development"],
+    summary: "[TBD: Satu kalimat hasil proyek]",
+    challenge: "[TBD: Masalah bisnis atau pengguna sebelum proyek, 80–120 kata]",
+    approach: "[TBD: Riset, keputusan desain, dan pilihan teknis, 120–200 kata]",
+    solution: "[TBD: Fitur utama, 100–150 kata]",
+    results: [
+      { label: "[TBD: Metrik]", value: "[TBD]" },
+      { label: "[TBD: Metrik]", value: "[TBD]" },
+    ],
+    stack: ["Next.js", "TypeScript"],
+  },
+  {
+    slug: "proyek-dua",
+    title: "[TBD: Nama Proyek 2]",
+    client: "[TBD: Klien]",
+    industry: "[TBD: Industri]",
+    year: "[TBD]",
+    services: ["website-development"],
+    summary: "[TBD: Satu kalimat hasil proyek]",
+    challenge: "[TBD]",
+    approach: "[TBD]",
+    solution: "[TBD]",
+    results: [{ label: "[TBD: Metrik]", value: "[TBD]" }],
+    stack: ["Next.js", "Tailwind CSS"],
+  },
+  {
+    slug: "proyek-tiga",
+    title: "[TBD: Nama Proyek 3]",
+    client: "[TBD: Klien]",
+    industry: "[TBD: Industri]",
+    year: "[TBD]",
+    services: ["mobile-development"],
+    summary: "[TBD: Satu kalimat hasil proyek]",
+    challenge: "[TBD]",
+    approach: "[TBD]",
+    solution: "[TBD]",
+    results: [{ label: "[TBD: Metrik]", value: "[TBD]" }],
+    stack: ["React Native"],
+  },
+];
