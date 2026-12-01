@@ -23,14 +23,14 @@ export function Footer() {
                 <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                   <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" strokeLinejoin="round" />
                 </svg>
-                {site.whatsapp}
+                <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{site.whatsapp}</a>
               </li>
               <li className="flex items-center gap-2">
                 <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                   <rect x="3" y="5" width="18" height="14" rx="2" />
                   <path d="m3 7 9 6 9-6" strokeLinejoin="round" />
                 </svg>
-                {site.email}
+                <a href={`mailto:${site.email}`} className="hover:underline">{site.email}</a>
               </li>
             </ul>
           </div>
