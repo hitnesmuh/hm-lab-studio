@@ -1,15 +1,17 @@
-# CLAUDE.md — HM Labs Studio Company Profile
+# CLAUDE.md — HM Lab Studio Company Profile
 
-Instruksi proyek untuk Claude pada pengembangan website **Company Profile HM Labs Studio**. Jika terdapat `AGENTS.md` di repositori, perlakukan dokumen ini sebagai panduan operasional yang sejalan dan melengkapi aturan tim sub-agent proyek.
+Instruksi proyek untuk Claude pada pengembangan website **Company Profile HM Lab Studio**. Jika terdapat `AGENTS.md` di repositori, perlakukan dokumen ini sebagai panduan operasional yang sejalan dan melengkapi aturan tim sub-agent proyek.
 
 ---
 
 ## 1. Ringkasan Proyek
 
-- **Proyek:** Website Company Profile — **HM Labs Studio**
+- **Proyek:** Website Company Profile — **HM Lab Studio**
 - **Karakter Brand:** Studio kreatif/teknologi yang modern, inovatif, kredibel, dan berorientasi pada kualitas visual serta performa.
 - **Halaman Standar:** `Home`, `About Us`, `Services/Capabilities`, `Portfolio/Case Studies`, dan `Contact/Inquiry` (serta `Blog/Insights` bila diaktifkan).
 - **Tujuan Utama:** Menyajikan profil, layanan, studi kasus, dan jalur _inquiry_ yang jelas bagi calon klien, mitra, dan talenta, sekaligus menjaga performa teknis, aksesibilitas, dan visibilitas SEO.
+- **Keputusan terkunci (2026-12-01):** Next.js 16 App Router + TypeScript, Tailwind v4 + CSS variables, Motion (Framer), konten file di `src/content/` lewat `src/lib/content/`, form via Server Action + Zod + Resend, hosting Vercel, Bahasa Indonesia. Layanan: UI/UX Design, Website Development, Web App Development, Mobile Development. Visual monokrom (ink `#0A0E1A`), Montserrat + Inter. Detail lengkap di `AGENTS.md`.
+- **Perintah:** `npm run dev` · `npm run build` · `npm run lint` · `npm test` (Vitest).
 
 ---
 
