@@ -7,18 +7,14 @@ import { site } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 
+const navItems = [{ href: "/", label: "Beranda" }, ...site.nav];
+
+const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -33,67 +29,76 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className={`sticky top-0 z-40 transition-colors duration-200 ${
-        scrolled ? "border-b border-line bg-bg/80 backdrop-blur" : "bg-bg"
-      }`}
-    >
+    <header className="sticky top-0 z-40 pt-4 md:pt-[22px]">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-bg focus:p-2">
         Lewati ke konten
       </a>
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 md:h-20 md:px-8">
-        <Link href="/" aria-label="HM Lab Studio, beranda">
+      <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-4 px-4 md:h-[70px] md:px-0 lg:px-0">
+        <Link
+          href="/"
+          aria-label="HM Lab Studio, beranda"
+          className="flex h-full items-center rounded-full bg-surface/80 px-5 backdrop-blur"
+        >
           <Logo />
         </Link>
 
-        <nav aria-label="Utama" className="hidden md:block">
-          <ul className="flex gap-10 text-xs uppercase tracking-[0.2em]">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={pathname.startsWith(item.href) ? "page" : undefined}
-                  className="hover:underline aria-[current=page]:underline underline-offset-4"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+        <nav aria-label="Utama" className="hidden h-full rounded-full bg-surface/80 px-5 backdrop-blur lg:block">
+          <ul className="flex h-full items-center gap-2">
+            {navItems.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center gap-2 px-2 py-2 text-sm transition-colors ${
+                      active ? "font-semibold text-ink" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {active && <span aria-hidden="true" className="size-2 rounded-full bg-ink" />}
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden h-full items-center rounded-full bg-surface/80 px-3 backdrop-blur lg:flex">
           <ButtonLink href="/contact">Diskusikan Proyek</ButtonLink>
         </div>
 
         <button
           type="button"
-          className="md:hidden p-2"
+          className="flex h-full items-center rounded-full bg-surface/80 px-5 text-sm uppercase tracking-[0.2em] backdrop-blur lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Tutup menu" : "Buka menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          <span aria-hidden="true" className="block text-sm uppercase tracking-[0.2em]">
-            {open ? "Tutup" : "Menu"}
-          </span>
+          <span aria-hidden="true">{open ? "Tutup" : "Menu"}</span>
         </button>
       </div>
 
       {open && (
-        <div id="mobile-menu" ref={menuRef} className="fixed inset-0 top-16 z-30 bg-bg px-4 py-8 md:hidden">
+        <div id="mobile-menu" ref={menuRef} className="fixed inset-0 top-20 z-30 bg-bg px-4 py-8 lg:hidden">
           <nav aria-label="Mobile">
             <ul className="flex flex-col gap-6">
-              {site.nav.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} onClick={() => setOpen(false)} className="display text-3xl font-bold">
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                    className="display text-3xl font-bold aria-[current=page]:underline"
+                  >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <ButtonLink href="/contact" onClick={() => setOpen(false)} className="mt-10 w-full">
+          <ButtonLink href="/contact" size="lg" onClick={() => setOpen(false)} className="mt-10 w-full">
             Diskusikan Proyek
           </ButtonLink>
         </div>

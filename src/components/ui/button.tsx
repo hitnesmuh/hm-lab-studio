@@ -1,35 +1,52 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "ghost";
+type Size = "md" | "lg";
 
 const styles: Record<Variant, string> = {
-  primary: "bg-ink text-on-ink hover:opacity-85",
-  secondary: "border border-ink text-ink hover:bg-ink hover:text-on-ink",
+  primary: "border-2 border-ink bg-ink text-on-ink hover:opacity-85",
+  secondary: "border-2 border-ink text-ink hover:bg-ink hover:text-on-ink",
+  ghost: "text-ink hover:underline underline-offset-4",
+};
+
+const sizes: Record<Size, string> = {
+  md: "px-5 py-3 text-sm font-medium",
+  lg: "px-6 py-4 text-base font-semibold md:text-lg",
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition duration-150 active:scale-[0.98] motion-reduce:active:scale-100 disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-full transition duration-150 active:scale-[0.98] motion-reduce:active:scale-100 disabled:opacity-60";
+
+export function Chevron({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export function ButtonLink({
   variant = "primary",
+  size = "md",
   arrow = true,
   className = "",
   children,
   ...props
-}: ComponentProps<typeof Link> & { variant?: Variant; arrow?: boolean }) {
+}: ComponentProps<typeof Link> & { variant?: Variant; size?: Size; arrow?: boolean }) {
   return (
-    <Link className={`${base} ${styles[variant]} ${className}`} {...props}>
+    <Link className={`${base} ${sizes[size]} ${styles[variant]} ${className}`} {...props}>
       {children}
-      {arrow && <span aria-hidden="true">→</span>}
+      {arrow && <Chevron className={size === "lg" ? "size-5" : "size-4"} />}
     </Link>
   );
 }
 
 export function Button({
   variant = "primary",
+  size = "md",
   className = "",
   ...props
-}: ComponentProps<"button"> & { variant?: Variant }) {
-  return <button className={`${base} ${styles[variant]} ${className}`} {...props} />;
+}: ComponentProps<"button"> & { variant?: Variant; size?: Size }) {
+  return <button className={`${base} ${sizes[size]} ${styles[variant]} ${className}`} {...props} />;
 }
