@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "@/components/logo";
 
 /** Badge bulat dengan teks melingkar. Berhenti berputar saat reduced motion (lihat globals.css). */
 export function RotatingBadge({ href = "/contact" }: { href?: string }) {
@@ -16,7 +17,7 @@ export function RotatingBadge({ href = "/contact" }: { href?: string }) {
           <textPath href="#badge-circle">LET&apos;S TALK · HM LAB STUDIO ·</textPath>
         </text>
       </svg>
-      <span aria-hidden="true" className="text-xl">★</span>
+      <LogoMark className="w-9 md:w-11" />
     </Link>
   );
 }

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { getServices } from "@/lib/content";
+import { Logo } from "@/components/logo";
 
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-line">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-16 md:grid-cols-4 md:px-8">
         <div>
-          <p className="display text-lg font-bold">HM Lab Studio</p>
+          <Logo />
           <p className="mt-3 text-sm text-muted">{site.tagline}</p>
         </div>
         <nav aria-label="Footer">

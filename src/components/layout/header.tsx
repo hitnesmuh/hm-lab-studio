@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/button";
+import { Logo } from "@/components/logo";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -41,8 +42,8 @@ export function Header() {
         Lewati ke konten
       </a>
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 md:h-20 md:px-8">
-        <Link href="/" className="display text-lg font-bold tracking-wider" aria-label="HM Lab Studio, beranda">
-          HM<span className="font-medium"> LAB</span>
+        <Link href="/" aria-label="HM Lab Studio, beranda">
+          <Logo />
         </Link>
 
         <nav aria-label="Utama" className="hidden md:block">

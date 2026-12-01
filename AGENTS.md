@@ -42,7 +42,7 @@ Panduan operasional tim sub-agent untuk website **Company Profile HM Lab Studio*
 | :-- | :-- | :-- | :-- |
 | **HM-PM** | `.claude/agents/pm.md` | Project Manager | Scope, WBS, milestone, risiko, status & rilis |
 | **HM-Copy** | `.claude/agents/copy-writer.md` | Copywriter | Messaging, tone of voice, copy per halaman, case study, microcopy |
-| **HM-UIUX** | `.claude/agents/uix-desginer.md` | UI/UX Designer | IA, user flow, wireframe, design tokens, spek interaksi |
+| **HM-UIUX** | `.claude/agents/uix-designer.md` | UI/UX Designer | IA, user flow, wireframe, design tokens, spek interaksi |
 | **HM-Graphic** | `.claude/agents/graphic-designer.md` | Graphic Designer | Asset inventory, logo/favicon, mockup, aturan ekspor & penamaan |
 | **HM-FE** | `.claude/agents/fe-dev.md` | Frontend Developer | Komponen, layout responsif, animasi, a11y, form state, metadata |
 | **HM-BE** | `.claude/agents/be-dev.md` | Back-End Developer | Skema konten, server action inquiry, keamanan, env, deployment |
