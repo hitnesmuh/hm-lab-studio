@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCaseStudiesByService, getService, getServices } from "@/lib/content";
-import { CaseStudyCard } from "@/components/cards";
+import { ButtonLink, PageHero, ProjectCard, TwoTone, container } from "@/components/page-sections";
 import { CtaBanner } from "@/components/cta-banner";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
@@ -35,37 +35,42 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
           areaServed: "ID",
         }}
       />
-      <section className="mx-auto max-w-[1200px] px-4 pt-12 md:px-8 md:pt-20">
-        <p className="eyebrow">Layanan</p>
-        <h1 className="display mt-4 text-[clamp(2rem,5.5vw,4.5rem)] font-bold">{s.seoTitle}</h1>
-        <p className="mt-8 max-w-2xl text-lg text-muted">{s.summary}</p>
-      </section>
+      <PageHero
+        title={s.seoTitle}
+        description={s.summary}
+        actions={
+          <>
+            <ButtonLink href="/contact" size="lg">Diskusikan Proyek Anda</ButtonLink>
+            <ButtonLink href="/works" size="lg" variant="ghost">Lihat Karya</ButtonLink>
+          </>
+        }
+      />
 
-      <div className="mx-auto mt-20 grid max-w-[1200px] gap-12 px-4 md:grid-cols-3 md:px-8">
-        <section aria-labelledby="masalah">
-          <h2 id="masalah" className="text-xl font-semibold">Masalah yang kami selesaikan</h2>
-          <p className="mt-3 text-muted">{s.problem}</p>
-        </section>
-        <section aria-labelledby="lingkup">
-          <h2 id="lingkup" className="text-xl font-semibold">Lingkup</h2>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-muted">{s.scope.map((x) => <li key={x}>{x}</li>)}</ul>
-        </section>
-        <section aria-labelledby="deliverable">
-          <h2 id="deliverable" className="text-xl font-semibold">Deliverable</h2>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-muted">{s.deliverables.map((x) => <li key={x}>{x}</li>)}</ul>
-        </section>
+      <div className={`${container} mt-16 grid gap-5 md:mt-[120px] md:grid-cols-3`}>
+        {[
+          { id: "masalah", title: "Masalah yang kami selesaikan", body: <p>{s.problem}</p> },
+          { id: "lingkup", title: "Lingkup", body: <ul className="list-disc space-y-1 pl-5">{s.scope.map((x) => <li key={x}>{x}</li>)}</ul> },
+          { id: "deliverable", title: "Deliverable", body: <ul className="list-disc space-y-1 pl-5">{s.deliverables.map((x) => <li key={x}>{x}</li>)}</ul> },
+        ].map((b) => (
+          <section key={b.id} aria-labelledby={b.id} className="rounded-[20px] bg-surface p-6">
+            <h2 id={b.id} className="text-lg font-semibold">{b.title}</h2>
+            <div className="mt-3 text-muted">{b.body}</div>
+          </section>
+        ))}
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="terkait" className="mx-auto mt-24 max-w-[1200px] px-4 md:px-8">
-          <h2 id="terkait" className="display text-3xl font-bold">Case study terkait</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-2">
-            {related.map((c) => <CaseStudyCard key={c.slug} study={c} />)}
+        <section aria-labelledby="terkait" className={`${container} mt-24 md:mt-[120px]`}>
+          <h2 id="terkait" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+            <TwoTone title="Karya" accent="Terkait" />
+          </h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {related.map((c) => <ProjectCard key={c.slug} study={c} />)}
           </div>
         </section>
       )}
 
-      <div className="mt-24">
+      <div className="mt-24 md:mt-[120px]">
         <CtaBanner title={`Butuh ${s.name}? Diskusikan dengan kami.`} />
       </div>
     </>

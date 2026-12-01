@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCaseStudies, getCaseStudy, getService } from "@/lib/content";
 import { CtaBanner } from "@/components/cta-banner";
+import { ButtonLink, TwoTone, container } from "@/components/page-sections";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 
@@ -43,54 +44,94 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
           creator: { "@type": "Organization", name: site.name, url: site.url },
         }}
       />
-      <header className="mx-auto max-w-[1200px] px-4 pt-12 md:px-8 md:pt-20">
-        <Link href="/works" className="eyebrow hover:underline">← Semua karya</Link>
-        <h1 className="display mt-4 text-[clamp(2.25rem,6vw,4.5rem)] font-bold">{c.title}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted">{c.summary}</p>
-        <div className="mt-10 grid aspect-[16/9] place-items-center rounded-[var(--radius-card)] bg-surface text-sm text-muted">
-          [TBD: cover 2400×1350]
+      <header className={`${container} pt-4`}>
+        <div className="flex flex-col gap-10 rounded-[20px] bg-surface p-6 md:flex-row md:items-center md:p-10">
+          <div className="flex-1">
+            <Link href="/works" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink hover:underline">
+              ← Semua karya
+            </Link>
+            <h1 className="display mt-4 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.5]">
+              <TwoTone title={c.title} accent={`oleh ${c.client}`} />
+            </h1>
+            <p className="mt-2 text-muted md:text-lg">{c.summary}</p>
+            <div className="mt-8">
+              <ButtonLink href="#ringkasan">Lihat Detail</ButtonLink>
+            </div>
+          </div>
+          <div className="grid aspect-[4/3] w-full place-items-center rounded-[16px] bg-line p-4 text-center text-sm text-muted md:w-[520px]">
+            [TBD: mockup layar proyek]
+          </div>
         </div>
       </header>
 
-      <div className="mx-auto mt-16 grid max-w-[1200px] gap-12 px-4 md:grid-cols-12 md:px-8">
-        <aside className="md:col-span-4">
-          <dl className="grid grid-cols-2 gap-6 text-sm md:grid-cols-1">
+      <div className={`${container} mt-16 space-y-16 md:mt-[120px] md:space-y-20`}>
+        <section aria-labelledby="ringkasan" id="ringkasan" className="scroll-mt-28">
+          <h2 id="ringkasan-judul" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+            <TwoTone title="Ringkasan" accent="Proyek" />
+          </h2>
+          <dl className="mt-6 grid grid-cols-2 gap-5 md:grid-cols-4">
             {[
               ["Klien", c.client],
               ["Industri", c.industry],
               ["Tahun", c.year],
               ["Layanan", c.services.map((s) => getService(s)?.name).join(", ")],
-              ["Teknologi", c.stack.join(", ")],
             ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="eyebrow">{k}</dt>
-                <dd className="mt-1">{v}</dd>
+              <div key={k} className="rounded-[20px] bg-surface px-6 py-5">
+                <dt className="text-sm text-muted">{k}</dt>
+                <dd className="mt-1 font-semibold">{v}</dd>
               </div>
             ))}
           </dl>
-        </aside>
-        <div className="space-y-12 md:col-span-8">
-          {sections.map((s) => (
-            <section key={s.id} aria-labelledby={s.id}>
-              <h2 id={s.id} className="display text-2xl font-bold">{s.title}</h2>
-              <p className="mt-4 text-muted">{s.body}</p>
-            </section>
-          ))}
-          <section aria-labelledby="hasil">
-            <h2 id="hasil" className="display text-2xl font-bold">Hasil</h2>
-            <dl className="mt-6 grid gap-6 sm:grid-cols-3">
-              {c.results.map((r, i) => (
-                <div key={i} className="rounded-2xl bg-surface p-6">
-                  <dd className="display text-3xl font-bold">{r.value}</dd>
-                  <dt className="mt-2 text-sm text-muted">{r.label}</dt>
+        </section>
+
+        {sections.map((s) => (
+          <section key={s.id} aria-labelledby={s.id}>
+            <h2 id={s.id} className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">{s.title}</h2>
+            <p className="mt-2 max-w-4xl text-muted md:text-lg">{s.body}</p>
+          </section>
+        ))}
+
+        <section aria-labelledby="tampilan">
+          <h2 id="tampilan" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+            <TwoTone title="Tampilan" accent="Desain" />
+          </h2>
+          <div className="mt-6 rounded-[20px] bg-surface p-6 md:p-10">
+            <p className="text-lg font-semibold">[TBD: nama modul]</p>
+            <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+              {[1, 2, 3, 4].map((n) => (
+                <div key={n} className="grid aspect-[9/19] place-items-center rounded-[16px] bg-line p-2 text-center text-xs text-muted">
+                  [TBD: layar {n}]
                 </div>
               ))}
-            </dl>
-          </section>
-        </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="stack">
+          <h2 id="stack" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+            <TwoTone title="Tech" accent="Stack" />
+          </h2>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {c.stack.map((t) => (
+              <li key={t} className="rounded-full bg-surface px-4 py-2 text-xs font-medium">{t}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="hasil">
+          <h2 id="hasil" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">Hasil</h2>
+          <dl className="mt-6 grid gap-5 sm:grid-cols-3">
+            {c.results.map((r, i) => (
+              <div key={i} className="flex flex-col-reverse rounded-[20px] bg-surface p-6">
+                <dt className="mt-2 text-sm text-muted">{r.label}</dt>
+                <dd className="display text-3xl font-bold">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
 
-      <div className="mt-24">
+      <div className="mt-24 md:mt-[120px]">
         <CtaBanner title="Punya proyek serupa? Diskusikan dengan kami." />
       </div>
     </article>

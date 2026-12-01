@@ -4,7 +4,8 @@ import { ButtonLink, Chevron } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { LogoMark } from "@/components/logo";
-import { getService, type CaseStudy, type Service } from "@/lib/content";
+import type { CaseStudy, Service } from "@/lib/content";
+import { ProjectCard } from "@/components/page-sections";
 import { tools } from "@/content/tools";
 import heroWaves from "../../../public/images/home/hero-waves.png";
 import servicesImage from "../../../public/images/home/services.jpg";
@@ -72,26 +73,6 @@ export function HomeAbout() {
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function ProjectCard({ study }: { study: CaseStudy }) {
-  const category = study.services.map((s) => getService(s)?.name).join(" · ");
-  return (
-    <Link
-      href={`/works/${study.slug}`}
-      className="group flex flex-col gap-4 rounded-[24px] bg-surface pb-4 transition duration-250 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
-    >
-      <div className="grid h-[260px] place-items-center overflow-hidden rounded-t-[16px] bg-line text-sm text-muted">
-        <span className="transition duration-250 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
-          [TBD: cover {study.slug}]
-        </span>
-      </div>
-      <div className="flex min-w-0 flex-col gap-0.5 px-4">
-        <p className="text-sm text-muted">{category}</p>
-        <h3 className="truncate text-xl font-bold">{study.title}</h3>
-      </div>
-    </Link>
   );
 }
 

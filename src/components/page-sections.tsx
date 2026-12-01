@@ -1,0 +1,197 @@
+import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ButtonLink, Chevron } from "@/components/ui/button";
+import { getService, type CaseStudy } from "@/lib/content";
+import heroWaves from "../../public/images/home/hero-waves.png";
+import worksBanner from "../../public/images/pages/works-banner.png";
+
+export const container = "mx-auto max-w-[1240px] px-4 md:px-0";
+
+/** Judul dua nada: kata aksen memakai warna muted dari palet (pengganti hijau Figma). */
+export function TwoTone({ title, accent }: { title: string; accent?: string }) {
+  return (
+    <>
+      {title}
+      {accent && <span className="text-muted"> {accent}</span>}
+    </>
+  );
+}
+
+/** Hero kartu kaca (Figma: Hero Banner di Home, About, Service). */
+export function PageHero({
+  title,
+  accent,
+  description,
+  actions,
+  children,
+}: {
+  title: string;
+  accent?: string;
+  description: string;
+  actions?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <section className={`relative overflow-hidden pt-4 ${children ? "pb-[110px] md:pb-[134px]" : "pb-4"}`}>
+      <Image
+        src={heroWaves}
+        alt=""
+        priority
+        className="pointer-events-none absolute left-1/2 top-1/2 h-auto w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-60 mix-blend-difference dark:mix-blend-screen"
+      />
+      <div className={container}>
+        <div
+          className={`relative rounded-[24px] border border-line bg-surface/60 px-4 pt-14 backdrop-blur-[10px] md:rounded-[40px] md:px-16 md:pt-24 ${
+            children ? "" : "pb-14 md:min-h-[600px] md:pb-24 md:pt-[180px]"
+          }`}
+        >
+          <div className="text-center">
+            <h1 className="display text-[clamp(2.25rem,5.5vw,4.5rem)] font-bold leading-[1.15] md:leading-[1.45]">
+              <TwoTone title={title} accent={accent} />
+            </h1>
+            <p className="mx-auto mt-2 max-w-3xl text-muted md:text-lg">{description}</p>
+          </div>
+          {actions && <div className="mt-10 flex flex-wrap items-center justify-center gap-2 md:mt-12">{actions}</div>}
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Bingkai perangkat yang menjorok keluar dari kartu hero. */
+export function DeviceMockup({ label }: { label: string }) {
+  return (
+    <div className="relative mx-auto -mb-[110px] mt-12 aspect-[901/504] w-full max-w-[901px] md:-mb-[134px] md:mt-14">
+      {/* Bezel selalu gelap (ink #0A0E1A dari palet) di kedua tema. */}
+      <div className="grid size-full place-items-center rounded-t-[20px] border-[8px] border-b-0 border-[#0A0E1A] bg-bg text-center text-sm text-muted ring-1 ring-line md:rounded-t-[28px] md:border-[12px]">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+/** Banner judul halaman 400px (Figma: CTA Section di Projects & Contact). */
+export function PageBanner({
+  title,
+  accent,
+  description,
+  image,
+}: {
+  title: string;
+  accent?: string;
+  description: string;
+  image?: StaticImageData;
+}) {
+  return (
+    <section className={`${container} pt-4`}>
+      <div className="relative grid min-h-[280px] place-items-center overflow-hidden rounded-[20px] bg-surface px-4 py-16 md:min-h-[400px] md:px-[100px]">
+        {image ? (
+          <>
+            <Image src={image} alt="" priority fill sizes="1240px" className="object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 bg-[#0A0E1A]/40" />
+          </>
+        ) : (
+          <Image
+            src={worksBanner}
+            alt=""
+            priority
+            className="pointer-events-none absolute left-1/2 top-[-130px] h-auto w-[1240px] max-w-none -translate-x-1/2 mix-blend-difference dark:mix-blend-screen"
+          />
+        )}
+        <div className={`relative text-center ${image ? "text-[#FFFFFF]" : ""}`}>
+          <h1 className="display text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.5]">
+            {title}
+            {accent && <span className={image ? "text-[#FFFFFF]/70" : "text-muted"}> {accent}</span>}
+          </h1>
+          <p className={`mx-auto mt-2 max-w-3xl md:text-lg ${image ? "text-[#FFFFFF]/80" : "text-muted"}`}>{description}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Blok gambar + teks berselang-seling (Figma: blok layanan di halaman Service). */
+export function FeatureSplit({
+  id,
+  title,
+  accent,
+  intro,
+  bullets,
+  image,
+  imageAlt = "",
+  placeholder,
+  reverse = false,
+  actions,
+}: {
+  id?: string;
+  title: string;
+  accent?: string;
+  intro: string;
+  bullets?: string[];
+  image?: StaticImageData;
+  imageAlt?: string;
+  placeholder?: string;
+  reverse?: boolean;
+  actions?: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className={container}>
+      <div className={`flex flex-col gap-8 md:items-center md:gap-10 ${reverse ? "md:flex-row-reverse md:justify-between" : "md:flex-row"}`}>
+        <div className="relative h-[260px] w-full shrink-0 overflow-hidden rounded-[20px] border border-line bg-surface md:h-[400px] md:w-[521px]">
+          {image ? (
+            <Image src={image} alt={imageAlt} fill sizes="(min-width: 768px) 521px, 100vw" className="object-cover" />
+          ) : (
+            <div className="grid size-full place-items-center p-4 text-center text-sm text-muted">{placeholder}</div>
+          )}
+        </div>
+        <div className="max-w-[653px]">
+          <h2 id={id} className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+            <TwoTone title={title} accent={accent} />
+          </h2>
+          <p className="mt-2 text-muted md:text-lg">{intro}</p>
+          {bullets && (
+            <ul className="mt-1 list-disc space-y-0.5 pl-7 text-muted md:text-lg">
+              {bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          )}
+          {actions && <div className="mt-10 flex flex-wrap gap-2 md:mt-12">{actions}</div>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Kartu proyek (Figma: Project Item Container). */
+export function ProjectCard({ study }: { study: CaseStudy }) {
+  const category = study.services.map((s) => getService(s)?.name).join(" · ");
+  return (
+    <Link
+      href={`/works/${study.slug}`}
+      className="group flex h-full flex-col gap-4 rounded-[24px] bg-surface pb-4 transition duration-250 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+    >
+      <div className="grid h-[260px] place-items-center overflow-hidden rounded-t-[16px] bg-line text-sm text-muted">
+        <span className="transition duration-250 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
+          [TBD: cover {study.slug}]
+        </span>
+      </div>
+      <div className="flex min-w-0 flex-col gap-0.5 px-4">
+        <p className="text-sm text-muted">{category}</p>
+        <h3 className="truncate text-xl font-bold">{study.title}</h3>
+      </div>
+    </Link>
+  );
+}
+
+export function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold hover:underline">
+      {children} <Chevron className="size-4" />
+    </Link>
+  );
+}
+
+export { ButtonLink };
