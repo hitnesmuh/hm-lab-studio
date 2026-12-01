@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "id_ID", siteName: site.name },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
+  robots: site.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
