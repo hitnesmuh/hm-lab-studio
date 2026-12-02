@@ -30,7 +30,7 @@ Panduan operasional tim sub-agent untuk website **Company Profile HM Lab Studio*
 | :-- | :-- |
 | Framework | Next.js 16 App Router + TypeScript (`src/`) |
 | Styling | Tailwind CSS v4 + CSS variables sebagai design tokens |
-| Animasi | Framer Motion, wajib mendukung `prefers-reduced-motion` |
+| Animasi | CSS murni + IntersectionObserver (`Reveal`); Motion dilepas 2026-12-03 untuk memangkas JS. Wajib mendukung `prefers-reduced-motion` |
 | Konten | File MDX/JSON di repo, diakses lewat lapisan `src/lib/content/` agar siap dipindah ke headless CMS |
 | Form inquiry | Server Action + validasi Zod, honeypot, rate limit per IP, notifikasi email via Resend |
 | Hosting | Vercel |

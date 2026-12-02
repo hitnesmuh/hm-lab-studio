@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import type { CaseStudy, ProjectCategory } from "@/lib/content/types";
 import { ProjectCard } from "@/components/page-sections";
@@ -14,7 +13,6 @@ export function WorksGrid({
 }) {
   const [active, setActive] = useState<ProjectCategory | "all">("all");
   const [query, setQuery] = useState("");
-  const reduce = useReducedMotion();
   const q = query.trim().toLowerCase();
   const shown = studies.filter(
     (s) =>
@@ -55,22 +53,14 @@ export function WorksGrid({
       </div>
 
       <p className="sr-only" aria-live="polite">{shown.length} proyek ditampilkan</p>
-      <motion.ul layout={!reduce} className="mt-6 grid gap-5 md:grid-cols-3">
-        <AnimatePresence initial={false}>
-          {shown.map((s) => (
-            <motion.li
-              key={s.slug}
-              layout={!reduce}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduce ? 0 : 0.3 }}
-            >
-              <ProjectCard study={s} />
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </motion.ul>
+      {/* key = filter aktif: grid dipasang ulang, kartu fade-in lewat CSS (.fade-in). */}
+      <ul key={`${active}|${q}`} className="mt-6 grid gap-5 md:grid-cols-3">
+        {shown.map((s) => (
+          <li key={s.slug} className="fade-in">
+            <ProjectCard study={s} />
+          </li>
+        ))}
+      </ul>
       {shown.length === 0 && <p className="mt-10 text-muted">Tidak ada proyek yang cocok.</p>}
     </>
   );

@@ -107,3 +107,39 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Reveal saat scroll (komponen Reveal). Hanya disembunyikan bila JS aktif. */
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+  }
+  [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Kartu hasil filter Karya. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transform: none !important;
+    transition-duration: 0.15s !important;
+    transition-delay: 0s !important;
+  }
+  .fade-in {
+    animation: none;
+  }
+}
