@@ -98,5 +98,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Tempat Penjualan (Kasir)",
     client: "Tantri",
     categories: ["Aplikasi Seluler", "Aplikasi Situs Web"],
+    // Ilustrasi cover dibuat HM Lab dengan referensi visual tantri.id (bukan tangkapan layar produk).
+    cover: cover("kasir-tantri"),
   }),
 ];
