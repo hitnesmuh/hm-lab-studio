@@ -10,7 +10,7 @@ import compositionDark from "../../../public/images/about/about-visimisi-brand-c
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
-  description: "Kenali tim, nilai, dan cara kerja HM Lab Studio dalam merancang dan membangun produk digital.",
+  description: "Kenali latar belakang, visi, nilai, dan cara kerja HM Lab Studio dalam merancang dan membangun produk digital.",
   alternates: { canonical: "/about" },
 };
 
@@ -56,8 +56,8 @@ export default function AboutPage() {
         description="Di HM Lab Studio, kami memadukan desain, teknologi, dan kolaborasi untuk membangun produk digital yang berarti."
         actions={
           <>
-            <ButtonLink href="#tim" size="lg">Temui Tim</ButtonLink>
-            <ButtonLink href="#nilai" size="lg" variant="ghost">Nilai-Nilai Kami</ButtonLink>
+            <ButtonLink href="#nilai" size="lg">Nilai-Nilai Kami</ButtonLink>
+            <ButtonLink href="/works" size="lg" variant="ghost">Lihat Karya</ButtonLink>
           </>
         }
       >
@@ -150,24 +150,6 @@ export default function AboutPage() {
                 <h3 className="font-semibold">{v.name}</h3>
                 <p className="mt-1 text-sm text-muted">{v.text}</p>
               </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="tim" id="tim" className={`${container} mt-24 scroll-mt-28 md:mt-[120px]`}>
-        <div className="text-center">
-          <h2 className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
-            <TwoTone title="Kenalkan" accent="Tim Kami" />
-          </h2>
-          <p className="mt-2 text-muted md:text-lg">Desainer dan engineer yang bekerja dalam satu tim dari awal sampai rilis.</p>
-        </div>
-        <ul className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-4">
-          {[1, 2, 3, 4].map((n) => (
-            <li key={n}>
-              <div className="grid aspect-square place-items-center rounded-[16px] bg-surface text-sm text-muted">[TBD: foto 1:1]</div>
-              <p className="mt-3 font-bold">[TBD: Nama]</p>
-              <p className="text-sm text-muted">[TBD: Peran]</p>
             </li>
           ))}
         </ul>
