@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { CtaBanner } from "@/components/cta-banner";
 import { ButtonLink, FeatureSplit, PageHero, container } from "@/components/page-sections";
 import { Chevron } from "@/components/ui/button";
+import { JsonLd } from "@/components/json-ld";
+import { servicesFaq } from "@/content/faq";
 import { getServices } from "@/lib/content";
 import uiuxImage from "../../../public/images/home/services.jpg";
 
@@ -59,19 +61,37 @@ export default function ServicesPage() {
       </div>
 
       <section aria-labelledby="faq" className={`${container} mt-24 md:mt-[120px]`}>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: servicesFaq.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: [...f.answer, ...(f.bullets ?? [])].join(" ") },
+            })),
+          }}
+        />
         <h2 id="faq" className="display text-3xl font-bold md:text-5xl">FAQ</h2>
         <div className="mt-8 flex flex-col gap-4">
-          {[
-            ["Berapa lama satu proyek?", "[TBD: kisaran durasi per jenis proyek]"],
-            ["Berapa kisaran biayanya?", "[TBD: kisaran biaya]"],
-            ["Apakah ada dukungan setelah rilis?", "[TBD: paket dukungan pasca-rilis]"],
-          ].map(([q, a]) => (
-            <details key={q} name="faq" className="group rounded-[20px] bg-surface px-6 py-5">
+          {servicesFaq.map((f) => (
+            <details key={f.question} name="faq" className="group rounded-[20px] bg-surface px-6 py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {q}
-                <Chevron className="size-5 rotate-90 transition-transform duration-200 group-open:-rotate-90 motion-reduce:transition-none" />
+                {f.question}
+                <Chevron className="size-5 shrink-0 rotate-90 transition-transform duration-200 group-open:-rotate-90 motion-reduce:transition-none" />
               </summary>
-              <p className="mt-2 text-sm text-muted">{a}</p>
+              <div className="mt-3 max-w-4xl space-y-2 text-sm text-muted md:text-base">
+                {f.answer.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                {f.bullets && (
+                  <ul className="list-disc space-y-1 pl-5">
+                    {f.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </details>
           ))}
         </div>

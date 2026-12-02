@@ -10,6 +10,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
+const missions = [
+  {
+    title: "Menghadirkan Produk Digital yang Fungsional & Berkelanjutan",
+    text: "Merancang dan membangun antarmuka, sistem, serta pengalaman digital yang intuitif, responsif, dan terukur untuk menjawab tantangan bisnis nyata.",
+  },
+  {
+    title: "Menjaga Kualitas Desain & Standar Teknis",
+    text: "Menggabungkan estetika visual yang bersih dan konsisten dengan praktik pengembangan modern, performa yang optimal, serta fondasi keamanan dan aksesibilitas yang kuat.",
+  },
+  {
+    title: "Membangun Kolaborasi yang Transparan & Adaptif",
+    text: "Bekerja sebagai mitra strategis yang komunikatif, iteratif, dan terstruktur dari tahap perancangan hingga peluncuran agar setiap keputusan selaras dengan tujuan pengguna dan bisnis.",
+  },
+];
+
 const values = [
   {
     name: "Craft",
@@ -56,7 +71,16 @@ export default function AboutPage() {
             <h2 id="latar-belakang" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
               <TwoTone title="Latar Belakang" accent="Studio" />
             </h2>
-            <p className="mt-2 text-muted md:text-lg">[TBD: tahun berdiri, latar belakang pendiri, dan perjalanan studio]</p>
+            <p className="mt-2 text-muted md:text-lg">
+              Berdiri sejak 03 Mei 2020, HM Lab Studio lahir dari dorongan untuk menjembatani ketelitian rekayasa
+              teknologi dan ketajaman desain visual dalam satu alur kerja yang terarah. Banyak bisnis dan tim produk
+              membutuhkan kehadiran digital yang tidak hanya menarik secara estetika, tetapi juga kokoh secara struktur,
+              mudah diakses, dan mampu tumbuh mengikuti kebutuhan operasional.
+            </p>
+            <p className="mt-4 text-muted md:text-lg">
+              Melalui pendekatan kolaboratif dan eksperimental yang rapi, HM Lab Studio membantu menerjemahkan ide serta
+              kompleksitas proses menjadi solusi digital yang fungsional, jelas, dan berdampak nyata.
+            </p>
           </Reveal>
         </div>
       </section>
@@ -67,12 +91,21 @@ export default function AboutPage() {
             <h2 id="visi-misi" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
               <TwoTone title="Visi &" accent="Misi" />
             </h2>
-            <p className="mt-2 text-muted md:text-lg">[TBD: pernyataan visi]</p>
-            <ul className="mt-1 list-disc space-y-0.5 pl-7 text-muted md:text-lg">
-              <li>[TBD: misi 1]</li>
-              <li>[TBD: misi 2]</li>
-              <li>[TBD: misi 3]</li>
-            </ul>
+            <p className="mt-2 text-muted md:text-lg">
+              Menjadi studio kreatif dan teknologi pilihan yang menghadirkan solusi digital berstandar tinggi—memadukan
+              desain presisi, rekayasa andal, dan pengalaman pengguna yang bermakna bagi pertumbuhan jangka panjang klien.
+            </p>
+            <ol className="mt-6 space-y-4">
+              {missions.map((m, i) => (
+                <li key={m.title} className="flex gap-4">
+                  <span className="display text-sm font-bold text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="font-semibold">{m.title}</h3>
+                    <p className="mt-1 text-muted">{m.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
           <div className="grid aspect-square w-full max-w-[480px] place-items-center rounded-[20px] border border-line bg-surface p-4 text-center text-sm text-muted">
             [TBD: visual studio / tim]

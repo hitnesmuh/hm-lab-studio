@@ -40,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             url: site.url,
             description: site.description,
             slogan: site.tagline,
+            foundingDate: "2020-05-03",
             email: site.email,
             telephone: "+6285111587733",
             address: { "@type": "PostalAddress", addressLocality: "Bandung", addressCountry: "ID" },
