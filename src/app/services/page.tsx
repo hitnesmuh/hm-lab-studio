@@ -5,12 +5,39 @@ import { Chevron } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
 import { servicesFaq } from "@/content/faq";
 import { getServices } from "@/lib/content";
+import type { StaticImageData } from "next/image";
 import uiuxImage from "../../../public/images/home/services.jpg";
+import websiteLight from "../../../public/images/services/services-website-illustration-light-1042x800.svg";
+import websiteDark from "../../../public/images/services/services-website-illustration-dark-1042x800.svg";
+import webappLight from "../../../public/images/services/services-webapp-illustration-light-1042x800.svg";
+import webappDark from "../../../public/images/services/services-webapp-illustration-dark-1042x800.svg";
+import mobileLight from "../../../public/images/services/services-mobile-illustration-light-1042x800.svg";
+import mobileDark from "../../../public/images/services/services-mobile-illustration-dark-1042x800.svg";
 
 export const metadata: Metadata = {
   title: "Layanan UI/UX, Website, Web App & Mobile",
   description: "Empat layanan inti dari riset UX sampai rilis aplikasi. Pilih layanan yang sesuai kebutuhan bisnis Anda.",
   alternates: { canonical: "/services" },
+};
+
+/** Visual per layanan (kunci = slug). */
+const serviceVisuals: Record<string, { image: StaticImageData; imageDark?: StaticImageData; alt: string }> = {
+  "ui-ux-design": { image: uiuxImage, alt: "Tim merancang wireframe di atas kertas" },
+  "website-development": {
+    image: websiteLight,
+    imageDark: websiteDark,
+    alt: "Ilustrasi jendela browser berisi tata letak halaman website: navigasi, hero, dan kartu fitur",
+  },
+  "web-app-development": {
+    image: webappLight,
+    imageDark: webappDark,
+    alt: "Ilustrasi dashboard web app dengan kartu ringkasan, grafik garis, grafik batang, dan tabel data",
+  },
+  "mobile-development": {
+    image: mobileLight,
+    imageDark: mobileDark,
+    alt: "Ilustrasi tiga layar aplikasi mobile: beranda, detail, dan statistik",
+  },
 };
 
 const splitName = (name: string) => {
@@ -44,8 +71,9 @@ export default function ServicesPage() {
                 accent={accent}
                 intro={s.problem}
                 bullets={s.scope}
-                image={i === 0 ? uiuxImage : undefined}
-                imageAlt={i === 0 ? "Tim merancang wireframe di atas kertas" : ""}
+                image={serviceVisuals[s.slug]?.image}
+                imageDark={serviceVisuals[s.slug]?.imageDark}
+                imageAlt={serviceVisuals[s.slug]?.alt}
                 placeholder={`[TBD: foto ${s.name}]`}
                 reverse={i % 2 === 1}
                 actions={

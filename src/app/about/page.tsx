@@ -3,6 +3,10 @@ import { CtaBanner } from "@/components/cta-banner";
 import { LogoMark } from "@/components/logo";
 import { ButtonLink, DeviceMockup, PageHero, TwoTone, container } from "@/components/page-sections";
 import { Reveal } from "@/components/ui/reveal";
+import Image from "next/image";
+import splashWaves from "../../../public/images/about/about-hero-screen-brand-waves-1802x1008.svg";
+import compositionLight from "../../../public/images/about/about-visimisi-brand-composition-light-960x960.svg";
+import compositionDark from "../../../public/images/about/about-visimisi-brand-composition-dark-960x960.svg";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
@@ -57,7 +61,20 @@ export default function AboutPage() {
           </>
         }
       >
-        <DeviceMockup label="[TBD: mockup perangkat dengan identitas HM Lab]" />
+        <DeviceMockup>
+          {/* Layar splash identitas: selalu gelap (ink) di kedua tema, seperti bezel. */}
+          <div
+            role="img"
+            aria-label="Layar splash identitas HM Lab Studio: monogram HM dan wordmark"
+            className="absolute inset-0 grid place-items-center bg-[#0A0E1A] text-[#FFFFFF]"
+          >
+            <Image src={splashWaves} alt="" fill priority sizes="(min-width: 901px) 877px, 100vw" className="object-cover" />
+            <div className="relative flex flex-col items-center gap-3 md:gap-6">
+              <LogoMark className="h-auto w-[30vw] max-w-[220px]" />
+              <span className="pl-[0.3em] text-xs font-semibold uppercase tracking-[0.3em] md:text-lg">HM Lab Studio</span>
+            </div>
+          </div>
+        </DeviceMockup>
       </PageHero>
 
       <section aria-labelledby="latar-belakang" className={`${container} mt-16 md:mt-[120px]`}>
@@ -107,8 +124,9 @@ export default function AboutPage() {
               ))}
             </ol>
           </div>
-          <div className="grid aspect-square w-full max-w-[480px] place-items-center rounded-[20px] border border-line bg-surface p-4 text-center text-sm text-muted">
-            [TBD: visual studio / tim]
+          <div className="relative aspect-square w-full max-w-[480px] overflow-hidden rounded-[20px] border border-line bg-surface">
+            <Image src={compositionLight} alt="" fill sizes="(min-width: 768px) 480px, 100vw" className="object-cover dark:hidden" />
+            <Image src={compositionDark} alt="" fill sizes="(min-width: 768px) 480px, 100vw" className="hidden object-cover dark:block" />
           </div>
         </div>
       </section>

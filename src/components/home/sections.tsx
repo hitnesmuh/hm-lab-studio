@@ -5,10 +5,12 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { LogoMark } from "@/components/logo";
 import type { CaseStudy, Service } from "@/lib/content";
-import { ProjectCard } from "@/components/page-sections";
+import { DeviceMockup, ProjectCard } from "@/components/page-sections";
 import { tools } from "@/content/tools";
 import heroWaves from "../../../public/images/home/hero-waves.png";
 import servicesImage from "../../../public/images/home/services.jpg";
+import heroScreenLight from "../../../public/images/home/home-hero-screen-services-light-1802x1008.webp";
+import heroScreenDark from "../../../public/images/home/home-hero-screen-services-dark-1802x1008.webp";
 
 const container = "mx-auto max-w-[1240px] px-4 md:px-0";
 
@@ -36,12 +38,12 @@ export function HomeHero() {
             <ButtonLink href="/contact" size="lg">Mulai Proyek Anda</ButtonLink>
             <ButtonLink href="/works" size="lg" variant="ghost">Lihat Karya Kami</ButtonLink>
           </div>
-          <div className="relative mx-auto -mb-[110px] mt-12 aspect-[901/504] w-full max-w-[901px] md:-mb-[134px] md:mt-14">
-            {/* Bezel perangkat selalu gelap (ink #0A0E1A dari palet) di kedua tema. */}
-            <div className="grid size-full place-items-center rounded-t-[20px] border-[8px] border-b-0 border-[#0A0E1A] bg-bg text-center text-sm text-muted ring-1 ring-line md:rounded-t-[28px] md:border-[12px]">
-              [TBD: mockup perangkat 901×504 dengan proyek HM Lab]
-            </div>
-          </div>
+          <DeviceMockup
+            image={heroScreenLight}
+            imageDark={heroScreenDark}
+            alt="Tangkapan layar halaman Layanan situs HM Lab Studio"
+            priority
+          />
         </div>
       </div>
     </section>

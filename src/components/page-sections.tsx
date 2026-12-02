@@ -60,13 +60,50 @@ export function PageHero({
   );
 }
 
-/** Bingkai perangkat yang menjorok keluar dari kartu hero. */
-export function DeviceMockup({ label }: { label: string }) {
+/** Bingkai perangkat yang menjorok keluar dari kartu hero.
+ *  Isi layar: gambar (opsional varian gelap yang ditukar sesuai tema), children, atau label placeholder. */
+export function DeviceMockup({
+  label,
+  image,
+  imageDark,
+  alt = "",
+  priority = false,
+  children,
+}: {
+  label?: string;
+  image?: StaticImageData;
+  imageDark?: StaticImageData;
+  alt?: string;
+  priority?: boolean;
+  children?: ReactNode;
+}) {
+  const sizes = "(min-width: 901px) 877px, 100vw";
   return (
     <div className="relative mx-auto -mb-[110px] mt-12 aspect-[901/504] w-full max-w-[901px] md:-mb-[134px] md:mt-14">
       {/* Bezel selalu gelap (ink #0A0E1A dari palet) di kedua tema. */}
-      <div className="grid size-full place-items-center rounded-t-[20px] border-[8px] border-b-0 border-[#0A0E1A] bg-bg text-center text-sm text-muted ring-1 ring-line md:rounded-t-[28px] md:border-[12px]">
-        {label}
+      <div className="relative grid size-full place-items-center overflow-hidden rounded-t-[20px] border-[8px] border-b-0 border-[#0A0E1A] bg-bg text-center text-sm text-muted ring-1 ring-line md:rounded-t-[28px] md:border-[12px]">
+        {image && (
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes={sizes}
+            className={`object-cover object-top ${imageDark ? "dark:hidden" : ""}`}
+          />
+        )}
+        {imageDark && (
+          <Image
+            src={imageDark}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes={sizes}
+            className="hidden object-cover object-top dark:block"
+          />
+        )}
+        {children}
+        {!image && !children && label}
       </div>
     </div>
   );
@@ -120,6 +157,7 @@ export function FeatureSplit({
   intro,
   bullets,
   image,
+  imageDark,
   imageAlt = "",
   placeholder,
   reverse = false,
@@ -131,6 +169,8 @@ export function FeatureSplit({
   intro: string;
   bullets?: string[];
   image?: StaticImageData;
+  /** Varian tema gelap; bila ada, `image` hanya tampil di tema terang. */
+  imageDark?: StaticImageData;
   imageAlt?: string;
   placeholder?: string;
   reverse?: boolean;
@@ -141,7 +181,24 @@ export function FeatureSplit({
       <div className={`flex flex-col gap-8 md:items-center md:gap-10 ${reverse ? "md:flex-row-reverse md:justify-between" : "md:flex-row"}`}>
         <div className="relative h-[260px] w-full shrink-0 overflow-hidden rounded-[20px] border border-line bg-surface md:h-[400px] md:w-[521px]">
           {image ? (
-            <Image src={image} alt={imageAlt} fill sizes="(min-width: 768px) 521px, 100vw" className="object-cover" />
+            <>
+              <Image
+                src={image}
+                alt={imageAlt}
+                fill
+                sizes="(min-width: 768px) 521px, 100vw"
+                className={`object-cover ${imageDark ? "dark:hidden" : ""}`}
+              />
+              {imageDark && (
+                <Image
+                  src={imageDark}
+                  alt={imageAlt}
+                  fill
+                  sizes="(min-width: 768px) 521px, 100vw"
+                  className="hidden object-cover dark:block"
+                />
+              )}
+            </>
           ) : (
             <div className="grid size-full place-items-center p-4 text-center text-sm text-muted">{placeholder}</div>
           )}
