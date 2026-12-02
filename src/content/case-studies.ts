@@ -40,7 +40,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "sistem-penggantian-biaya-sectoor",
     title: "Sistem Penggantian Biaya",
-    client: "Sectoor Indonesia",
+    client: "PT Sectoor Indonesia",
     categories: ["Aplikasi Situs Web"],
     industry: "Logistik & Kurir",
     year: "[TBD]",
@@ -68,7 +68,7 @@ export const caseStudies: CaseStudy[] = [
   stub({
     slug: "cms-penggantian-biaya-sectoor",
     title: "Sistem Penggantian Biaya CMS",
-    client: "Sectoor Indonesia",
+    client: "PT Sectoor Indonesia",
     categories: ["Informasi Sistem"],
     cover: cover("sectoor-reimbursement-cms"),
   }),
