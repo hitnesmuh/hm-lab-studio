@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCaseStudies, getCaseStudy, getService } from "@/lib/content";
+import { getCaseStudies, getCaseStudy, getCaseStudyGallery, getService } from "@/lib/content";
 import { CtaBanner } from "@/components/cta-banner";
 import { ButtonLink, TwoTone, container } from "@/components/page-sections";
 import { JsonLd } from "@/components/json-ld";
@@ -27,6 +27,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
   const { slug } = await params;
   const c = getCaseStudy(slug);
   if (!c) notFound();
+  const gallery = getCaseStudyGallery(c.slug);
 
   const sections = [
     { id: "tantangan", title: "Tantangan", body: c.challenge },
@@ -100,15 +101,38 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
           <h2 id="tampilan" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Tampilan" accent="Desain" />
           </h2>
-          <div className="mt-6 rounded-[20px] bg-surface p-6 md:p-10">
-            <p className="text-lg font-semibold">[TBD: nama modul]</p>
-            <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-              {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="grid aspect-[9/19] place-items-center rounded-[16px] bg-line p-2 text-center text-xs text-muted">
-                  [TBD: layar {n}]
+          <div className="mt-6 rounded-[20px] bg-surface p-4 md:p-10">
+            {gallery.length > 0 ? (
+              <ul
+                className={`mx-auto grid gap-4 ${gallery.length >= 3 ? "md:grid-cols-3" : "grid-cols-2"}`}
+                // 2 potongan berasal dari cover kecil: batasi lebar agar tidak di-upscale berlebihan.
+                style={gallery.length < 3 ? { maxWidth: Math.round(gallery[0].width * 2.2) + 16 } : undefined}
+              >
+                {gallery.map((g) => (
+                  <li key={g.src} className="overflow-hidden rounded-[16px] bg-line">
+                    <Image
+                      src={g.src}
+                      alt={g.alt}
+                      width={g.width}
+                      height={g.height}
+                      sizes={gallery.length >= 3 ? "(min-width: 768px) 376px, 100vw" : `(min-width: 640px) ${Math.round(g.width * 1.1)}px, 50vw`}
+                      className="h-auto w-full"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <>
+                <p className="text-lg font-semibold">[TBD: nama modul]</p>
+                <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+                  {[1, 2, 3, 4].map((n) => (
+                    <div key={n} className="grid aspect-[9/19] place-items-center rounded-[16px] bg-line p-2 text-center text-xs text-muted">
+                      [TBD: layar {n}]
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            )}
           </div>
         </section>
 
