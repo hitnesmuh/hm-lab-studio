@@ -16,7 +16,7 @@ export default function WorksPage() {
       <PageBanner
         title="Portofolio &"
         accent="Studi Kasus"
-        description="Pilihan proyek yang menampilkan keahlian dan hasil kerja kami."
+        description="Pilihan proyek periode 2023–2026 yang menampilkan keahlian dan hasil kerja kami."
       />
       <div className={`${container} mt-10 md:mt-20`}>
         <WorksGrid

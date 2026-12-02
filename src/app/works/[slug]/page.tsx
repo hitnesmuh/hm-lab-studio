@@ -75,13 +75,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
           <h2 id="ringkasan-judul" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Ringkasan" accent="Proyek" />
           </h2>
-          <dl className="mt-6 grid grid-cols-2 gap-5 md:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-5 md:grid-flow-col md:auto-cols-fr md:grid-cols-none">
             {[
               ["Klien", c.client],
               ["Industri", c.industry],
               ["Tahun", c.year],
               ["Layanan", c.services.map((s) => getService(s)?.name).join(", ")],
-            ].map(([k, v]) => (
+            ]
+              // Tahun disembunyikan sampai pemilik mengisi tahun per proyek.
+              .filter(([, v]) => v && !v.includes("[TBD"))
+              .map(([k, v]) => (
               <div key={k} className="rounded-[20px] bg-surface px-6 py-5">
                 <dt className="text-sm text-muted">{k}</dt>
                 <dd className="mt-1 font-semibold">{v}</dd>
