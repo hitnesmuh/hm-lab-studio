@@ -29,6 +29,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
   if (!c) notFound();
   const gallery = getCaseStudyGallery(c.slug);
 
+  const results = c.results.filter((r) => !`${r.label}${r.value}`.includes("[TBD"));
   const sections = [
     { id: "tantangan", title: "Tantangan", body: c.challenge },
     { id: "pendekatan", title: "Pendekatan", body: c.approach },
@@ -172,10 +173,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
         </section>
         )}
 
+        {/* Hasil disembunyikan sampai pemilik mengisi metrik asli. */}
+        {results.length > 0 && (
         <section aria-labelledby="hasil">
           <h2 id="hasil" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">Hasil</h2>
           <dl className="mt-6 grid gap-5 sm:grid-cols-3">
-            {c.results.map((r, i) => (
+            {results.map((r, i) => (
               <div key={i} className="flex flex-col-reverse rounded-[20px] bg-surface p-6">
                 <dt className="mt-2 text-sm text-muted">{r.label}</dt>
                 <dd className="display text-3xl font-bold">{r.value}</dd>
@@ -183,6 +186,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
             ))}
           </dl>
         </section>
+        )}
       </div>
 
       <div className="mt-24 md:mt-[120px]">
