@@ -45,7 +45,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Sistem Serah Terima Uang",
     client: "PT Sectoor Indonesia",
     categories: ["Informasi Sistem"],
-    industry: "[TBD: Industri]",
+    industry: "Logistik & Layanan Serah Terima Uang Tunai",
     year: "[TBD]",
     services: ["ui-ux-design", "web-app-development"],
     summary:
@@ -255,7 +255,7 @@ export const caseStudies: CaseStudy[] = [
     approach:
       "Kami menerapkan design system Diagnos dengan hijau teal sebagai warna brand, foto tenaga medis berbingkai setengah lingkaran, dan kartu putih membulat. Beranda disusun bertahap: layanan diagnostik dalam carousel, promo dan event terbaru, promosi aplikasi pendamping, sambutan direksi, lalu akreditasi dan penghargaan. Informasi saham dan direktori lokasi ditempatkan sebagai bagian tersendiri. Tombol WhatsApp yang mengambang menjadi ajakan utama untuk menghubungi Diagnos.",
     solution:
-      "Pengunjung dapat menjelajahi jenis layanan laboratorium melalui carousel dengan tautan ke detail, melihat promo paket pemeriksaan terbaru, dan mengenal aplikasi pendamping Diagnos. Kredibilitas ditampilkan lewat sambutan direksi serta deretan sertifikat akreditasi dan penghargaan. Investor dapat melihat grafik harga saham dan komposisi kepemilikan, sementara daftar cabang berpaginasi membantu pengunjung menemukan lokasi. Kapan pun dibutuhkan, tombol WhatsApp mengambang memudahkan pengunjung menghubungi tim Diagnos.",
+      "Pengunjung dapat menjelajahi jenis layanan laboratorium melalui carousel dengan tautan ke detail, melihat promo paket pemeriksaan terbaru, dan mengenal DNAandMe, aplikasi pendamping Diagnos yang juga dikerjakan HM Lab Studio. Kredibilitas ditampilkan lewat sambutan direksi serta deretan sertifikat akreditasi dan penghargaan. Investor dapat melihat grafik harga saham dan komposisi kepemilikan, sementara daftar cabang berpaginasi membantu pengunjung menemukan lokasi. Kapan pun dibutuhkan, tombol WhatsApp mengambang memudahkan pengunjung menghubungi tim Diagnos.",
     features: [
       "Katalog Layanan Laboratorium — carousel jenis laboratorium dengan tautan ke detail.",
       "Promo & Event — banner promo paket pemeriksaan di beranda.",
@@ -264,11 +264,12 @@ export const caseStudies: CaseStudy[] = [
       "Direktori Lokasi — daftar cabang berpaginasi.",
       "Kontak Instan — tombol WhatsApp mengambang.",
     ],
-    deliverables: ["UI/UX Design", "Website Profil Perusahaan"],
+    deliverables: ["UI/UX Design", "Website Profil Perusahaan", "Aplikasi DNAandMe"],
     results: resultsTbd,
     stack: [],
     cover: "/images/works/works-laboratorium-klinis-diagnos-cover-600x390.webp",
   },
+  // Scope HM Lab: UI/UX design (dikonfirmasi pemilik).
   {
     slug: "aplikasi-pelanggan-tantri",
     title: "Aplikasi Pelanggan",
@@ -276,7 +277,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Aplikasi Seluler"],
     industry: "F&B (Restoran & Kafe)",
     year: "[TBD]",
-    services: ["ui-ux-design", "mobile-development"],
+    services: ["ui-ux-design"],
     summary:
       "Aplikasi seluler bagi pelanggan merchant Tantri untuk menemukan restoran dan kafe, melihat menu, memesan, dan mengumpulkan poin loyalitas.",
     challenge:
@@ -293,11 +294,12 @@ export const caseStudies: CaseStudy[] = [
       "Favorit — simpan merchant dan menu favorit.",
       "Pelacakan Pesanan — daftar pesanan yang sedang berjalan.",
     ],
-    deliverables: ["UI/UX Design", "Aplikasi Seluler Pelanggan"],
+    deliverables: ["UI/UX Design Aplikasi Seluler Pelanggan"],
     results: resultsTbd,
     stack: [],
     cover: "/images/works/works-aplikasi-pelanggan-tantri-cover-600x390.webp",
   },
+  // Scope HM Lab: UI/UX design (dikonfirmasi pemilik).
   {
     slug: "menu-qr-pemesanan-online-tantri",
     title: "Menu QR & Pemesanan Online",
@@ -305,7 +307,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Aplikasi Situs Web"],
     industry: "F&B (Restoran & Kafe)",
     year: "[TBD]",
-    services: ["ui-ux-design", "web-app-development"],
+    services: ["ui-ux-design"],
     summary:
       "Web pemesanan yang dibuka lewat scan QR untuk melihat menu outlet, memesan makan di tempat atau diantar, dan memantau status pesanan.",
     challenge:
@@ -322,7 +324,7 @@ export const caseStudies: CaseStudy[] = [
       "Ulasan & Laporan — rating pengalaman dan formulir laporan pengantaran.",
       "Status Pesanan — informasi order lengkap dan tombol hubungi penjual.",
     ],
-    deliverables: ["UI/UX Design", "Aplikasi Web Pemesanan"],
+    deliverables: ["UI/UX Design Web Pemesanan (mobile-first)"],
     results: resultsTbd,
     stack: [],
     cover: "/images/works/works-menu-qr-pemesanan-online-tantri-cover-600x390.webp",
