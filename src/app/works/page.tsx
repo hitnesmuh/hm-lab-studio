@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCaseStudies, getServices } from "@/lib/content";
+import { getCaseStudies, projectCategories } from "@/lib/content";
 import { PageBanner, container } from "@/components/page-sections";
 import { CtaBanner } from "@/components/cta-banner";
 import { WorksGrid } from "./works-grid";
@@ -21,7 +21,7 @@ export default function WorksPage() {
       <div className={`${container} mt-10 md:mt-20`}>
         <WorksGrid
           studies={getCaseStudies()}
-          filters={getServices().map((s) => ({ slug: s.slug, label: s.name }))}
+          categories={[...projectCategories]}
         />
       </div>
       <div className="mt-24 md:mt-[120px]">

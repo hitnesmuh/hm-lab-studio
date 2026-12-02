@@ -12,5 +12,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = getCaseStudy(slug);
-  return renderOg({ eyebrow: "Studi kasus", title: c?.title ?? "HM Lab Studio" });
+  return renderOg({ eyebrow: "Studi kasus", title: c ? `${c.title} oleh ${c.client}` : "HM Lab Studio" });
 }

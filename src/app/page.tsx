@@ -7,7 +7,7 @@ export default function HomePage() {
     <>
       <HomeHero />
       <HomeAbout />
-      <HomeProjects studies={getCaseStudies().slice(0, 3)} />
+      <HomeProjects studies={getCaseStudies().slice(0, 6)} />
       <HomeServices services={getServices()} />
       <div className="mt-24 md:mt-[120px]">
         <CtaBanner />

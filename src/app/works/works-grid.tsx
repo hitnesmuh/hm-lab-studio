@@ -2,26 +2,26 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import type { CaseStudy, ServiceSlug } from "@/lib/content/types";
+import type { CaseStudy, ProjectCategory } from "@/lib/content/types";
 import { ProjectCard } from "@/components/page-sections";
 
 export function WorksGrid({
   studies,
-  filters,
+  categories,
 }: {
   studies: CaseStudy[];
-  filters: { slug: ServiceSlug; label: string }[];
+  categories: ProjectCategory[];
 }) {
-  const [active, setActive] = useState<ServiceSlug | "all">("all");
+  const [active, setActive] = useState<ProjectCategory | "all">("all");
   const [query, setQuery] = useState("");
   const reduce = useReducedMotion();
   const q = query.trim().toLowerCase();
   const shown = studies.filter(
     (s) =>
-      (active === "all" || s.services.includes(active)) &&
+      (active === "all" || s.categories.includes(active)) &&
       (!q || `${s.title} ${s.client} ${s.industry}`.toLowerCase().includes(q)),
   );
-  const chips = [{ slug: "all" as const, label: "Semua Karya" }, ...filters];
+  const chips = [{ slug: "all" as const, label: "Semua Karya" }, ...categories.map((c) => ({ slug: c, label: c }))];
 
   return (
     <>
@@ -40,7 +40,7 @@ export function WorksGrid({
         />
       </label>
 
-      <div role="group" aria-label="Filter layanan" className="-mx-4 mt-6 flex gap-5 overflow-x-auto px-4 pb-2 md:mx-0 md:px-0">
+      <div role="group" aria-label="Filter kategori" className="-mx-4 mt-6 flex gap-5 overflow-x-auto px-4 pb-2 md:mx-0 md:px-0">
         {chips.map((c) => (
           <button
             key={c.slug}

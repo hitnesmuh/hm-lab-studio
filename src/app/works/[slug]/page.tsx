@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCaseStudies, getCaseStudy, getService } from "@/lib/content";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/works/[slug]">): 
   const c = getCaseStudy(slug);
   if (!c) return {};
   return {
-    title: `${c.title} — Studi Kasus`,
+    title: `${c.title} oleh ${c.client} — Studi Kasus`,
     description: c.summary,
     alternates: { canonical: `/works/${c.slug}` },
   };
@@ -39,7 +40,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
         data={{
           "@context": "https://schema.org",
           "@type": "CreativeWork",
-          name: c.title,
+          name: `${c.title} oleh ${c.client}`,
           description: c.summary,
           creator: { "@type": "Organization", name: site.name, url: site.url },
         }}
@@ -58,8 +59,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
               <ButtonLink href="#ringkasan">Lihat Detail</ButtonLink>
             </div>
           </div>
-          <div className="grid aspect-[4/3] w-full place-items-center rounded-[16px] bg-line p-4 text-center text-sm text-muted md:w-[520px]">
-            [TBD: mockup layar proyek]
+          <div className="relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-[16px] bg-line p-4 text-center text-sm text-muted md:w-[520px]">
+            {c.cover ? (
+              <Image src={c.cover} alt={`Tampilan ${c.title} oleh ${c.client}`} fill priority sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
+            ) : (
+              "[TBD: mockup layar proyek]"
+            )}
           </div>
         </div>
       </header>
@@ -107,6 +112,27 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
           </div>
         </section>
 
+        {c.features && (
+          <section aria-labelledby="fitur">
+            <h2 id="fitur" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+              <TwoTone title="Fitur" accent="Utama" />
+            </h2>
+            <ul className="mt-2 max-w-4xl list-disc space-y-1 pl-6 text-muted md:text-lg">
+              {c.features.map((f) => <li key={f}>{f}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {c.deliverables && (
+          <section aria-labelledby="deliverables">
+            <h2 id="deliverables" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">Deliverables</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-6 text-muted md:text-lg">
+              {c.deliverables.map((d) => <li key={d}>{d}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {c.stack.length > 0 && (
         <section aria-labelledby="stack">
           <h2 id="stack" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Tech" accent="Stack" />
@@ -117,6 +143,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
             ))}
           </ul>
         </section>
+        )}
 
         <section aria-labelledby="hasil">
           <h2 id="hasil" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">Hasil</h2>

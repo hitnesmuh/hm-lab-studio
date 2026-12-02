@@ -2,7 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink, Chevron } from "@/components/ui/button";
-import { getService, type CaseStudy } from "@/lib/content";
+import type { CaseStudy } from "@/lib/content";
 import heroWaves from "../../public/images/home/hero-waves.png";
 import worksBanner from "../../public/images/pages/works-banner.png";
 
@@ -224,20 +224,29 @@ export function FeatureSplit({
 
 /** Kartu proyek (Figma: Project Item Container). */
 export function ProjectCard({ study }: { study: CaseStudy }) {
-  const category = study.services.map((s) => getService(s)?.name).join(" · ");
   return (
     <Link
       href={`/works/${study.slug}`}
       className="group flex h-full flex-col gap-4 rounded-[24px] bg-surface pb-4 transition duration-250 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
     >
-      <div className="grid h-[260px] place-items-center overflow-hidden rounded-t-[16px] bg-line text-sm text-muted">
-        <span className="transition duration-250 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
-          [TBD: cover {study.slug}]
-        </span>
+      <div className="relative grid h-[260px] place-items-center overflow-hidden rounded-t-[16px] bg-line text-sm text-muted">
+        {study.cover ? (
+          <Image
+            src={study.cover}
+            alt={`Tampilan ${study.title} oleh ${study.client}`}
+            fill
+            sizes="(min-width: 768px) 400px, 100vw"
+            className="object-cover transition duration-250 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+          />
+        ) : (
+          <span>[TBD: cover {study.slug}]</span>
+        )}
       </div>
       <div className="flex min-w-0 flex-col gap-0.5 px-4">
-        <p className="text-sm text-muted">{category}</p>
-        <h3 className="truncate text-xl font-bold">{study.title}</h3>
+        <p className="text-sm text-muted">{study.categories.join(" & ")}</p>
+        <h3 className="truncate text-xl font-bold">
+          {study.title} oleh {study.client}
+        </h3>
       </div>
     </Link>
   );
