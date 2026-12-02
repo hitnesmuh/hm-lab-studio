@@ -67,6 +67,13 @@ describe("submitInquiry", () => {
     expect(res.status === "error" && res.fieldErrors?.services).toBeTruthy();
   });
 
+  it("menerima kisaran anggaran dari daftar dan menolak nilai lain", async () => {
+    vi.spyOn(console, "info").mockImplementation(() => {});
+    expect(await submitInquiry(idle, form({ budget: "Rp10–50 juta" }))).toEqual({ status: "success" });
+    const res = await submitInquiry(idle, form({ budget: "Rp1 miliar" }));
+    expect(res.status === "error" && res.fieldErrors?.budget).toBeTruthy();
+  });
+
   it("FRM-04: kiriman lebih cepat dari 3 detik ditolak", async () => {
     const res = await submitInquiry(idle, form({ startedAt: String(Date.now() - 500) }));
     expect(res).toMatchObject({ status: "error", message: "Terjadi kesalahan. Coba kirim ulang." });
