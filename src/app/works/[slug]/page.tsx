@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/reveal";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,15 +54,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
             <Link href="/works" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink hover:underline">
               ← Semua karya
             </Link>
-            <h1 className="display mt-4 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.5]">
+            <h1 className="rise-solid display mt-4 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.5]">
               <TwoTone title={c.title} accent={`oleh ${c.client}`} />
             </h1>
-            <p className="mt-2 text-muted md:text-lg">{c.summary}</p>
-            <div className="mt-8">
+            <p className="rise mt-2 text-muted [--d:0.12s] md:text-lg">{c.summary}</p>
+            <div className="rise mt-8 [--d:0.2s]">
               <ButtonLink href="#ringkasan">Lihat Detail</ButtonLink>
             </div>
           </div>
-          <div className="relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-[16px] bg-line p-4 text-center text-sm text-muted md:w-[520px]">
+          <div className="rise-solid relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-[16px] bg-line [--d:0.15s] p-4 text-center text-sm text-muted md:w-[520px]">
             {c.cover ? (
               <Image src={c.cover} alt={`Tampilan ${c.title} oleh ${c.client}`} fill priority sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
             ) : (
@@ -72,7 +73,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
       </header>
 
       <div className={`${container} mt-16 space-y-16 md:mt-[120px] md:space-y-20`}>
-        <section aria-labelledby="ringkasan" id="ringkasan" className="scroll-mt-28">
+        <Reveal as="section" aria-labelledby="ringkasan" id="ringkasan" className="scroll-mt-28">
           <h2 id="ringkasan-judul" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Ringkasan" accent="Proyek" />
           </h2>
@@ -92,16 +93,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
               </div>
             ))}
           </dl>
-        </section>
+        </Reveal>
 
         {sections.map((s) => (
-          <section key={s.id} aria-labelledby={s.id}>
+          <Reveal as="section" key={s.id} aria-labelledby={s.id}>
             <h2 id={s.id} className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">{s.title}</h2>
             <p className="mt-2 max-w-4xl text-muted md:text-lg">{s.body}</p>
-          </section>
+          </Reveal>
         ))}
 
-        <section aria-labelledby="tampilan">
+        <Reveal as="section" aria-labelledby="tampilan">
           <h2 id="tampilan" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Tampilan" accent="Desain" />
           </h2>
@@ -112,17 +113,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
                 // 2 potongan berasal dari cover kecil: batasi lebar agar tidak di-upscale berlebihan.
                 style={gallery.length < 3 ? { maxWidth: Math.round(gallery[0].width * 2.2) + 16 } : undefined}
               >
-                {gallery.map((g) => (
-                  <li key={g.src} className="overflow-hidden rounded-[16px] bg-line">
+                {gallery.map((g, i) => (
+                  <Reveal as="li" key={g.src} delay={i * 0.1} className="group overflow-hidden rounded-[16px] bg-line">
                     <Image
                       src={g.src}
                       alt={g.alt}
                       width={g.width}
                       height={g.height}
                       sizes={gallery.length >= 3 ? "(min-width: 768px) 376px, 100vw" : `(min-width: 640px) ${Math.round(g.width * 1.1)}px, 50vw`}
-                      className="h-auto w-full"
+                      className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
-                  </li>
+                  </Reveal>
                 ))}
               </ul>
             ) : (
@@ -138,30 +139,30 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
               </>
             )}
           </div>
-        </section>
+        </Reveal>
 
         {c.features && (
-          <section aria-labelledby="fitur">
+          <Reveal as="section" aria-labelledby="fitur">
             <h2 id="fitur" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
               <TwoTone title="Fitur" accent="Utama" />
             </h2>
             <ul className="mt-2 max-w-4xl list-disc space-y-1 pl-6 text-muted md:text-lg">
               {c.features.map((f) => <li key={f}>{f}</li>)}
             </ul>
-          </section>
+          </Reveal>
         )}
 
         {c.deliverables && (
-          <section aria-labelledby="deliverables">
+          <Reveal as="section" aria-labelledby="deliverables">
             <h2 id="deliverables" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">Deliverables</h2>
             <ul className="mt-2 list-disc space-y-1 pl-6 text-muted md:text-lg">
               {c.deliverables.map((d) => <li key={d}>{d}</li>)}
             </ul>
-          </section>
+          </Reveal>
         )}
 
         {c.stack.length > 0 && (
-        <section aria-labelledby="stack">
+        <Reveal as="section" aria-labelledby="stack">
           <h2 id="stack" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Tech" accent="Stack" />
           </h2>
@@ -170,12 +171,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
               <li key={t} className="rounded-full bg-surface px-4 py-2 text-xs font-medium">{t}</li>
             ))}
           </ul>
-        </section>
+        </Reveal>
         )}
 
         {/* Hasil disembunyikan sampai pemilik mengisi metrik asli. */}
         {results.length > 0 && (
-        <section aria-labelledby="hasil">
+        <Reveal as="section" aria-labelledby="hasil">
           <h2 id="hasil" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">Hasil</h2>
           <dl className="mt-6 grid gap-5 sm:grid-cols-3">
             {results.map((r, i) => (
@@ -185,12 +186,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
               </div>
             ))}
           </dl>
-        </section>
+        </Reveal>
         )}
       </div>
 
       <div className="mt-24 md:mt-[120px]">
-        <CtaBanner title="Punya proyek serupa? Diskusikan dengan kami." />
+        <CtaBanner title="Punya tantangan serupa? Mari bahas solusinya." />
       </div>
     </article>
   );

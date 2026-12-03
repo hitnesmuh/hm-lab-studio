@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Reveal } from "@/components/ui/reveal";
 import { CtaBanner } from "@/components/cta-banner";
 import { ButtonLink, FeatureSplit, PageHero, container } from "@/components/page-sections";
 import { Chevron } from "@/components/ui/button";
@@ -51,11 +52,11 @@ export default function ServicesPage() {
       <PageHero
         title="Layanan UI/UX, Website,"
         accent="Web App & Mobile Development"
-        description="Empat layanan, satu tim yang sama dari awal sampai rilis."
+        description="Empat layanan, satu tim yang sama dari riset sampai rilis. Tanpa repot mengoordinasikan banyak vendor."
         actions={
           <>
-            <ButtonLink href="/contact" size="lg">Diskusikan Proyek Anda</ButtonLink>
-            <ButtonLink href="#ui-ux-design" size="lg" variant="ghost">Lihat Selengkapnya</ButtonLink>
+            <ButtonLink href="/contact" size="lg">Konsultasikan Proyek</ButtonLink>
+            <ButtonLink href="#ui-ux-design" size="lg" variant="ghost">Bandingkan Layanan</ButtonLink>
           </>
         }
       />
@@ -100,15 +101,24 @@ export default function ServicesPage() {
             })),
           }}
         />
-        <h2 id="faq" className="display text-3xl font-bold md:text-5xl">FAQ</h2>
-        <div className="mt-8 flex flex-col gap-4">
+        <Reveal>
+          <p className="eyebrow">Sebelum memulai</p>
+          <h2 id="faq" className="display mt-3 text-3xl font-bold md:text-5xl">
+            Pertanyaan yang <span className="text-muted">Sering Diajukan</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1} className="mt-8 flex flex-col gap-4">
           {servicesFaq.map((f) => (
-            <details key={f.question} name="faq" className="group rounded-[20px] bg-surface px-6 py-5">
+            <details
+              key={f.question}
+              name="faq"
+              className="group rounded-[20px] border border-transparent bg-surface px-6 py-5 transition-colors hover:border-line open:border-line"
+            >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
                 {f.question}
                 <Chevron className="size-5 shrink-0 rotate-90 transition-transform duration-200 group-open:-rotate-90 motion-reduce:transition-none" />
               </summary>
-              <div className="mt-3 max-w-4xl space-y-2 text-sm text-muted md:text-base">
+              <div className="details-body mt-3 max-w-4xl space-y-2 text-sm text-muted md:text-base">
                 {f.answer.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -122,7 +132,7 @@ export default function ServicesPage() {
               </div>
             </details>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       <div className="mt-24 md:mt-[120px]">

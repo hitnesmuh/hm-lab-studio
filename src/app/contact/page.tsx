@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/reveal";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ContactForm } from "./contact-form";
@@ -23,13 +24,19 @@ function InfoItem({ icon, label, children }: { icon: ReactNode; label: string; c
   );
 }
 
+const nextSteps = [
+  `Kami membaca brief Anda dan membalas dalam ${site.replyTime}.`,
+  "Sesi diskusi singkat untuk memahami tujuan, pengguna, dan batasan proyek.",
+  "Anda menerima rincian scope dan penawaran biaya yang jelas sebelum pekerjaan dimulai.",
+];
+
 export default function ContactPage() {
   return (
     <>
       <PageBanner
         title="Mari Berbincang,"
         accent="Hubungi Kami"
-        description={`Ceritakan proyek Anda. Kami membalas dalam ${site.replyTime}.`}
+        description={`Ceritakan ide atau kendala Anda. Kami balas dalam ${site.replyTime} dengan langkah awal yang jelas, tanpa komitmen.`}
         image={contactBanner}
       />
 
@@ -38,7 +45,7 @@ export default function ContactPage() {
       </div>
 
       <div className={`${container} mt-10 flex flex-col gap-10 lg:flex-row lg:items-stretch`}>
-        <aside className="flex w-full flex-col gap-5 lg:w-[400px] lg:shrink-0">
+        <Reveal as="aside" variant="left" className="flex w-full flex-col gap-5 lg:w-[400px] lg:shrink-0">
           <InfoItem label="Email" icon={<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" strokeLinejoin="round" /></>}>
             <a href={`mailto:${site.email}`} className="hover:underline">{site.email}</a>
           </InfoItem>
@@ -50,7 +57,7 @@ export default function ContactPage() {
           </InfoItem>
 
           <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-[20px] bg-surface">
-            <div aria-hidden="true" className="absolute left-[-160px] top-1/2 -translate-y-1/2">
+            <div aria-hidden="true" className="drift absolute left-[-160px] top-1/2 -translate-y-1/2">
               {[400, 560, 720, 880, 1040].map((d) => (
                 <span
                   key={d}
@@ -60,16 +67,25 @@ export default function ContactPage() {
               ))}
             </div>
             <div className="relative p-5">
-              <h2 className="display text-2xl font-bold leading-[1.5] md:text-3xl">Mari kita bangun sesuatu yang hebat bersama-sama.</h2>
-              <p className="mt-2">Bagikan ide atau tujuan proyek Anda. Kami akan membantu mengubahnya menjadi produk digital yang intuitif dan berdampak.</p>
+              <h2 className="display text-2xl font-bold leading-[1.3] md:text-3xl">Setelah Anda mengirim form</h2>
+              <ol className="mt-5 space-y-4">
+                {nextSteps.map((t, i) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-on-ink">
+                      {i + 1}
+                    </span>
+                    <span className="pt-0.5">{t}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
-        </aside>
+        </Reveal>
 
-        <div className="flex-1 rounded-[20px] bg-surface p-4 md:p-10">
+        <Reveal variant="right" delay={0.1} className="flex-1 rounded-[20px] bg-surface p-4 md:p-10">
           <h2 className="sr-only">Form inquiry</h2>
           <ContactForm />
-        </div>
+        </Reveal>
       </div>
     </>
   );

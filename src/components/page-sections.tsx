@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink, Chevron } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import type { CaseStudy } from "@/lib/content";
 import heroWaves from "../../public/images/home/hero-waves.png";
 import worksBanner from "../../public/images/pages/works-banner.png";
@@ -38,7 +39,7 @@ export function PageHero({
         src={heroWaves}
         alt=""
         priority
-        className="pointer-events-none absolute left-1/2 top-1/2 h-auto w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-60 mix-blend-difference dark:mix-blend-screen"
+        className="drift pointer-events-none absolute left-1/2 top-1/2 h-auto w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-60 mix-blend-difference dark:mix-blend-screen"
       />
       <div className={container}>
         <div
@@ -47,13 +48,15 @@ export function PageHero({
           }`}
         >
           <div className="text-center">
-            <h1 className="display text-[clamp(2.25rem,5.5vw,4.5rem)] font-bold leading-[1.15] md:leading-[1.45]">
+            <h1 className="rise-solid display text-[clamp(2.25rem,5.5vw,4.5rem)] font-bold leading-[1.15] md:leading-[1.3]">
               <TwoTone title={title} accent={accent} />
             </h1>
-            <p className="mx-auto mt-2 max-w-3xl text-muted md:text-lg">{description}</p>
+            <p className="rise mx-auto mt-4 max-w-3xl text-muted [--d:0.12s] md:text-lg">{description}</p>
           </div>
-          {actions && <div className="mt-10 flex flex-wrap items-center justify-center gap-2 md:mt-12">{actions}</div>}
-          {children}
+          {actions && (
+            <div className="rise mt-10 flex flex-wrap items-center justify-center gap-2 [--d:0.22s] md:mt-12">{actions}</div>
+          )}
+          {children && <div className="rise-solid [--d:0.2s]">{children}</div>}
         </div>
       </div>
     </section>
@@ -134,15 +137,15 @@ export function PageBanner({
             src={worksBanner}
             alt=""
             priority
-            className="pointer-events-none absolute left-1/2 top-[-130px] h-auto w-[1240px] max-w-none -translate-x-1/2 mix-blend-difference dark:mix-blend-screen"
+            className="drift pointer-events-none absolute left-1/2 top-[-130px] h-auto w-[1240px] max-w-none -translate-x-1/2 mix-blend-difference dark:mix-blend-screen"
           />
         )}
         <div className={`relative text-center ${image ? "text-[#FFFFFF]" : ""}`}>
-          <h1 className="display text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.5]">
+          <h1 className="rise-solid display text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.5]">
             {title}
             {accent && <span className={image ? "text-[#FFFFFF]/70" : "text-muted"}> {accent}</span>}
           </h1>
-          <p className={`mx-auto mt-2 max-w-3xl md:text-lg ${image ? "text-[#FFFFFF]/80" : "text-muted"}`}>{description}</p>
+          <p className={`rise mx-auto mt-2 max-w-3xl [--d:0.12s] md:text-lg ${image ? "text-[#FFFFFF]/80" : "text-muted"}`}>{description}</p>
         </div>
       </div>
     </section>
@@ -179,7 +182,10 @@ export function FeatureSplit({
   return (
     <section aria-labelledby={id} className={container}>
       <div className={`flex flex-col gap-8 md:items-center md:gap-10 ${reverse ? "md:flex-row-reverse md:justify-between" : "md:flex-row"}`}>
-        <div className="relative h-[260px] w-full shrink-0 overflow-hidden rounded-[20px] border border-line bg-surface md:h-[400px] md:w-[521px]">
+        <Reveal
+          variant={reverse ? "right" : "left"}
+          className="group relative h-[260px] w-full shrink-0 overflow-hidden rounded-[20px] border border-line bg-surface md:h-[400px] md:w-[521px]"
+        >
           {image ? (
             <>
               <Image
@@ -187,7 +193,7 @@ export function FeatureSplit({
                 alt={imageAlt}
                 fill
                 sizes="(min-width: 768px) 521px, 100vw"
-                className={`object-cover ${imageDark ? "dark:hidden" : ""}`}
+                className={`object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none ${imageDark ? "dark:hidden" : ""}`}
               />
               {imageDark && (
                 <Image
@@ -195,15 +201,15 @@ export function FeatureSplit({
                   alt={imageAlt}
                   fill
                   sizes="(min-width: 768px) 521px, 100vw"
-                  className="hidden object-cover dark:block"
+                  className="hidden object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none dark:block"
                 />
               )}
             </>
           ) : (
             <div className="grid size-full place-items-center p-4 text-center text-sm text-muted">{placeholder}</div>
           )}
-        </div>
-        <div className="max-w-[653px]">
+        </Reveal>
+        <Reveal variant={reverse ? "left" : "right"} delay={0.1} className="max-w-[653px]">
           <h2 id={id} className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title={title} accent={accent} />
           </h2>
@@ -216,7 +222,7 @@ export function FeatureSplit({
             </ul>
           )}
           {actions && <div className="mt-10 flex flex-wrap gap-2 md:mt-12">{actions}</div>}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -227,7 +233,7 @@ export function ProjectCard({ study }: { study: CaseStudy }) {
   return (
     <Link
       href={`/works/${study.slug}`}
-      className="group flex h-full flex-col gap-4 rounded-[24px] bg-surface pb-4 transition duration-250 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+      className="group flex h-full flex-col gap-4 rounded-[24px] border border-transparent bg-surface pb-4 transition duration-300 hover:-translate-y-1.5 hover:border-line hover:shadow-[0_18px_40px_-24px_rgb(10_14_26/0.45)] motion-reduce:hover:translate-y-0"
     >
       <div className="relative grid h-[260px] place-items-center overflow-hidden rounded-t-[16px] bg-line text-sm text-muted">
         {study.cover ? (
@@ -236,7 +242,7 @@ export function ProjectCard({ study }: { study: CaseStudy }) {
             alt={`Tampilan ${study.title} oleh ${study.client}`}
             fill
             sizes="(min-width: 768px) 400px, 100vw"
-            className="object-cover transition duration-250 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+            className="object-cover transition duration-500 group-hover:scale-[1.05] motion-reduce:group-hover:scale-100"
           />
         ) : (
           <span>[TBD: cover {study.slug}]</span>
@@ -244,8 +250,11 @@ export function ProjectCard({ study }: { study: CaseStudy }) {
       </div>
       <div className="flex min-w-0 flex-col gap-0.5 px-4">
         <p className="text-sm text-muted">{study.categories.join(" & ")}</p>
-        <h3 className="truncate text-xl font-bold">
-          {study.title} oleh {study.client}
+        <h3 className="flex items-center gap-2 text-xl font-bold">
+          <span className="truncate">
+            {study.title} oleh {study.client}
+          </span>
+          <Chevron className="size-5 shrink-0 -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none" />
         </h3>
       </div>
     </Link>

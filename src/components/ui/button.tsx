@@ -16,7 +16,7 @@ const sizes: Record<Size, string> = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full transition duration-150 active:scale-[0.98] motion-reduce:active:scale-100 disabled:opacity-60";
+  "group/btn inline-flex items-center justify-center gap-2 rounded-full transition duration-150 active:scale-[0.98] motion-reduce:active:scale-100 disabled:opacity-60";
 
 export function Chevron({ className = "size-5" }: { className?: string }) {
   return (
@@ -37,7 +37,11 @@ export function ButtonLink({
   return (
     <Link className={`${base} ${sizes[size]} ${styles[variant]} ${className}`} {...props}>
       {children}
-      {arrow && <Chevron className={size === "lg" ? "size-5" : "size-4"} />}
+      {arrow && (
+        <Chevron
+          className={`${size === "lg" ? "size-5" : "size-4"} transition-transform duration-200 group-hover/btn:translate-x-1 motion-reduce:transition-none`}
+        />
+      )}
     </Link>
   );
 }

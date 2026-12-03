@@ -53,7 +53,7 @@ export default function AboutPage() {
       <PageHero
         title="Di balik setiap produk hebat,"
         accent="ada tim yang solid."
-        description="Di HM Lab Studio, kami memadukan desain, teknologi, dan kolaborasi untuk membangun produk digital yang berarti."
+        description="Sejak 2020, HM Lab Studio membantu bisnis dan instansi menerjemahkan proses yang rumit menjadi produk digital yang jelas, fungsional, dan berdampak nyata."
         actions={
           <>
             <ButtonLink href="#nilai" size="lg">Nilai-Nilai Kami</ButtonLink>
@@ -79,13 +79,14 @@ export default function AboutPage() {
 
       <section aria-labelledby="latar-belakang" className={`${container} mt-16 md:mt-[120px]`}>
         <div className="flex flex-col items-center gap-10 md:flex-row md:justify-between">
-          <Reveal className="w-full max-w-[480px]">
-            <div className="grid aspect-square w-full place-items-center rounded-[20px] border border-line bg-surface">
-              <LogoMark className="w-3/5" />
+          <Reveal variant="left" className="w-full max-w-[480px]">
+            <div className="group grid aspect-square w-full place-items-center rounded-[20px] border border-line bg-surface">
+              <LogoMark className="w-3/5 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="max-w-[653px]">
-            <h2 id="latar-belakang" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+          <Reveal variant="right" delay={0.1} className="max-w-[653px]">
+            <p className="eyebrow">Sejak 03 Mei 2020</p>
+            <h2 id="latar-belakang" className="display mt-3 text-3xl font-bold md:text-5xl md:leading-[1.5]">
               <TwoTone title="Latar Belakang" accent="Studio" />
             </h2>
             <p className="mt-2 text-muted md:text-lg">
@@ -104,7 +105,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="visi-misi" className={`${container} mt-24 md:mt-[120px]`}>
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-[653px]">
+          <Reveal variant="left" className="max-w-[653px]">
             <h2 id="visi-misi" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
               <TwoTone title="Visi &" accent="Misi" />
             </h2>
@@ -114,34 +115,34 @@ export default function AboutPage() {
             </p>
             <ol className="mt-6 space-y-4">
               {missions.map((m, i) => (
-                <li key={m.title} className="flex gap-4">
+                <Reveal as="li" key={m.title} delay={0.15 + i * 0.1} className="flex gap-4">
                   <span className="display text-sm font-bold text-muted">{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="font-semibold">{m.title}</h3>
                     <p className="mt-1 text-muted">{m.text}</p>
                   </div>
-                </li>
+                </Reveal>
               ))}
             </ol>
-          </div>
-          <div className="relative aspect-square w-full max-w-[480px] overflow-hidden rounded-[20px] border border-line bg-surface">
+          </Reveal>
+          <Reveal variant="right" delay={0.1} className="relative aspect-square w-full max-w-[480px] overflow-hidden rounded-[20px] border border-line bg-surface">
             <Image src={compositionLight} alt="" fill sizes="(min-width: 768px) 480px, 100vw" className="object-cover dark:hidden" />
             <Image src={compositionDark} alt="" fill sizes="(min-width: 768px) 480px, 100vw" className="hidden object-cover dark:block" />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section aria-labelledby="nilai" id="nilai" className={`${container} mt-24 scroll-mt-28 md:mt-[120px]`}>
-        <div className="text-center">
+        <Reveal className="text-center">
           <h2 id="nilai-judul" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Nilai-Nilai" accent="Inti" />
           </h2>
-          <p className="mt-2 text-muted md:text-lg">Nilai yang kami pegang di setiap proyek.</p>
-        </div>
+          <p className="mt-2 text-muted md:text-lg">Prinsip yang menentukan cara kami bekerja dengan Anda di setiap proyek.</p>
+        </Reveal>
         <ul className="mt-10 grid gap-8 sm:grid-cols-3 md:gap-5">
-          {values.map((v) => (
-            <li key={v.name} className="flex flex-col items-center gap-5 text-center">
-              <span className="grid size-20 place-items-center rounded-2xl border border-line bg-surface/60 backdrop-blur">
+          {values.map((v, i) => (
+            <Reveal as="li" key={v.name} delay={i * 0.12} className="group flex flex-col items-center gap-5 text-center">
+              <span className="grid size-20 place-items-center rounded-2xl border border-line bg-surface/60 backdrop-blur transition duration-300 group-hover:-translate-y-1 group-hover:bg-ink group-hover:text-on-ink motion-reduce:transition-none">
                 <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                   <path d={v.icon} strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -150,13 +151,13 @@ export default function AboutPage() {
                 <h3 className="font-semibold">{v.name}</h3>
                 <p className="mt-1 text-sm text-muted">{v.text}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </section>
 
       <div className="mt-24 md:mt-[120px]">
-        <CtaBanner title="Ingin bekerja sama atau bergabung?" />
+        <CtaBanner title="Cocok dengan cara kerja kami? Mari mulai." />
       </div>
     </>
   );

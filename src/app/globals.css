@@ -108,14 +108,30 @@ body {
   }
 }
 
+/* ---------- Motion (CSS murni, tanpa library) ---------- */
+:root {
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 /* Reveal saat scroll (komponen Reveal). Hanya disembunyikan bila JS aktif. */
 @media (scripting: enabled) {
   [data-reveal] {
     opacity: 0;
-    transform: translateY(16px);
     transition:
-      opacity 0.5s ease-out,
-      transform 0.5s ease-out;
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
+  }
+  [data-reveal="up"] {
+    transform: translateY(28px);
+  }
+  [data-reveal="left"] {
+    transform: translateX(-40px);
+  }
+  [data-reveal="right"] {
+    transform: translateX(40px);
+  }
+  [data-reveal="scale"] {
+    transform: scale(0.95);
   }
   [data-reveal][data-shown] {
     opacity: 1;
@@ -123,14 +139,61 @@ body {
   }
 }
 
-/* Kartu hasil filter Karya. */
+/* Masuk saat halaman dimuat (hero). .rise-solid tanpa opacity agar LCP tidak tertunda. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes rise-solid {
+  from {
+    transform: translateY(32px);
+  }
+}
+.rise,
+.rise-solid {
+  animation: rise 0.9s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0s);
+}
+.rise-solid {
+  animation-name: rise-solid;
+}
+
+/* Gelombang latar hero bergerak pelan. */
+@keyframes drift {
+  /* Tailwind v4 memakai properti `translate` untuk centering, jadi di sini cukup transform. */
+  to {
+    transform: translate(1.5%, -1.5%) rotate(3deg) scale(1.04);
+  }
+}
+.drift {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+/* Kartu hasil filter Karya & isi accordion saat dibuka. */
 @keyframes fade-in {
   from {
     opacity: 0;
+    transform: translateY(6px);
   }
 }
-.fade-in {
-  animation: fade-in 0.3s ease-out;
+.fade-in,
+details[open] > .details-body {
+  animation: fade-in 0.35s var(--ease-out-soft);
+}
+
+/* Titik status "sedang menerima proyek". */
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,7 +202,12 @@ body {
     transition-duration: 0.15s !important;
     transition-delay: 0s !important;
   }
-  .fade-in {
-    animation: none;
+  .rise,
+  .rise-solid,
+  .drift,
+  .fade-in,
+  .pulse-dot,
+  details[open] > .details-body {
+    animation: none !important;
   }
 }
