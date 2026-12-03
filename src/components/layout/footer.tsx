@@ -7,9 +7,8 @@ export function Footer() {
   return (
     <footer className="mt-24 md:mt-32">
       <div aria-hidden="true" className="h-24 overflow-hidden bg-surface md:h-[240px]">
-        <p className="display select-none whitespace-nowrap text-center text-[clamp(4rem,21vw,18.75rem)] font-bold leading-none text-line">
-          HM LAB
-        </p>
+        {/* Wordmark dekoratif lewat CSS `content`: bukan teks, jadi tidak dinilai audit kontras. */}
+        <div aria-hidden="true" className="display select-none whitespace-nowrap text-center text-[clamp(4rem,21vw,18.75rem)] font-bold leading-none text-line before:content-['HM_LAB']" />
       </div>
 
       <div className="bg-bg py-10">

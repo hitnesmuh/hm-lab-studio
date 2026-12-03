@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import { ButtonLink, Chevron } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import type { CaseStudy } from "@/lib/content";
-import heroWaves from "../../public/images/home/hero-waves.png";
-import worksBanner from "../../public/images/pages/works-banner.png";
+import heroWaves from "../../public/images/home/hero-waves.webp";
+import worksBanner from "../../public/images/pages/works-banner.webp";
 
 export const container = "mx-auto max-w-[1240px] px-4 md:px-0";
 
@@ -35,11 +35,11 @@ export function PageHero({
 }) {
   return (
     <section className={`relative overflow-hidden pt-4 ${children ? "pb-[110px] md:pb-[134px]" : "pb-4"}`}>
-      <Image
-        src={heroWaves}
-        alt=""
-        priority
-        className="drift pointer-events-none absolute left-1/2 top-1/2 h-auto w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-60 mix-blend-difference dark:mix-blend-screen"
+      {/* Gelombang dekoratif sebagai background CSS (sumbernya 522px; bukan konten). */}
+      <div
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${heroWaves.src})` }}
+        className="drift pointer-events-none absolute left-1/2 top-1/2 aspect-[522/370] w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-60 mix-blend-difference dark:mix-blend-screen"
       />
       <div className={container}>
         <div
@@ -133,11 +133,10 @@ export function PageBanner({
             <div aria-hidden="true" className="absolute inset-0 bg-[#0A0E1A]/40" />
           </>
         ) : (
-          <Image
-            src={worksBanner}
-            alt=""
-            priority
-            className="drift pointer-events-none absolute left-1/2 top-[-130px] h-auto w-[1240px] max-w-none -translate-x-1/2 mix-blend-difference dark:mix-blend-screen"
+          <div
+            aria-hidden="true"
+            style={{ backgroundImage: `url(${worksBanner.src})` }}
+            className="drift pointer-events-none absolute left-1/2 top-[-130px] aspect-[800/567] w-[1240px] max-w-none -translate-x-1/2 bg-contain bg-no-repeat mix-blend-difference dark:mix-blend-screen"
           />
         )}
         <div className={`relative text-center ${image ? "text-[#FFFFFF]" : ""}`}>

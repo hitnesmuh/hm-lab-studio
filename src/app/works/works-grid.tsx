@@ -31,6 +31,8 @@ export function WorksGrid({
         <span className="sr-only">Cari proyek</span>
         <input
           type="search"
+          name="q"
+          id="cari-proyek"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari proyek ..."
@@ -52,6 +54,7 @@ export function WorksGrid({
         ))}
       </div>
 
+      <h2 className="sr-only">Daftar proyek</h2>
       <p className="sr-only" aria-live="polite">{shown.length} proyek ditampilkan</p>
       {/* key = filter aktif: grid dipasang ulang, kartu fade-in lewat CSS (.fade-in). */}
       <ul key={`${active}|${q}`} className="mt-6 grid gap-5 md:grid-cols-3">

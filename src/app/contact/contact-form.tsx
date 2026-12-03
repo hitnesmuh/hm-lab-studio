@@ -2,7 +2,8 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { submitInquiry } from "./actions";
-import { budgetOptions, type InquiryState } from "@/lib/inquiry/schema";
+import { budgetOptions } from "@/lib/inquiry/options";
+import type { InquiryState } from "@/lib/inquiry/schema";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 

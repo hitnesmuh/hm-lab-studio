@@ -1,13 +1,8 @@
 import { z } from "zod";
 
-export const serviceOptions = [
-  "ui-ux-design",
-  "website-development",
-  "web-app-development",
-  "mobile-development",
-] as const;
+import { budgetOptions, serviceOptions } from "./options";
 
-export const budgetOptions = ["<10 juta", "Rp10–50 juta", "> Rp50 juta", "Custom"] as const;
+export { budgetOptions, serviceOptions };
 
 export const inquirySchema = z.object({
   name: z.string().trim().min(1, "Nama wajib diisi.").max(100),

@@ -8,7 +8,7 @@ import type { CaseStudy, Service } from "@/lib/content";
 import { DeviceMockup, ProjectCard } from "@/components/page-sections";
 import { tools } from "@/content/tools";
 import { site } from "@/lib/site";
-import heroWaves from "../../../public/images/home/hero-waves.png";
+import heroWaves from "../../../public/images/home/hero-waves.webp";
 import servicesImage from "../../../public/images/home/services.jpg";
 import heroScreenLight from "../../../public/images/home/home-hero-screen-services-light-1802x1008.webp";
 import heroScreenDark from "../../../public/images/home/home-hero-screen-services-dark-1802x1008.webp";
@@ -18,11 +18,11 @@ const container = "mx-auto max-w-[1240px] px-4 md:px-0";
 export function HomeHero() {
   return (
     <section className="relative overflow-hidden pb-[110px] pt-4 md:pb-[134px]">
-      <Image
-        src={heroWaves}
-        alt=""
-        priority
-        className="drift pointer-events-none absolute left-1/2 top-1/2 h-auto w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-60 mix-blend-difference dark:mix-blend-screen"
+      {/* Gelombang dekoratif sebagai background CSS (sumbernya 522px; bukan konten). */}
+      <div
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${heroWaves.src})` }}
+        className="drift pointer-events-none absolute left-1/2 top-1/2 aspect-[522/370] w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-60 mix-blend-difference dark:mix-blend-screen"
       />
       <div className={container}>
         <div className="relative rounded-[24px] border border-line bg-surface/60 px-4 pt-14 backdrop-blur-[10px] md:rounded-[40px] md:px-16 md:pt-20">
