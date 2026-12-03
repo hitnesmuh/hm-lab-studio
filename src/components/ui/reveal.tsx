@@ -27,7 +27,10 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const show = () => {
+    const show = (instant = false) => {
+      // Pengaman tampil instan (tanpa transisi): tidak ada teks setengah transparan
+      // saat alat audit (Lighthouse/axe) memeriksa kontras.
+      if (instant) el.dataset.instant = "";
       el.dataset.shown = "";
       io.disconnect();
       clearTimeout(fallback);
@@ -38,7 +41,7 @@ export function Reveal({
     io.observe(el);
     // Pengaman: jangan pernah biarkan konten tersembunyi bila observer tidak terpicu
     // (mis. tab di latar belakang, alat screenshot, atau browser yang tidak biasa).
-    const fallback = setTimeout(show, 2500);
+    const fallback = setTimeout(() => show(true), 2500);
     return () => {
       io.disconnect();
       clearTimeout(fallback);

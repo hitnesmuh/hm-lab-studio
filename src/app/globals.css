@@ -137,6 +137,9 @@ body {
     opacity: 1;
     transform: none;
   }
+  [data-reveal][data-instant] {
+    transition: none;
+  }
 }
 
 /* Masuk saat halaman dimuat (hero). .rise-solid tanpa opacity agar LCP tidak tertunda. */
