@@ -80,7 +80,9 @@ export function DeviceMockup({
   priority?: boolean;
   children?: ReactNode;
 }) {
-  const sizes = "(min-width: 901px) 877px, 100vw";
+  // >100vw di mobile: Lighthouse menilai gambar srcset dari nilai sizes; tampilan ~80vw x DPR
+  // butuh sizes minimal ~1,3x lebar tampil agar tidak dianggap resolusi rendah.
+  const sizes = "(min-width: 901px) 877px, 110vw";
   return (
     <div className="relative mx-auto -mb-[110px] mt-12 aspect-[901/504] w-full max-w-[901px] md:-mb-[134px] md:mt-14">
       {/* Bezel selalu gelap (ink #0A0E1A dari palet) di kedua tema. */}
