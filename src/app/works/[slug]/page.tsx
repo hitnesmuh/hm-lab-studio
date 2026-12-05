@@ -183,7 +183,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
             {results.map((r, i) => (
               <div key={i} className="flex flex-col-reverse rounded-[20px] bg-surface p-6">
                 <dt className="mt-2 text-sm text-muted">{r.label}</dt>
-                <dd className="display text-3xl font-bold">{r.value}</dd>
+                <dd className="display text-xl font-bold leading-snug md:text-2xl">{r.value}</dd>
               </div>
             ))}
           </dl>
