@@ -2,14 +2,13 @@ import type { CaseStudy } from "@/lib/content/types";
 
 // Sumber: Figma "Fortacs Company Profile" → halaman Projects & Detail Projects.
 // Proyek Sistem Penggantian Biaya (Sectoor) punya detail di Figma; proyek lain ditulis
-// hanya dari yang terlihat di layar desainnya (spesifikasi HM-UIUX). Tahun, metrik,
-// dan stack belum dikonfirmasi — jangan diisi tanpa konfirmasi klien.
+// hanya dari yang terlihat di layar desainnya (spesifikasi HM-UIUX). Tahun dari pemilik
+// (2026-12-05). "Hasil" berisi fakta lingkup dari data case study, bukan metrik kinerja —
+// metrik dan stack jangan diisi tanpa konfirmasi klien.
 // Layanan mengikuti pemetaan kategori: Aplikasi Seluler → mobile-development,
 // Profil Perusahaan → website-development, lainnya → web-app-development (+ ui-ux-design).
 
 const cover = (slug: string) => `/images/works/works-${slug}-cover-1200x780.webp`;
-
-const resultsTbd = [{ label: "[TBD: Metrik]", value: "[TBD]" }];
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -18,7 +17,7 @@ export const caseStudies: CaseStudy[] = [
     client: "PT Sectoor Indonesia",
     categories: ["Aplikasi Situs Web"],
     industry: "Logistik & Kurir",
-    year: "[TBD]",
+    year: "2025",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Platform pengajuan, persetujuan, dan pelacakan penggantian biaya operasional untuk kurir dan karyawan lapangan.",
@@ -36,7 +35,11 @@ export const caseStudies: CaseStudy[] = [
       "Dasbor & Riwayat — pembaruan status klaim dan akses ke pengajuan sebelumnya secara real-time.",
     ],
     deliverables: ["UI/UX Design", "Sistem Penggantian Biaya untuk Kurir", "Cloud Hosting & Domain", "Dukungan dan Pemeliharaan"],
-    results: [{ label: "[TBD: Metrik]", value: "[TBD]" }],
+    results: [
+      { label: "Lingkup", value: "UI/UX + Web App" },
+      { label: "Fitur utama", value: "5 fitur" },
+      { label: "Platform", value: "Web responsif" },
+    ],
     stack: ["Figma", "FigJam", "Tailwind CSS", "React", "Vue.js", "Spreadsheet"],
     cover: cover("sectoor-reimbursement"),
   },
@@ -46,7 +49,7 @@ export const caseStudies: CaseStudy[] = [
     client: "PT Sectoor Indonesia",
     categories: ["Informasi Sistem"],
     industry: "Logistik & Layanan Serah Terima Uang Tunai",
-    year: "[TBD]",
+    year: "2025",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Sistem berbasis web untuk mengelola serah terima uang dari outlet nasabah, lengkap dengan rincian pecahan, data petugas, dan hak akses.",
@@ -65,7 +68,11 @@ export const caseStudies: CaseStudy[] = [
       "Dasbor Ringkasan — grafik bulanan jumlah nasabah dan lokasi serta aktivitas serah terima terbaru.",
     ],
     deliverables: ["UI/UX Design", "Dashboard Admin"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX + Web App" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Peran pengguna", value: "3 peran" },
+    ],
     stack: [],
     cover: cover("sectoor-reimbursement-cms"),
   },
@@ -75,7 +82,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Neo Group",
     categories: ["E-Commerce"],
     industry: "Kesehatan & Gaya Hidup",
-    year: "[TBD]",
+    year: "2025",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Toko online produk kesehatan dan gaya hidup Neo yang sekaligus menjadi pintu masuk program membership bagi pembeli.",
@@ -94,7 +101,11 @@ export const caseStudies: CaseStudy[] = [
       "Pemilih Bahasa — pengaturan bahasa tampilan di header.",
     ],
     deliverables: ["UI/UX Design", "Aplikasi Web E-Commerce"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX + Web App" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Lini produk", value: "4 lini" },
+    ],
     stack: [],
     cover: cover("neo-group-ecommerce"),
   },
@@ -104,7 +115,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Neo Group",
     categories: ["Informasi Sistem"],
     industry: "Kesehatan & Gaya Hidup",
-    year: "[TBD]",
+    year: "2025",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Back-office untuk mengelola produk, pesanan, jaringan dealer, program pemasaran, dan konten e-commerce Neo Group dalam satu panel.",
@@ -123,7 +134,11 @@ export const caseStudies: CaseStudy[] = [
       "Akses Berbasis Peran — akun Admin dan Super Admin.",
     ],
     deliverables: ["UI/UX Design", "Dashboard Admin"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX + Web App" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Grup menu", value: "7 grup" },
+    ],
     stack: [],
     cover: cover("neo-group-cms"),
   },
@@ -133,7 +148,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Neo Group",
     categories: ["Aplikasi Situs Web"],
     industry: "Penjualan Jaringan Produk Kesehatan",
-    year: "[TBD]",
+    year: "2025",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Aplikasi untuk dealer Neo Group memantau komisi, penjualan, kinerja tim, dan misi, serta membagikan tautan referral.",
@@ -152,7 +167,11 @@ export const caseStudies: CaseStudy[] = [
       "Profil Dealer — data diri dan ID dealer.",
     ],
     deliverables: ["UI/UX Design", "Aplikasi Web Dealer (tampilan seluler)"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX + Web App" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Platform", value: "Web mobile-first" },
+    ],
     stack: [],
     cover: cover("neo-group-mlm"),
   },
@@ -162,7 +181,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Kabupaten Sumedang",
     categories: ["Informasi Sistem"],
     industry: "Pemerintahan Daerah — Penanaman Modal & Perizinan",
-    year: "[TBD]",
+    year: "2025",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Dasbor data untuk memantau capaian NIB, realisasi investasi per sektor, dan perizinan di Kabupaten Sumedang terhadap target.",
@@ -181,7 +200,11 @@ export const caseStudies: CaseStudy[] = [
       "Navigasi Tab per Topik — NIB, Investasi, Perizinan Mandiri, dan Persetujuan Bangun Gedung.",
     ],
     deliverables: ["UI/UX Design", "Dashboard Data"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX + Web App" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Topik dasbor", value: "4 tab" },
+    ],
     stack: [],
     cover: cover("pmstp-sumedang-dashboard"),
   },
@@ -191,7 +214,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Diagnos",
     categories: ["Sistem Manajemen Pembelajaran"],
     industry: "Kesehatan — Laboratorium Diagnostik",
-    year: "[TBD]",
+    year: "2025",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Platform kursus online Diagnos dengan katalog kursus, materi video, kurikulum terstruktur, dan sertifikat digital bagi peserta.",
@@ -208,7 +231,11 @@ export const caseStudies: CaseStudy[] = [
       "Sertifikat Digital — pratinjau sertifikat dan opsi unduh.",
     ],
     deliverables: ["UI/UX Design", "Aplikasi Web Pembelajaran (LMS)"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX + Web App" },
+      { label: "Fitur utama", value: "4 fitur" },
+      { label: "Kredensial", value: "Sertifikat digital" },
+    ],
     stack: [],
     cover: "/images/works/works-lms-diagnos-cover-1200x780.webp",
   },
@@ -218,7 +245,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Diagnos",
     categories: ["E-Commerce"],
     industry: "Kesehatan — Laboratorium Diagnostik",
-    year: "[TBD]",
+    year: "2025",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Katalog online produk dan paket layanan diagnostik Diagnos, lengkap dengan harga promo, pencarian, dan detail layanan.",
@@ -236,7 +263,11 @@ export const caseStudies: CaseStudy[] = [
       "Kontak Cepat — WhatsApp dan call center di top bar.",
     ],
     deliverables: ["UI/UX Design", "Aplikasi Web E-Commerce"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX + Web App" },
+      { label: "Fitur utama", value: "5 fitur" },
+      { label: "Kanal kontak", value: "WhatsApp & telepon" },
+    ],
     stack: [],
     cover: "/images/works/works-e-commerce-diagnos-cover-1200x780.webp",
   },
@@ -246,7 +277,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Diagnos",
     categories: ["Profil Perusahaan"],
     industry: "Kesehatan — Laboratorium Klinik & Diagnostik",
-    year: "[TBD]",
+    year: "2025",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil Laboratorium Diagnos yang memperkenalkan layanan laboratorium, promo, kredibilitas, lokasi cabang, dan informasi investor.",
@@ -265,7 +296,11 @@ export const caseStudies: CaseStudy[] = [
       "Kontak Instan — tombol WhatsApp mengambang.",
     ],
     deliverables: ["UI/UX Design", "Website Profil Perusahaan", "Aplikasi DNAandMe"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX + Website" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Cakupan", value: "Website + aplikasi" },
+    ],
     stack: [],
     cover: "/images/works/works-laboratorium-klinis-diagnos-cover-1200x780.webp",
   },
@@ -276,7 +311,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Tantri",
     categories: ["Aplikasi Seluler"],
     industry: "F&B (Restoran & Kafe)",
-    year: "[TBD]",
+    year: "2023",
     services: ["ui-ux-design"],
     summary:
       "Aplikasi seluler bagi pelanggan merchant Tantri untuk menemukan restoran dan kafe, melihat menu, memesan, dan mengumpulkan poin loyalitas.",
@@ -295,7 +330,11 @@ export const caseStudies: CaseStudy[] = [
       "Pelacakan Pesanan — daftar pesanan yang sedang berjalan.",
     ],
     deliverables: ["UI/UX Design Aplikasi Seluler Pelanggan"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX Design" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Platform", value: "Aplikasi seluler" },
+    ],
     stack: [],
     cover: "/images/works/works-aplikasi-pelanggan-tantri-cover-1200x780.webp",
   },
@@ -306,7 +345,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Tantri",
     categories: ["Aplikasi Situs Web"],
     industry: "F&B (Restoran & Kafe)",
-    year: "[TBD]",
+    year: "2023",
     services: ["ui-ux-design"],
     summary:
       "Web pemesanan yang dibuka lewat scan QR untuk melihat menu outlet, memesan makan di tempat atau diantar, dan memantau status pesanan.",
@@ -325,7 +364,11 @@ export const caseStudies: CaseStudy[] = [
       "Status Pesanan — informasi order lengkap dan tombol hubungi penjual.",
     ],
     deliverables: ["UI/UX Design Web Pemesanan (mobile-first)"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX Design" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Platform", value: "Web mobile-first" },
+    ],
     stack: [],
     cover: "/images/works/works-menu-qr-pemesanan-online-tantri-cover-1200x780.webp",
   },
@@ -336,7 +379,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Tantri",
     categories: ["Aplikasi Seluler", "Aplikasi Situs Web"],
     industry: "F&B (Restoran, Kafe & Bisnis Kuliner)",
-    year: "[TBD]",
+    year: "2023",
     services: ["ui-ux-design"],
     summary:
       "Desain UI/UX sistem kasir Tantri untuk bisnis F&B, mencakup alur kasir, pesanan, pembayaran, dan pengelolaan outlet.",
@@ -355,7 +398,11 @@ export const caseStudies: CaseStudy[] = [
       "Shift & Otorisasi PIN — jadwal shift, absensi, dan otorisasi PIN untuk tindakan sensitif.",
     ],
     deliverables: ["UI/UX Design"],
-    results: resultsTbd,
+    results: [
+      { label: "Lingkup", value: "UI/UX Design" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Peran pengguna", value: "3 peran" },
+    ],
     stack: [],
     // Ilustrasi cover dibuat HM Lab dengan referensi visual tantri.id (bukan tangkapan layar produk).
     cover: cover("kasir-tantri"),
