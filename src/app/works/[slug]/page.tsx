@@ -175,10 +175,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
         </Reveal>
         )}
 
-        {/* Hasil disembunyikan sampai pemilik mengisi metrik asli. */}
+        {/* Ringkasan cakupan (fakta dari data proyek, bukan metrik terukur); disembunyikan bila kosong. */}
         {results.length > 0 && (
-        <Reveal as="section" aria-labelledby="hasil">
-          <h2 id="hasil" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">Hasil</h2>
+        <Reveal as="section" aria-labelledby="cakupan">
+          <h2 id="cakupan" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+            <TwoTone title="Cakupan" accent="Proyek" />
+          </h2>
           <dl className="mt-6 grid gap-5 sm:grid-cols-3">
             {results.map((r, i) => (
               <div key={i} className="flex flex-col-reverse rounded-[20px] bg-surface p-6">
