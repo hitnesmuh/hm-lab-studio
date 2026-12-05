@@ -7,10 +7,11 @@ import Image from "next/image";
 import splashWaves from "../../../public/images/about/about-hero-screen-brand-waves-1802x1008.svg";
 import compositionLight from "../../../public/images/about/about-visimisi-brand-composition-light-960x960.svg";
 import compositionDark from "../../../public/images/about/about-visimisi-brand-composition-dark-960x960.svg";
+import { Breadcrumbs } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Tentang Kami",
-  description: "Kenali latar belakang, visi, nilai, dan cara kerja HM Lab Studio dalam merancang dan membangun produk digital.",
+  title: "Tentang Kami — Studio UI/UX Bandung",
+  description: "HM Lab Studio berdiri sejak 2020 di Bandung. Kenali visi, nilai, dan cara kerja tim desain dan engineering kami dalam membangun produk digital.",
   alternates: { canonical: "/about" },
 };
 
@@ -50,6 +51,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <Breadcrumbs items={[{ name: "Tentang", path: "/about" }]} />
       <PageHero
         title="Di balik setiap produk hebat,"
         accent="ada tim yang solid."
@@ -68,7 +70,7 @@ export default function AboutPage() {
             aria-label="Layar splash identitas HM Lab Studio: monogram HM dan wordmark"
             className="absolute inset-0 grid place-items-center bg-[#0A0E1A] text-[#FFFFFF]"
           >
-            <Image src={splashWaves} alt="" fill priority sizes="(min-width: 901px) 877px, 100vw" className="object-cover" />
+            <Image src={splashWaves} alt="" fill priority sizes="(min-width: 901px) 877px, 110vw" className="object-cover" />
             <div className="relative flex flex-col items-center gap-3 md:gap-6">
               <LogoMark className="h-auto w-[30vw] max-w-[220px]" />
               <span className="pl-[0.3em] text-xs font-semibold uppercase tracking-[0.3em] md:text-lg">HM Lab Studio</span>

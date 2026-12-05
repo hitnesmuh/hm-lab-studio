@@ -8,7 +8,7 @@ export const services: Service[] = [
     summary: "Antarmuka yang intuitif, dibangun dari riset pengguna.",
     seoTitle: "Jasa UI/UX Design",
     seoDescription:
-      "Riset pengguna, wireframe, prototipe, dan design system yang membuat produk mudah dipakai dan konsisten.",
+      "Jasa UI/UX design di Bandung: riset pengguna, wireframe, prototipe, dan design system agar produk digital Anda mudah dipakai dan siap dikembangkan.",
     problem:
       "Produk yang sulit dipahami membuat pengguna pergi sebelum melihat nilainya. Kami merancang alur yang jelas sejak awal.",
     scope: ["Riset & audit UX", "Information architecture & wireframe", "Prototipe interaktif", "Design system"],
@@ -21,7 +21,7 @@ export const services: Service[] = [
     summary: "Website cepat dan SEO-friendly yang mewakili brand Anda.",
     seoTitle: "Jasa Pembuatan Website Profesional",
     seoDescription:
-      "Website company profile dan landing page yang cepat, SEO-friendly, dan mudah dikelola.",
+      "Jasa pembuatan website company profile dan landing page yang cepat, SEO-friendly, dan mudah dikelola. Dari desain sampai online, satu tim.",
     problem:
       "Website lambat dan sulit diperbarui menghilangkan calon klien. Kami membangun situs yang cepat, rapi, dan mudah dikelola.",
     scope: ["Company profile & landing page", "Integrasi CMS", "SEO teknis", "Optimasi performa"],
@@ -34,7 +34,7 @@ export const services: Service[] = [
     summary: "Dashboard dan sistem internal yang aman dan skalabel.",
     seoTitle: "Jasa Pembuatan Web App & Dashboard",
     seoDescription:
-      "Web app, dashboard, dan sistem internal yang aman dan skalabel untuk operasional bisnis Anda.",
+      "Jasa pembuatan web app, dashboard, dan sistem informasi yang aman dan skalabel untuk operasional bisnis dan instansi. Diskusikan kebutuhan Anda.",
     problem:
       "Proses manual dan spreadsheet yang tersebar memperlambat tim. Kami membangun sistem yang menyatukan alur kerja Anda.",
     scope: ["Dashboard & sistem internal", "Integrasi API", "Autentikasi & hak akses", "Arsitektur skalabel"],
@@ -47,7 +47,7 @@ export const services: Service[] = [
     summary: "Aplikasi Android & iOS dari desain sampai rilis.",
     seoTitle: "Jasa Pembuatan Aplikasi Android & iOS",
     seoDescription:
-      "Aplikasi mobile Android dan iOS dari desain hingga rilis ke Play Store dan App Store.",
+      "Jasa pembuatan aplikasi Android dan iOS, dari desain UI/UX, development, sampai rilis ke Play Store dan App Store. Konsultasikan ide aplikasi Anda.",
     problem:
       "Aplikasi yang lambat dan sering crash merusak kepercayaan pengguna. Kami membangun aplikasi yang stabil dan nyaman dipakai.",
     scope: ["Aplikasi Android & iOS", "Desain mobile-first", "Integrasi backend", "Rilis ke store"],

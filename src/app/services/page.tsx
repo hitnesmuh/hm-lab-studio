@@ -3,7 +3,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { CtaBanner } from "@/components/cta-banner";
 import { ButtonLink, FeatureSplit, PageHero, container } from "@/components/page-sections";
 import { Chevron } from "@/components/ui/button";
-import { JsonLd } from "@/components/json-ld";
+import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { servicesFaq } from "@/content/faq";
 import { getServices } from "@/lib/content";
 import type { StaticImageData } from "next/image";
@@ -17,7 +17,7 @@ import mobileDark from "../../../public/images/services/services-mobile-illustra
 
 export const metadata: Metadata = {
   title: "Layanan UI/UX, Website, Web App & Mobile",
-  description: "Empat layanan inti dari riset UX sampai rilis aplikasi. Pilih layanan yang sesuai kebutuhan bisnis Anda.",
+  description: "Jasa UI/UX design, pembuatan website, web app, dan aplikasi mobile dalam satu tim. Lihat lingkup, estimasi durasi, dan cara kerja setiap layanan.",
   alternates: { canonical: "/services" },
 };
 
@@ -49,6 +49,7 @@ const splitName = (name: string) => {
 export default function ServicesPage() {
   return (
     <>
+      <Breadcrumbs items={[{ name: "Layanan", path: "/services" }]} />
       <PageHero
         title="Layanan UI/UX, Website,"
         accent="Web App & Mobile Development"

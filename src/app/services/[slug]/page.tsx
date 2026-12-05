@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getCaseStudiesByService, getService, getServices } from "@/lib/content";
 import { ButtonLink, PageHero, ProjectCard, TwoTone, container } from "@/components/page-sections";
 import { CtaBanner } from "@/components/cta-banner";
-import { JsonLd } from "@/components/json-ld";
+import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -26,6 +26,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
 
   return (
     <>
+      <Breadcrumbs items={[{ name: "Layanan", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

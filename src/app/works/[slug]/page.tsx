@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { getCaseStudies, getCaseStudy, getCaseStudyGallery, getService } from "@/lib/content";
 import { CtaBanner } from "@/components/cta-banner";
 import { ButtonLink, TwoTone, container } from "@/components/page-sections";
-import { JsonLd } from "@/components/json-ld";
+import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/works/[slug]">): 
   const c = getCaseStudy(slug);
   if (!c) return {};
   return {
-    title: `${c.title} oleh ${c.client} — Studi Kasus`,
+    title: `${c.title} oleh ${c.client}`.length > 42 ? `${c.title} oleh ${c.client}` : `${c.title} oleh ${c.client} — Studi Kasus`,
     description: c.summary,
     alternates: { canonical: `/works/${c.slug}` },
   };
@@ -39,6 +39,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
 
   return (
     <article>
+      <Breadcrumbs items={[{ name: "Karya", path: "/works" }, { name: c.title, path: `/works/${c.slug}` }]} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -64,7 +65,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
           </div>
           <div className="rise-solid relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-[16px] bg-line [--d:0.15s] p-4 text-center text-sm text-muted md:w-[520px]">
             {c.cover ? (
-              <Image src={c.cover} alt={`Tampilan ${c.title} oleh ${c.client}`} fill priority sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
+              <Image src={c.cover} alt={`Tampilan ${c.title} oleh ${c.client}`} fill priority sizes="(min-width: 768px) 520px, 110vw" className="object-cover" />
             ) : (
               "[TBD: mockup layar proyek]"
             )}
@@ -120,7 +121,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
                       alt={g.alt}
                       width={g.width}
                       height={g.height}
-                      sizes={gallery.length >= 3 ? "(min-width: 768px) 376px, 100vw" : `(min-width: 640px) ${Math.round(g.width * 1.1)}px, 50vw`}
+                      sizes={gallery.length >= 3 ? "(min-width: 768px) 376px, 110vw" : `(min-width: 640px) ${Math.round(g.width * 1.1)}px, 50vw`}
                       className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   </Reveal>

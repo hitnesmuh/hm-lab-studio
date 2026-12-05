@@ -27,12 +27,14 @@ export function HomeHero() {
       <div className={container}>
         <div className="relative rounded-[24px] border border-line bg-surface/60 px-4 pt-14 backdrop-blur-[10px] md:rounded-[40px] md:px-16 md:pt-20">
           <div className="text-center">
-            <p className="rise mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-xs font-medium md:text-sm">
-              <span className="pulse-dot size-2 rounded-full bg-success text-success" aria-hidden="true" />
-              Studio UI/UX & Software · {site.location}
-            </p>
-            <h1 className="rise-solid display mt-6 text-[clamp(2.25rem,5.5vw,4.5rem)] font-bold leading-[1.15] [--d:0.05s] md:leading-[1.3]">
-              Dirancang rapi, <span className="text-muted">dibangun andal.</span>
+            <h1>
+              <span className="rise mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-xs font-medium md:text-sm">
+                <span className="pulse-dot size-2 rounded-full bg-success text-success" aria-hidden="true" />
+                Studio UI/UX & Software House di Bandung
+              </span>
+              <span className="rise-solid display mt-6 block text-[clamp(2.25rem,5.5vw,4.5rem)] font-bold leading-[1.15] [--d:0.05s] md:leading-[1.3]">
+                Dirancang rapi, <span className="text-muted">dibangun andal.</span>
+              </span>
             </h1>
             <p className="rise mx-auto mt-4 max-w-3xl text-muted [--d:0.15s] md:text-lg">
               Website, web app, dan aplikasi mobile untuk bisnis, startup, dan instansi yang ingin tumbuh lewat digital.
@@ -105,7 +107,7 @@ export function HomeAbout() {
     <section aria-labelledby="siapa-kami" className={`${container} mt-24 md:mt-[120px]`}>
       <div className="flex flex-col items-center gap-10 md:flex-row md:justify-between">
         <Reveal variant="left" className="w-full max-w-[480px]">
-          <div className="group grid aspect-square w-full place-items-center rounded-[20px] border border-line bg-surface">
+          <div className="group grid aspect-[16/9] w-full place-items-center md:aspect-square rounded-[20px] border border-line bg-surface">
             <LogoMark className="w-3/5 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
           </div>
         </Reveal>
@@ -185,7 +187,7 @@ export function HomeServices({ services }: { services: Service[] }) {
             <Image
               src={servicesImage}
               alt="Tim merancang wireframe di atas kertas"
-              sizes="(min-width: 1024px) 627px, 100vw"
+              sizes="(min-width: 1024px) 627px, 110vw"
               className="h-[240px] w-full object-cover transition-transform duration-700 hover:scale-105 motion-reduce:transition-none md:h-[336px]"
             />
           </Reveal>

@@ -44,8 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             email: site.email,
             telephone: "+6285111587733",
             address: { "@type": "PostalAddress", addressLocality: "Bandung", addressCountry: "ID" },
+            areaServed: { "@type": "Country", name: "Indonesia" },
+            knowsAbout: ["UI/UX Design", "Website Development", "Web App Development", "Mobile App Development"],
           }}
         />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url, inLanguage: "id-ID" }} />
         <Header />
         <main id="main" className="flex-1">
           {children}

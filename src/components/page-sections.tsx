@@ -193,7 +193,7 @@ export function FeatureSplit({
                 src={image}
                 alt={imageAlt}
                 fill
-                sizes="(min-width: 768px) 521px, 100vw"
+                sizes="(min-width: 768px) 521px, 110vw"
                 className={`object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none ${imageDark ? "dark:hidden" : ""}`}
               />
               {imageDark && (
@@ -201,7 +201,7 @@ export function FeatureSplit({
                   src={imageDark}
                   alt={imageAlt}
                   fill
-                  sizes="(min-width: 768px) 521px, 100vw"
+                  sizes="(min-width: 768px) 521px, 110vw"
                   className="hidden object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none dark:block"
                 />
               )}
@@ -242,7 +242,7 @@ export function ProjectCard({ study }: { study: CaseStudy }) {
             src={study.cover}
             alt={`Tampilan ${study.title} oleh ${study.client}`}
             fill
-            sizes="(min-width: 768px) 400px, 100vw"
+            sizes="(min-width: 768px) 400px, 110vw"
             className="object-cover transition duration-500 group-hover:scale-[1.05] motion-reduce:group-hover:scale-100"
           />
         ) : (
@@ -251,11 +251,11 @@ export function ProjectCard({ study }: { study: CaseStudy }) {
       </div>
       <div className="flex min-w-0 flex-col gap-0.5 px-4">
         <p className="text-sm text-muted">{study.categories.join(" & ")}</p>
-        <h3 className="flex items-center gap-2 text-xl font-bold">
-          <span className="truncate">
+        <h3 className="flex items-start gap-2 text-xl font-bold leading-snug">
+          <span className="line-clamp-2">
             {study.title} oleh {study.client}
           </span>
-          <Chevron className="size-5 shrink-0 -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none" />
+          <Chevron className="mt-1 size-5 shrink-0 -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none" />
         </h3>
       </div>
     </Link>

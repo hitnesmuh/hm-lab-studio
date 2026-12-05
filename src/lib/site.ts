@@ -2,7 +2,7 @@ export const site = {
   name: "HM Lab Studio",
   tagline: "Dirancang rapi, dibangun andal.",
   description:
-    "Studio UI/UX & software di Bandung. Kami merancang dan membangun website, web app, dan aplikasi mobile untuk bisnis, startup, dan instansi, dari riset sampai rilis dalam satu tim.",
+    "Studio UI/UX & software house di Bandung. Jasa pembuatan website, web app, dan aplikasi mobile untuk bisnis dan instansi, dari riset sampai rilis.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   // Situs tidak diindeks sampai konten final siap. Set ALLOW_INDEXING=true di Vercel saat go-live.
   allowIndexing: process.env.ALLOW_INDEXING === "true",

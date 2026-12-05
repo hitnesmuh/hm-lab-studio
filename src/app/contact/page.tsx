@@ -5,10 +5,11 @@ import { ContactForm } from "./contact-form";
 import { PageBanner, container } from "@/components/page-sections";
 import { site } from "@/lib/site";
 import contactBanner from "../../../public/images/pages/contact-banner.jpg";
+import { Breadcrumbs } from "@/components/json-ld";
 
 export const metadata: Metadata = {
   title: "Hubungi Kami — Diskusikan Proyek Anda",
-  description: `Ceritakan kebutuhan proyek Anda. Tim kami membalas dalam ${site.replyTime}.`,
+  description: `Konsultasikan proyek website, web app, atau aplikasi mobile Anda dengan HM Lab Studio. Isi form singkat, kami balas dalam ${site.replyTime}.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -33,6 +34,7 @@ const nextSteps = [
 export default function ContactPage() {
   return (
     <>
+      <Breadcrumbs items={[{ name: "Kontak", path: "/contact" }]} />
       <PageBanner
         title="Mari Berbincang,"
         accent="Hubungi Kami"
