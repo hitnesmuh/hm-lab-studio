@@ -210,7 +210,7 @@ export const caseStudies: CaseStudy[] = [
     deliverables: ["UI/UX Design", "Aplikasi Web Pembelajaran (LMS)"],
     results: resultsTbd,
     stack: [],
-    cover: "/images/works/works-lms-diagnos-cover-600x390.webp",
+    cover: "/images/works/works-lms-diagnos-cover-1200x780.webp",
   },
   {
     slug: "e-commerce-diagnos",
@@ -238,7 +238,7 @@ export const caseStudies: CaseStudy[] = [
     deliverables: ["UI/UX Design", "Aplikasi Web E-Commerce"],
     results: resultsTbd,
     stack: [],
-    cover: "/images/works/works-e-commerce-diagnos-cover-600x390.webp",
+    cover: "/images/works/works-e-commerce-diagnos-cover-1200x780.webp",
   },
   {
     slug: "laboratorium-klinis-diagnos",
@@ -267,7 +267,7 @@ export const caseStudies: CaseStudy[] = [
     deliverables: ["UI/UX Design", "Website Profil Perusahaan", "Aplikasi DNAandMe"],
     results: resultsTbd,
     stack: [],
-    cover: "/images/works/works-laboratorium-klinis-diagnos-cover-600x390.webp",
+    cover: "/images/works/works-laboratorium-klinis-diagnos-cover-1200x780.webp",
   },
   // Scope HM Lab: UI/UX design (dikonfirmasi pemilik).
   {
@@ -297,7 +297,7 @@ export const caseStudies: CaseStudy[] = [
     deliverables: ["UI/UX Design Aplikasi Seluler Pelanggan"],
     results: resultsTbd,
     stack: [],
-    cover: "/images/works/works-aplikasi-pelanggan-tantri-cover-600x390.webp",
+    cover: "/images/works/works-aplikasi-pelanggan-tantri-cover-1200x780.webp",
   },
   // Scope HM Lab: UI/UX design (dikonfirmasi pemilik).
   {
@@ -327,7 +327,7 @@ export const caseStudies: CaseStudy[] = [
     deliverables: ["UI/UX Design Web Pemesanan (mobile-first)"],
     results: resultsTbd,
     stack: [],
-    cover: "/images/works/works-menu-qr-pemesanan-online-tantri-cover-600x390.webp",
+    cover: "/images/works/works-menu-qr-pemesanan-online-tantri-cover-1200x780.webp",
   },
   // Scope HM Lab: UI/UX design (dikonfirmasi pemilik).
   {
