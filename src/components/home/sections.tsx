@@ -19,7 +19,7 @@ export function HomeHero({ studies }: { studies: CaseStudy[] }) {
   const withCover = studies.filter((s) => s.cover);
   const [main, left, right] = withCover;
   return (
-    <PointerParallax as="section" className="relative overflow-x-clip pb-16 pt-8 md:pb-24 md:pt-10">
+    <PointerParallax as="section" className="relative overflow-x-clip pb-16 pt-14 md:pb-24 md:pt-20">
       {/* Cahaya aksen + gelombang dekoratif (bukan konten). */}
       <div aria-hidden="true" className="layer pointer-events-none absolute left-1/2 top-[38%] size-[620px] -translate-x-1/2 rounded-full bg-accent/25 blur-[120px] [--depth:-30px] md:size-[820px]" />
       <div
@@ -30,19 +30,15 @@ export function HomeHero({ studies }: { studies: CaseStudy[] }) {
       <div className={`${container} relative`}>
         <div className="text-center">
           <h1>
-            <span className="rise mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-xs font-medium backdrop-blur md:text-sm">
-              <span className="pulse-dot size-2 rounded-full bg-accent text-accent" aria-hidden="true" />
-              Studio UI/UX & Software House di Bandung
-            </span>
-            <span className="rise-solid display mt-6 block text-[clamp(2.5rem,7vw,6rem)] font-bold leading-[1.05] [--d:0.05s]">
+            <span className="rise-solid display block text-[clamp(2.5rem,7vw,6rem)] font-bold leading-[1.05] [--d:0.05s]">
               Dirancang rapi,
               <br />
               dibangun <span className="marker">andal.</span>
             </span>
           </h1>
           <p className="rise mx-auto mt-6 max-w-2xl text-muted [--d:0.15s] md:text-lg">
-            Website, web app, dan aplikasi mobile untuk bisnis, startup, dan instansi yang ingin tumbuh lewat digital.
-            Satu tim menangani riset, desain, hingga rilis.
+            Studio UI/UX &amp; software house di Bandung untuk website, web app, dan aplikasi mobile bagi bisnis, startup,
+            dan instansi yang ingin tumbuh lewat digital. Satu tim menangani riset, desain, hingga rilis.
           </p>
           <div className="rise mt-10 flex flex-wrap items-center justify-center gap-2 [--d:0.25s]">
             <ButtonLink href="/contact" size="lg" variant="accent">Konsultasikan Proyek</ButtonLink>

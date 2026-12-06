@@ -20,11 +20,10 @@ export function TwoTone({ title, accent }: { title: string; accent?: string }) {
 
 /* ------------------------------------------------------------------ */
 /* Hero per halaman: tiap halaman punya komposisi sendiri (Home punya   */
-/* HomeHero 3D). Semua memakai satu <h1>: pill label + judul + highlight */
+/* HomeHero 3D). Semua memakai satu <h1>: judul + highlight lime.       */
 /* ------------------------------------------------------------------ */
 
 type HeroText = {
-  eyebrow: string;
   title: string;
   /** Frasa terakhir judul yang diberi highlight lime. */
   highlight?: string;
@@ -35,15 +34,11 @@ type HeroText = {
   size?: "lg" | "md";
 };
 
-function HeroHeading({ eyebrow, title, highlight, size = "lg", center = false }: Pick<HeroText, "eyebrow" | "title" | "highlight" | "size"> & { center?: boolean }) {
+function HeroHeading({ title, highlight, size = "lg", center = false }: Pick<HeroText, "title" | "highlight" | "size"> & { center?: boolean }) {
   return (
     <h1 className={center ? "text-center" : ""}>
-      <span className="rise inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-xs font-medium backdrop-blur md:text-sm">
-        <span className="pulse-dot size-2 rounded-full bg-accent text-accent" aria-hidden="true" />
-        {eyebrow}
-      </span>
       <span
-        className={`rise-solid display mt-6 block font-bold [--d:0.05s] ${
+        className={`rise-solid display block font-bold [--d:0.05s] ${
           size === "lg" ? "text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.05]" : "text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.1]"
         }`}
       >

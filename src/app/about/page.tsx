@@ -59,7 +59,6 @@ export default function AboutPage() {
     <>
       <Breadcrumbs items={[{ name: "Tentang", path: "/about" }]} />
       <HeroSplit
-        eyebrow="Tentang HITS Digital Studio · Sejak 2020"
         title="Di balik setiap produk hebat, ada tim yang"
         highlight="solid."
         description="Sejak 2020, HITS Digital Studio membantu bisnis dan instansi menerjemahkan proses yang rumit menjadi produk digital yang jelas, fungsional, dan berdampak nyata."

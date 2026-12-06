@@ -18,7 +18,6 @@ export default function WorksPage() {
     <>
       <Breadcrumbs items={[{ name: "Karya", path: "/works" }]} />
       <HeroDark
-        eyebrow={`Portofolio · ${studies.length} proyek 2023–2026`}
         title="Portofolio &"
         highlight="Studi Kasus"
         description="Pilihan proyek periode 2023–2026 yang menampilkan keahlian dan hasil kerja kami: website, web app, sistem informasi, e-commerce, dan aplikasi mobile."

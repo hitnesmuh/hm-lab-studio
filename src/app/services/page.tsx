@@ -26,7 +26,6 @@ export default function ServicesPage() {
     <>
       <Breadcrumbs items={[{ name: "Layanan", path: "/services" }]} />
       <HeroSplit
-        eyebrow="Layanan · 4 keahlian, 1 tim"
         title="Layanan UI/UX, Website, Web App &"
         highlight="Mobile Development"
         size="md"

@@ -48,7 +48,6 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
         }}
       />
       <HeroSplit
-        eyebrow={`Layanan · ${s.name}`}
         title={title}
         highlight={highlight}
         description={s.summary}

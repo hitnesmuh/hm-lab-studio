@@ -192,19 +192,6 @@ details[open] > .details-body {
   animation: fade-in 0.35s var(--ease-out-soft);
 }
 
-/* Titik status "sedang menerima proyek". */
-@keyframes pulse-dot {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 8px transparent;
-  }
-}
-.pulse-dot {
-  animation: pulse-dot 1.8s ease-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     transform: none !important;
@@ -215,7 +202,6 @@ details[open] > .details-body {
   .rise-solid,
   .drift,
   .fade-in,
-  .pulse-dot,
   details[open] > .details-body {
     animation: none !important;
   }

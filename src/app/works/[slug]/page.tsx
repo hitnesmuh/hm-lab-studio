@@ -50,7 +50,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
       />
       <header>
         <HeroCover
-          eyebrow={c.categories.join(" & ")}
           title={c.title}
           highlight={`oleh ${c.client}`}
           size="md"

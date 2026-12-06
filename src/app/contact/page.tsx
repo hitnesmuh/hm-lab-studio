@@ -37,7 +37,6 @@ export default function ContactPage() {
     <>
       <Breadcrumbs items={[{ name: "Kontak", path: "/contact" }]} />
       <HeroSplit
-        eyebrow={`Kontak · Balasan dalam ${site.replyTime}`}
         title="Mari berbincang,"
         highlight="hubungi kami."
         description={`Ceritakan ide atau kendala Anda. Kami balas dalam ${site.replyTime} dengan langkah awal yang jelas, tanpa komitmen.`}
