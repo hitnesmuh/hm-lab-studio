@@ -37,7 +37,7 @@ export function Header() {
       <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-4 px-4 md:h-[70px] md:px-0 lg:px-0">
         <Link
           href="/"
-          aria-label="HM Lab Studio, beranda"
+          aria-label="HITS Digital Studio, beranda"
           className="flex h-full items-center rounded-full bg-surface/80 px-5 backdrop-blur"
         >
           <Logo />
@@ -56,7 +56,7 @@ export function Header() {
                       active ? "font-semibold text-ink" : "text-muted hover:text-ink"
                     }`}
                   >
-                    {active && <span aria-hidden="true" className="size-2 rounded-full bg-ink" />}
+                    {active && <span aria-hidden="true" className="size-2 rounded-full bg-accent ring-2 ring-ink/10" />}
                     {item.label}
                   </Link>
                 </li>
@@ -67,7 +67,7 @@ export function Header() {
 
         <div className="hidden h-full items-center gap-5 rounded-full bg-surface/80 pl-5 pr-3 backdrop-blur lg:flex">
           <ThemeToggle />
-          <ButtonLink href="/contact">Diskusikan Proyek</ButtonLink>
+          <ButtonLink href="/contact" variant="accent">Diskusikan Proyek</ButtonLink>
         </div>
 
         <div className="flex h-full items-center gap-2 lg:hidden">
@@ -105,7 +105,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <ButtonLink href="/contact" size="lg" onClick={() => setOpen(false)} className="mt-10 w-full">
+          <ButtonLink href="/contact" size="lg" variant="accent" onClick={() => setOpen(false)} className="mt-10 w-full">
             Diskusikan Proyek
           </ButtonLink>
         </div>

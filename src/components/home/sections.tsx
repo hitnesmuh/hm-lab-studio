@@ -5,59 +5,121 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { LogoMark } from "@/components/logo";
 import type { CaseStudy, Service } from "@/lib/content";
-import { DeviceMockup, ProjectCard } from "@/components/page-sections";
+import { ProjectCard } from "@/components/page-sections";
+import { PointerParallax } from "@/components/ui/pointer-parallax";
 import { tools } from "@/content/tools";
 import { site } from "@/lib/site";
 import heroWaves from "../../../public/images/home/hero-waves.webp";
 import servicesImage from "../../../public/images/home/services.jpg";
-import heroScreenLight from "../../../public/images/home/home-hero-screen-services-light-1802x1008.webp";
-import heroScreenDark from "../../../public/images/home/home-hero-screen-services-dark-1802x1008.webp";
 
 const container = "mx-auto max-w-[1240px] px-4 md:px-0";
 
-export function HomeHero() {
+/** Hero: panggung 3D portofolio — mockup utama + kartu proyek melayang (parallax kursor & scroll). */
+export function HomeHero({ studies }: { studies: CaseStudy[] }) {
+  const withCover = studies.filter((s) => s.cover);
+  const [main, left, right] = withCover;
   return (
-    <section className="relative overflow-hidden pb-[110px] pt-4 md:pb-[134px]">
-      {/* Gelombang dekoratif sebagai background CSS (sumbernya 522px; bukan konten). */}
+    <PointerParallax as="section" className="relative overflow-x-clip pb-16 pt-8 md:pb-24 md:pt-10">
+      {/* Cahaya aksen + gelombang dekoratif (bukan konten). */}
+      <div aria-hidden="true" className="layer pointer-events-none absolute left-1/2 top-[38%] size-[620px] -translate-x-1/2 rounded-full bg-accent/25 blur-[120px] [--depth:-30px] md:size-[820px]" />
       <div
         aria-hidden="true"
         style={{ backgroundImage: `url(${heroWaves.src})` }}
-        className="drift pointer-events-none absolute left-1/2 top-1/2 aspect-[522/370] w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-60 mix-blend-difference dark:mix-blend-screen"
+        className="drift pointer-events-none absolute left-1/2 top-1/2 aspect-[522/370] w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-50 mix-blend-difference dark:mix-blend-screen"
       />
-      <div className={container}>
-        <div className="relative rounded-[24px] border border-line bg-surface/60 px-4 pt-14 backdrop-blur-[10px] md:rounded-[40px] md:px-16 md:pt-20">
-          <div className="text-center">
-            <h1>
-              <span className="rise mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-xs font-medium md:text-sm">
-                <span className="pulse-dot size-2 rounded-full bg-success text-success" aria-hidden="true" />
-                Studio UI/UX & Software House di Bandung
-              </span>
-              <span className="rise-solid display mt-6 block text-[clamp(2.25rem,5.5vw,4.5rem)] font-bold leading-[1.15] [--d:0.05s] md:leading-[1.3]">
-                Dirancang rapi, <span className="text-muted">dibangun andal.</span>
-              </span>
-            </h1>
-            <p className="rise mx-auto mt-4 max-w-3xl text-muted [--d:0.15s] md:text-lg">
-              Website, web app, dan aplikasi mobile untuk bisnis, startup, dan instansi yang ingin tumbuh lewat digital.
-              Satu tim menangani riset, desain, hingga rilis. Anda cukup fokus ke bisnis.
-            </p>
-          </div>
-          <div className="rise mt-10 flex flex-wrap items-center justify-center gap-2 [--d:0.25s] md:mt-12">
-            <ButtonLink href="/contact" size="lg">Konsultasikan Proyek</ButtonLink>
-            <ButtonLink href="/works" size="lg" variant="ghost">Lihat Studi Kasus</ButtonLink>
-          </div>
-          <p className="rise mt-4 text-center text-xs text-muted [--d:0.3s] md:text-sm">
-            Balasan dalam {site.replyTime} · Tanpa komitmen
+      <div className={`${container} relative`}>
+        <div className="text-center">
+          <h1>
+            <span className="rise mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-xs font-medium backdrop-blur md:text-sm">
+              <span className="pulse-dot size-2 rounded-full bg-accent text-accent" aria-hidden="true" />
+              Studio UI/UX & Software House di Bandung
+            </span>
+            <span className="rise-solid display mt-6 block text-[clamp(2.5rem,7vw,6rem)] font-bold leading-[1.05] [--d:0.05s]">
+              Dirancang rapi,
+              <br />
+              dibangun <span className="marker">andal.</span>
+            </span>
+          </h1>
+          <p className="rise mx-auto mt-6 max-w-2xl text-muted [--d:0.15s] md:text-lg">
+            Website, web app, dan aplikasi mobile untuk bisnis, startup, dan instansi yang ingin tumbuh lewat digital.
+            Satu tim menangani riset, desain, hingga rilis.
           </p>
-          <div className="rise-solid [--d:0.2s]">
-            <DeviceMockup
-              image={heroScreenLight}
-              imageDark={heroScreenDark}
-              alt="Tangkapan layar halaman Layanan situs HM Lab Studio"
-              priority
-            />
+          <div className="rise mt-10 flex flex-wrap items-center justify-center gap-2 [--d:0.25s]">
+            <ButtonLink href="/contact" size="lg" variant="accent">Konsultasikan Proyek</ButtonLink>
+            <ButtonLink href="/works" size="lg" variant="ghost">Lihat Portofolio</ButtonLink>
           </div>
+          <p className="rise mt-4 text-xs text-muted [--d:0.3s] md:text-sm">Balasan dalam {site.replyTime} · Tanpa komitmen</p>
         </div>
+
+        {main && (
+          <div className="rise-solid relative mx-auto mt-14 max-w-[1000px] [--d:0.2s] md:mt-20">
+            {/* Kartu samping (desktop) — kedalaman berbeda untuk efek 3D. */}
+            {left && (
+              <div aria-hidden="true" className="layer absolute -left-6 top-10 hidden w-[34%] [--depth:-26px] md:block lg:-left-24">
+                <div className="parallax [--p:50px]">
+                  <div className="float overflow-hidden rounded-[18px] border border-line shadow-2xl [transform:perspective(1200px)_rotateY(18deg)_rotateZ(-4deg)] [animation-delay:-2s]">
+                    <Image src={left.cover!} alt="" width={1200} height={780} sizes="340px" className="block h-auto w-full" />
+                  </div>
+                </div>
+              </div>
+            )}
+            {right && (
+              <div aria-hidden="true" className="layer absolute -right-6 top-24 hidden w-[34%] [--depth:-34px] md:block lg:-right-24">
+                <div className="parallax [--p:70px]">
+                  <div className="float overflow-hidden rounded-[18px] border border-line shadow-2xl [transform:perspective(1200px)_rotateY(-18deg)_rotateZ(4deg)] [animation-delay:-4s]">
+                    <Image src={right.cover!} alt="" width={1200} height={780} sizes="340px" className="block h-auto w-full" />
+                  </div>
+                </div>
+              </div>
+            )}
+            {/* Mockup utama */}
+            <div className="layer relative z-10 mx-auto w-full md:w-[70%] [--depth:14px]">
+              <Link href={`/works/${main.slug}`} className="group block">
+                <div className="overflow-hidden rounded-t-[20px] border-[8px] border-b-[14px] border-[#0A0E1A] bg-[#0A0E1A] shadow-[0_40px_80px_-30px_rgb(10_14_26/0.6)] md:rounded-t-[28px] md:border-[12px] md:border-b-[20px]">
+                  <Image
+                    src={main.cover!}
+                    alt={`Tampilan ${main.title} oleh ${main.client}`}
+                    width={1200}
+                    height={780}
+                    priority
+                    sizes="(min-width: 768px) 700px, 110vw"
+                    className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
+                  />
+                </div>
+                <div className="mx-auto h-3 w-[112%] -translate-x-[5.4%] rounded-b-[14px] bg-gradient-to-b from-[#2a2f3d] to-[#0A0E1A]" aria-hidden="true" />
+                <p className="mt-4 text-center text-sm text-muted">
+                  Studi kasus: <span className="font-semibold text-ink group-hover:underline">{main.title} — {main.client}</span>
+                </p>
+              </Link>
+            </div>
+          </div>
+        )}
       </div>
+    </PointerParallax>
+  );
+}
+
+/** Dinding portofolio 3D: dua baris cover yang bergerak berlawanan arah di bidang miring. */
+export function HomeShowcase({ studies }: { studies: CaseStudy[] }) {
+  const covers = studies.filter((s) => s.cover);
+  const rows = [covers.slice(0, Math.ceil(covers.length / 2)), covers.slice(Math.ceil(covers.length / 2))];
+  return (
+    <section aria-label="Cuplikan portofolio" className="relative mt-8 h-[300px] overflow-hidden md:h-[460px]">
+      <div aria-hidden="true" className="wall-3d absolute inset-x-[-10%] top-6 flex flex-col gap-4 md:top-10 md:gap-6">
+        {rows.map((row, r) => (
+          <div key={r} className={`flex w-max gap-4 motion-reduce:animate-none md:gap-6 ${r === 0 ? "animate-marquee" : "animate-marquee [animation-direction:reverse]"}`}>
+            {[0, 1].map((copy) =>
+              row.map((s) => (
+                <div key={`${copy}-${s.slug}`} className="w-[240px] shrink-0 overflow-hidden rounded-[14px] border border-line bg-surface md:w-[360px]">
+                  <Image src={s.cover!} alt="" width={1200} height={780} sizes="(min-width: 768px) 360px, 240px" className="block h-auto w-full" />
+                </div>
+              )),
+            )}
+          </div>
+        ))}
+      </div>
+      {/* Pudar di tepi atas/bawah agar menyatu dengan latar. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--color-bg),transparent_22%,transparent_78%,var(--color-bg))]" />
     </section>
   );
 }
@@ -118,7 +180,7 @@ export function HomeAbout() {
           </h2>
           <p className="mt-4 text-muted md:text-lg">
             Banyak proyek digital tersendat bukan karena idenya, tetapi karena desain dan development berjalan
-            sendiri-sendiri. Di HM Lab Studio, desainer dan engineer bekerja dalam satu alur sejak hari pertama, sehingga
+            sendiri-sendiri. Di HITS Digital Studio, desainer dan engineer bekerja dalam satu alur sejak hari pertama, sehingga
             yang Anda setujui di desain adalah yang benar-benar dirilis.
           </p>
           <ul className="mt-6 space-y-3">
@@ -130,7 +192,7 @@ export function HomeAbout() {
             ))}
           </ul>
           <div className="mt-10 flex flex-wrap gap-2">
-            <ButtonLink href="/contact" size="lg">Konsultasikan Proyek</ButtonLink>
+            <ButtonLink href="/contact" size="lg" variant="accent">Konsultasikan Proyek</ButtonLink>
             <ButtonLink href="/about" size="lg" variant="ghost">Kenali Kami</ButtonLink>
           </div>
         </Reveal>
@@ -141,7 +203,7 @@ export function HomeAbout() {
 
 function CheckIcon() {
   return (
-    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink text-on-ink" aria-hidden="true">
+    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent text-on-accent" aria-hidden="true">
       <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="3">
         <path d="m5 12 5 5 9-10" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -162,8 +224,8 @@ export function HomeProjects({ studies }: { studies: CaseStudy[] }) {
       />
       <div className="grid gap-5 md:grid-cols-3">
         {studies.map((s, i) => (
-          <Reveal key={s.slug} delay={(i % 3) * 0.1}>
-            <ProjectCard study={s} />
+          <Reveal key={s.slug} delay={(i % 3) * 0.1} className={i === 0 ? "md:col-span-2 md:row-span-2" : ""}>
+            <ProjectCard study={s} featured={i === 0} />
           </Reveal>
         ))}
       </div>
@@ -263,7 +325,7 @@ export function HomeProcess() {
             as="li"
             key={st.title}
             delay={i * 0.12}
-            className="group relative rounded-[20px] border border-line bg-surface p-6 transition-colors duration-300 hover:bg-ink hover:text-on-ink"
+            className="group relative rounded-[20px] border border-line bg-surface p-6 transition-colors duration-300 hover:-translate-y-1 hover:bg-ink hover:text-on-ink"
           >
             <span className="display text-4xl font-bold text-muted transition-colors duration-300 group-hover:text-on-ink/60">
               {String(i + 1).padStart(2, "0")}

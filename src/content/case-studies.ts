@@ -286,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
     approach:
       "Kami menerapkan design system Diagnos dengan hijau teal sebagai warna brand, foto tenaga medis berbingkai setengah lingkaran, dan kartu putih membulat. Beranda disusun bertahap: layanan diagnostik dalam carousel, promo dan event terbaru, promosi aplikasi pendamping, sambutan direksi, lalu akreditasi dan penghargaan. Informasi saham dan direktori lokasi ditempatkan sebagai bagian tersendiri. Tombol WhatsApp yang mengambang menjadi ajakan utama untuk menghubungi Diagnos.",
     solution:
-      "Pengunjung dapat menjelajahi jenis layanan laboratorium melalui carousel dengan tautan ke detail, melihat promo paket pemeriksaan terbaru, dan mengenal DNAandMe, aplikasi pendamping Diagnos yang juga dikerjakan HM Lab Studio. Kredibilitas ditampilkan lewat sambutan direksi serta deretan sertifikat akreditasi dan penghargaan. Investor dapat melihat grafik harga saham dan komposisi kepemilikan, sementara daftar cabang berpaginasi membantu pengunjung menemukan lokasi. Kapan pun dibutuhkan, tombol WhatsApp mengambang memudahkan pengunjung menghubungi tim Diagnos.",
+      "Pengunjung dapat menjelajahi jenis layanan laboratorium melalui carousel dengan tautan ke detail, melihat promo paket pemeriksaan terbaru, dan mengenal DNAandMe, aplikasi pendamping Diagnos yang juga dikerjakan HITS Digital Studio. Kredibilitas ditampilkan lewat sambutan direksi serta deretan sertifikat akreditasi dan penghargaan. Investor dapat melihat grafik harga saham dan komposisi kepemilikan, sementara daftar cabang berpaginasi membantu pengunjung menemukan lokasi. Kapan pun dibutuhkan, tombol WhatsApp mengambang memudahkan pengunjung menghubungi tim Diagnos.",
     features: [
       "Katalog Layanan Laboratorium — carousel jenis laboratorium dengan tautan ke detail.",
       "Promo & Event — banner promo paket pemeriksaan di beranda.",
@@ -304,7 +304,7 @@ export const caseStudies: CaseStudy[] = [
     stack: [],
     cover: "/images/works/works-laboratorium-klinis-diagnos-cover-1200x780.webp",
   },
-  // Scope HM Lab: UI/UX design (dikonfirmasi pemilik).
+  // Scope HITS: UI/UX design (dikonfirmasi pemilik).
   {
     slug: "aplikasi-pelanggan-tantri",
     title: "Aplikasi Pelanggan",
@@ -338,7 +338,7 @@ export const caseStudies: CaseStudy[] = [
     stack: [],
     cover: "/images/works/works-aplikasi-pelanggan-tantri-cover-1200x780.webp",
   },
-  // Scope HM Lab: UI/UX design (dikonfirmasi pemilik).
+  // Scope HITS: UI/UX design (dikonfirmasi pemilik).
   {
     slug: "menu-qr-pemesanan-online-tantri",
     title: "Menu QR & Pemesanan Online",
@@ -372,7 +372,7 @@ export const caseStudies: CaseStudy[] = [
     stack: [],
     cover: "/images/works/works-menu-qr-pemesanan-online-tantri-cover-1200x780.webp",
   },
-  // Scope HM Lab: UI/UX design (dikonfirmasi pemilik).
+  // Scope HITS: UI/UX design (dikonfirmasi pemilik).
   {
     slug: "kasir-tantri",
     title: "Tempat Penjualan (Kasir)",
@@ -404,7 +404,7 @@ export const caseStudies: CaseStudy[] = [
       { label: "Peran pengguna", value: "3 peran" },
     ],
     stack: [],
-    // Ilustrasi cover dibuat HM Lab dengan referensi visual tantri.id (bukan tangkapan layar produk).
+    // Ilustrasi cover dibuat HITS dengan referensi visual tantri.id (bukan tangkapan layar produk).
     cover: cover("kasir-tantri"),
   },
 ];

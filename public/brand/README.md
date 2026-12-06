@@ -1,59 +1,66 @@
-# HM Lab Studio — Logo master (SVG)
+# HITS Digital Studio — Logo master (SVG)
 
-Master vektor logo HM Lab Studio. Semua file berwarna tunggal (monokrom), tanpa metadata editor, tanpa ketergantungan font (wordmark sudah dikonversi ke _outline path_).
+Master vektor logo HITS Digital Studio. File tanpa metadata editor dan tanpa ketergantungan font (wordmark sudah dikonversi ke _outline path_, tidak ada `<text>`).
 
 ## Varian
 
 | File | Isi | viewBox | Pakai di |
 | :--- | :-- | :------ | :------- |
-| `hm-lab-studio-logo-mark-ink.svg` / `-white.svg` | Monogram HM saja | `0 0 1464 740` | Avatar, badge, favicon, ruang sempit |
-| `hm-lab-studio-logo-horizontal-ink.svg` / `-white.svg` | Monogram + wordmark "HM LAB STUDIO" di kanan | `0 0 5495.8 740` | Header, footer, dokumen, signature |
-| `hm-lab-studio-logo-stacked-ink.svg` / `-white.svg` | Monogram di atas wordmark (lebar wordmark = lebar monogram) | `0 0 1464 937.9` | Cover, OG image, merchandise, layout persegi |
+| `hits-digital-studio-logo-mark-ink.svg` / `-white.svg` | Mark "Hi" saja | `0 0 660 740` | Avatar, badge, favicon, ruang sempit |
+| `hits-digital-studio-logo-horizontal-ink.svg` / `-white.svg` | Mark + wordmark "HITS / DIGITAL STUDIO" di kanan | `0 0 2413.8 740` | Header, footer, dokumen, signature |
+| `hits-digital-studio-logo-stacked-ink.svg` / `-white.svg` | Mark di atas wordmark, rata tengah | `0 0 1052.6 1318` | Cover, OG image, merchandise, layout persegi |
 
-- `-ink` untuk latar terang, `-white` untuk latar gelap.
-- Di dalam situs, monogram dipakai lewat `LogoMark` (`src/components/logo.tsx`, `fill="currentColor"`); favicon ada di `src/app/icon.svg` (kotak ink membulat + monogram putih, agar tetap terbaca di 16 px).
+- `-ink` untuk latar terang (semua bagian ink, termasuk titik).
+- `-white` untuk latar ink/gelap: mark & wordmark putih, **titik mark berwarna aksen lime**.
+- Di dalam situs, mark dipakai lewat `LogoMark` (`src/components/logo.tsx`, monokrom `fill="currentColor"` agar aman di tema terang dan gelap). Favicon ada di `src/app/icon.svg` (kotak ink membulat + mark putih, titik lime).
+
+## Konsep
+
+Mark adalah ligatur **"Hi"** dari huruf awal HITS: dua tiang tebal membentuk H, palangnya naik ke kanan dengan kemiringan **20°** (motif potongan diagonal warisan brand sebelumnya) dan menyatu dengan tiang kanan yang sekaligus menjadi huruf "i". Titik "i" dipotong sejajar 20° — satu-satunya bagian yang boleh diberi aksen lime. Palang yang naik menyiratkan pertumbuhan/"hit".
 
 ## Warna
 
-| Nama | Hex |
-| :--- | :-- |
-| Ink | `#0A0E1A` |
-| White | `#FFFFFF` |
+| Nama | Hex | Peran |
+| :--- | :-- | :---- |
+| Ink | `#0A0E1A` | Warna utama logo di latar terang; latar favicon |
+| White | `#FFFFFF` | Warna logo di latar gelap |
+| Lime (aksen) | `#C6FF3D` | Hanya titik mark, hanya di atas latar ink/gelap |
 
-Hanya dua warna ini. Tidak ada gradasi, bayangan, atau warna aksen pada logo.
+Tidak ada gradasi, bayangan, atau stroke.
 
 ## Konstruksi
 
-- Grid monogram 1464 × 740 unit; radius sudut seragam 40 unit (sudut luar dan dalam).
-- Lebar setiap potongan (slot) = **189 unit**. Potongan H miring 1:2 (26,57°), potongan M miring 20°.
-- Wordmark: Montserrat SemiBold (600), huruf kapital, di-_outline_.
-  - Horizontal: tinggi kapital = 30% tinggi monogram, tracking 0,3 em, jarak ke monogram 260 unit (±0,35 × tinggi monogram).
-  - Stacked: tracking 0,28 em, lebar tinta wordmark = lebar monogram, jarak ke monogram 110 unit (= tebal palang H).
+- Grid mark 660 × 740 unit. Tiang 220 unit, palang 180 unit (vertikal), celah titik ±60 unit tegak lurus.
+- Semua sisi miring = 20°. Radius sudut luar 40 unit, sudut dalam 18 unit.
+- Wordmark: "HITS" Montserrat ExtraBold (800), tinggi kapital 440 unit (≈ 0,6 × tinggi mark), tracking 0,04 em; "DIGITAL STUDIO" Montserrat SemiBold (600), tinggi kapital 100 unit, tracking diatur agar lebarnya sama dengan "HITS".
+- Horizontal: jarak mark → wordmark 210 unit; "HITS" rata atas dengan mark, "DIGITAL STUDIO" rata bawah.
+- Stacked: jarak mark → "HITS" 120 unit, "HITS" → "DIGITAL STUDIO" 90 unit.
 
 ## Clear space
 
-**X = lebar satu potongan diagonal monogram (189 unit ≈ ¼ tinggi monogram).** Sisakan ruang kosong minimal X di keempat sisi logo (semua varian). File SVG dipotong rapat ke tepi logo — clear space tidak termasuk di dalam file, tambahkan lewat layout.
+**X = lebar tiang mark (220 unit ≈ 0,3 × tinggi mark).** Sisakan ruang kosong minimal X di keempat sisi (semua varian). File SVG dipotong rapat ke tepi logo — clear space ditambahkan lewat layout.
 
 ## Ukuran minimum
 
 | Varian | Digital | Cetak |
 | :----- | :------ | :---- |
-| Mark | tinggi 16 px (lebar ±32 px) | lebar 10 mm |
-| Horizontal | tinggi 24 px (lebar ±178 px) | lebar 35 mm |
-| Stacked | lebar 120 px | lebar 25 mm |
+| Mark | tinggi 16 px | tinggi 8 mm |
+| Horizontal | tinggi 40 px (lebar ±130 px) | lebar 35 mm |
+| Stacked | lebar 96 px | lebar 25 mm |
 
-Di bawah ukuran tersebut pakai varian mark, atau favicon untuk 16–32 px.
+Di bawah ukuran tersebut pakai varian mark, atau favicon untuk 16–32 px. Di header situs, mark dipasangkan dengan teks live "HITS Digital Studio" (komponen `Logo`).
 
 ## Do
 
 - Gunakan file SVG master apa adanya; skala proporsional (kunci rasio).
-- Pakai `-ink` di latar terang dan `-white` di latar gelap/foto gelap dengan kontras cukup.
+- Pakai `-ink` di latar terang dan `-white` di latar ink/foto gelap dengan kontras cukup.
 - Jaga clear space minimal X.
 
 ## Don't
 
-- Jangan menulis ulang wordmark dengan font lain atau mengubah teks (nama resmi: **HM Lab Studio**; jangan "H&M Studio").
-- Jangan meregangkan, memiringkan, memutar, atau mengubah sudut potongan.
+- Jangan memakai lime untuk teks, wordmark, atau bagian mark selain titik; jangan pernah lime di atas latar putih/terang.
+- Jangan menulis ulang wordmark dengan font lain atau mengubah teks (nama resmi: **HITS Digital Studio**).
+- Jangan meregangkan, memiringkan, memutar, atau mengubah sudut 20°.
 - Jangan memberi warna lain, gradasi, outline/stroke, atau bayangan.
 - Jangan menaruh logo di atas foto/pola ramai tanpa latar yang cukup kontras.
-- Jangan menyusun ulang posisi monogram dan wordmark di luar varian horizontal/stacked.
+- Jangan menyusun ulang posisi mark dan wordmark di luar varian horizontal/stacked.

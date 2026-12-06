@@ -8,17 +8,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# AGENTS.md — HM Lab Studio Company Profile
+# AGENTS.md — HITS Digital Studio Company Profile
 
 > Direkonstruksi pada 2026-12-01 dari `CLAUDE.md` dan definisi sub-agent di `.claude/agents/`, setelah versi asli tertimpa. Tinjau dan lengkapi bila ada aturan asli yang hilang.
 
-Panduan operasional tim sub-agent untuk website **Company Profile HM Lab Studio**. Dokumen ini sejalan dengan `CLAUDE.md`. Jika keduanya bertentangan, keputusan terbaru stakeholder yang berlaku, lalu kedua dokumen diperbarui.
+Panduan operasional tim sub-agent untuk website **Company Profile HITS Digital Studio**. Dokumen ini sejalan dengan `CLAUDE.md`. Jika keduanya bertentangan, keputusan terbaru stakeholder yang berlaku, lalu kedua dokumen diperbarui.
 
 ---
 
 ## 1. Konteks Proyek
 
-- **Brand:** HM Lab Studio — studio kreatif & teknologi yang modern, inovatif, kredibel, dan berorientasi pada kualitas visual serta performa.
+- **Brand:** HITS Digital Studio — studio kreatif & teknologi yang modern, inovatif, kredibel, dan berorientasi pada kualitas visual serta performa.
 - **Halaman:** Home, About, Services (+ 4 detail layanan), Works/Case Studies (+ detail), Contact/Inquiry.
 - **Layanan:** UI/UX Design, Website Development, Web App Development, Mobile Development.
 - **Audiens:** calon klien bisnis/startup (founder, product lead, marketing lead), mitra kolaborasi, dan talenta.

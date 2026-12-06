@@ -12,7 +12,7 @@
   }
 }
 
-/* Design tokens — HM Lab Studio (lihat dokumen Tahap 3) */
+/* Design tokens — HITS Digital Studio (lihat dokumen Tahap 3) */
 :root {
   color-scheme: light;
   --color-bg: #ffffff;
@@ -23,6 +23,8 @@
   --color-on-ink: #ffffff;
   --color-danger: #dc2626;
   --color-success: #16a34a;
+  --color-accent: #c6ff3d;
+  --color-on-accent: #0a0e1a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -60,6 +62,8 @@
   --color-on-ink: var(--color-on-ink);
   --color-danger: var(--color-danger);
   --color-success: var(--color-success);
+  --color-accent: var(--color-accent);
+  --color-on-accent: var(--color-on-accent);
   --font-sans: var(--font-inter);
   --font-display: var(--font-montserrat);
   --radius-card: 24px;
@@ -211,6 +215,86 @@ details[open] > .details-body {
   .fade-in,
   .pulse-dot,
   details[open] > .details-body {
+    animation: none !important;
+  }
+}
+
+/* ---------- 3D & parallax (HITS redesign) ---------- */
+/* Pointer parallax: <PointerParallax> menulis --mx/--my (-1..1) ke elemen; layer membaca nilainya. */
+.layer {
+  translate: calc(var(--mx, 0) * var(--depth, 12px)) calc(var(--my, 0) * var(--depth, 12px));
+  transition: translate 0.35s var(--ease-out-soft, ease-out);
+}
+
+/* Kartu miring 3D mengikuti kursor + kilau. */
+.tilt {
+  transform: perspective(1000px) rotateX(calc(var(--my, 0) * -5deg)) rotateY(calc(var(--mx, 0) * 7deg));
+  transform-style: preserve-3d;
+  transition: transform 0.3s var(--ease-out-soft, ease-out);
+}
+.tilt-glare {
+  background: radial-gradient(
+    circle at calc(50% + var(--mx, 0) * 50%) calc(50% + var(--my, 0) * 50%),
+    rgb(255 255 255 / 0.22),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tilt:hover .tilt-glare {
+  opacity: 1;
+}
+
+/* Bidang 3D untuk dinding portofolio. */
+.wall-3d {
+  transform: perspective(1400px) rotateX(22deg) rotateZ(-7deg) scale(1.15);
+}
+
+/* Highlight aksen di belakang kata (marker). */
+.marker {
+  background: linear-gradient(transparent 12%, var(--color-accent) 12%, var(--color-accent) 92%, transparent 92%);
+  color: var(--color-on-accent);
+  padding: 0 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@keyframes float-y {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+/* Scroll parallax tanpa JS (browser yang mendukung scroll-driven animation). */
+@keyframes parallax-y {
+  from {
+    transform: translateY(var(--p, 40px));
+  }
+  to {
+    transform: translateY(calc(var(--p, 40px) * -1));
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: parallax-y linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .tilt {
+    translate: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .float {
     animation: none !important;
   }
 }

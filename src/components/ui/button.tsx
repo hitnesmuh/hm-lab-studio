@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "accent" | "secondary" | "ghost";
 type Size = "md" | "lg";
 
 const styles: Record<Variant, string> = {
   primary: "border-2 border-ink bg-ink text-on-ink hover:opacity-85",
+  accent:
+    "border-2 border-accent bg-accent text-on-accent shadow-[0_0_0_0_rgb(198_255_61/0.45)] hover:shadow-[0_0_0_6px_rgb(198_255_61/0.25)]",
   secondary: "border-2 border-ink text-ink hover:bg-ink hover:text-on-ink",
   ghost: "text-ink hover:underline underline-offset-4",
 };

@@ -1,12 +1,12 @@
-# CLAUDE.md — HM Lab Studio Company Profile
+# CLAUDE.md — HITS Digital Studio Company Profile
 
-Instruksi proyek untuk Claude pada pengembangan website **Company Profile HM Lab Studio**. Jika terdapat `AGENTS.md` di repositori, perlakukan dokumen ini sebagai panduan operasional yang sejalan dan melengkapi aturan tim sub-agent proyek.
+Instruksi proyek untuk Claude pada pengembangan website **Company Profile HITS Digital Studio**. Jika terdapat `AGENTS.md` di repositori, perlakukan dokumen ini sebagai panduan operasional yang sejalan dan melengkapi aturan tim sub-agent proyek.
 
 ---
 
 ## 1. Ringkasan Proyek
 
-- **Proyek:** Website Company Profile — **HM Lab Studio**
+- **Proyek:** Website Company Profile — **HITS Digital Studio**
 - **Karakter Brand:** Studio kreatif/teknologi yang modern, inovatif, kredibel, dan berorientasi pada kualitas visual serta performa.
 - **Halaman Standar:** `Home`, `About Us`, `Services/Capabilities`, `Portfolio/Case Studies`, dan `Contact/Inquiry` (serta `Blog/Insights` bila diaktifkan).
 - **Tujuan Utama:** Menyajikan profil, layanan, studi kasus, dan jalur _inquiry_ yang jelas bagi calon klien, mitra, dan talenta, sekaligus menjaga performa teknis, aksesibilitas, dan visibilitas SEO.

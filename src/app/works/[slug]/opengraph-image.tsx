@@ -1,7 +1,7 @@
 import { getCaseStudies, getCaseStudy } from "@/lib/content";
 import { ogSize, renderOg } from "@/lib/og";
 
-export const alt = "Studi kasus HM Lab Studio";
+export const alt = "Studi kasus HITS Digital Studio";
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -12,5 +12,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = getCaseStudy(slug);
-  return renderOg({ eyebrow: "Studi kasus", title: c ? `${c.title} oleh ${c.client}` : "HM Lab Studio" });
+  return renderOg({ eyebrow: "Studi kasus", title: c ? `${c.title} oleh ${c.client}` : "HITS Digital Studio" });
 }

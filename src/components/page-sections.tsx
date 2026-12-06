@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink, Chevron } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import { PointerParallax } from "@/components/ui/pointer-parallax";
 import type { CaseStudy } from "@/lib/content";
 import heroWaves from "../../public/images/home/hero-waves.webp";
 import worksBanner from "../../public/images/pages/works-banner.webp";
@@ -34,8 +35,9 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className={`relative overflow-hidden pt-4 ${children ? "pb-[110px] md:pb-[134px]" : "pb-4"}`}>
-      {/* Gelombang dekoratif sebagai background CSS (sumbernya 522px; bukan konten). */}
+    <section className={`relative overflow-x-clip pt-4 ${children ? "pb-[110px] md:pb-[134px]" : "pb-4"}`}>
+      {/* Cahaya aksen + gelombang dekoratif (bukan konten). */}
+      <div aria-hidden="true" className="parallax pointer-events-none absolute left-1/2 top-1/3 size-[560px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px] [--p:60px]" />
       <div
         aria-hidden="true"
         style={{ backgroundImage: `url(${heroWaves.src})` }}
@@ -129,6 +131,7 @@ export function PageBanner({
   return (
     <section className={`${container} pt-4`}>
       <div className="relative grid min-h-[280px] place-items-center overflow-hidden rounded-[20px] bg-surface px-4 py-16 md:min-h-[400px] md:px-[100px]">
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/2 size-[480px] -translate-x-1/2 rounded-full bg-accent/25 blur-[110px]" />
         {image ? (
           <>
             <Image src={image} alt="" priority fill sizes="1240px" className="object-cover" />
@@ -229,36 +232,46 @@ export function FeatureSplit({
   );
 }
 
-/** Kartu proyek (Figma: Project Item Container). */
-export function ProjectCard({ study }: { study: CaseStudy }) {
+/** Kartu proyek: miring 3D mengikuti kursor + kilau; `featured` = kartu besar di grid Home. */
+export function ProjectCard({ study, featured = false }: { study: CaseStudy; featured?: boolean }) {
   return (
-    <Link
-      href={`/works/${study.slug}`}
-      className="group flex h-full flex-col gap-4 rounded-[24px] border border-transparent bg-surface pb-4 transition duration-300 hover:-translate-y-1.5 hover:border-line hover:shadow-[0_18px_40px_-24px_rgb(10_14_26/0.45)] motion-reduce:hover:translate-y-0"
-    >
-      <div className="relative grid h-[260px] place-items-center overflow-hidden rounded-t-[16px] bg-line text-sm text-muted">
-        {study.cover ? (
-          <Image
-            src={study.cover}
-            alt={`Tampilan ${study.title} oleh ${study.client}`}
-            fill
-            sizes="(min-width: 768px) 400px, 110vw"
-            className="object-cover transition duration-500 group-hover:scale-[1.05] motion-reduce:group-hover:scale-100"
-          />
-        ) : (
-          <span>[TBD: cover {study.slug}]</span>
-        )}
-      </div>
-      <div className="flex min-w-0 flex-col gap-0.5 px-4">
-        <p className="text-sm text-muted">{study.categories.join(" & ")}</p>
-        <h3 className="flex items-start gap-2 text-xl font-bold leading-snug">
-          <span className="line-clamp-2">
-            {study.title} oleh {study.client}
-          </span>
-          <Chevron className="mt-1 size-5 shrink-0 -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none" />
-        </h3>
-      </div>
-    </Link>
+    <PointerParallax className="h-full">
+      <Link
+        href={`/works/${study.slug}`}
+        className="tilt group relative flex h-full flex-col gap-4 overflow-hidden rounded-[24px] border border-line bg-surface pb-4 hover:border-ink/30 hover:shadow-[0_24px_50px_-28px_rgb(10_14_26/0.55)]"
+      >
+        <div
+          className={`relative grid place-items-center overflow-hidden rounded-t-[16px] bg-line text-sm text-muted ${
+            featured ? "h-[260px] md:h-auto md:flex-1 md:min-h-[420px]" : "h-[260px]"
+          }`}
+        >
+          {study.cover ? (
+            <Image
+              src={study.cover}
+              alt={`Tampilan ${study.title} oleh ${study.client}`}
+              fill
+              sizes={featured ? "(min-width: 768px) 820px, 110vw" : "(min-width: 768px) 400px, 110vw"}
+              className="object-cover transition duration-700 group-hover:scale-[1.06] motion-reduce:group-hover:scale-100"
+            />
+          ) : (
+            <span>[TBD: cover {study.slug}]</span>
+          )}
+          <span aria-hidden="true" className="tilt-glare pointer-events-none absolute inset-0" />
+          <span className="absolute left-4 top-4 rounded-full bg-bg/85 px-3 py-1 text-xs font-semibold backdrop-blur">{study.year && !study.year.includes("[TBD") ? study.year : study.client}</span>
+        </div>
+        <div className="flex min-w-0 flex-col gap-0.5 px-4">
+          <p className="text-sm text-muted">{study.categories.join(" & ")}</p>
+          <h3 className={`flex items-start gap-2 font-bold leading-snug ${featured ? "text-xl md:text-3xl" : "text-xl"}`}>
+            <span className="line-clamp-2">
+              {study.title} oleh {study.client}
+            </span>
+            <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-accent text-on-accent opacity-0 transition duration-300 group-hover:opacity-100 motion-reduce:transition-none">
+              <Chevron className="size-4" />
+            </span>
+          </h3>
+        </div>
+      </Link>
+    </PointerParallax>
   );
 }
 

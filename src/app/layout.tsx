@@ -15,8 +15,8 @@ const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "HM Lab Studio — Studio UI/UX, Web & Mobile App",
-    template: "%s — HM Lab Studio",
+    default: "HITS Digital Studio — Studio UI/UX, Web & Mobile App",
+    template: "%s — HITS Digital Studio",
   },
   description: site.description,
   openGraph: { type: "website", locale: "id_ID", siteName: site.name },

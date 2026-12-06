@@ -8,14 +8,14 @@ export function Footer() {
     <footer className="mt-24 md:mt-32">
       <div aria-hidden="true" className="h-24 overflow-hidden bg-surface md:h-[240px]">
         {/* Wordmark dekoratif lewat CSS `content`: bukan teks, jadi tidak dinilai audit kontras. */}
-        <div aria-hidden="true" className="display select-none whitespace-nowrap text-center text-[clamp(4rem,21vw,18.75rem)] font-bold leading-none text-line before:content-['HM_LAB']" />
+        <div aria-hidden="true" className="display select-none whitespace-nowrap text-center text-[clamp(4rem,21vw,18.75rem)] font-bold leading-none text-line before:content-['HITS']" />
       </div>
 
       <div className="bg-bg py-10">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-4 md:grid-cols-[480px_1fr_1fr] md:gap-5 md:px-0">
           <div className="space-y-2">
             <Logo />
-            <p className="font-bold">HM Lab Studio</p>
+            <p className="font-bold">HITS Digital Studio</p>
             <ul className="space-y-1 text-sm">
               <li>{site.location}</li>
               <li className="flex items-center gap-2">
@@ -56,7 +56,7 @@ export function Footer() {
         </div>
         <hr className="mx-auto mt-5 max-w-[1240px] border-line" />
         <p className="mx-auto mt-5 max-w-[1240px] px-4 text-center text-sm font-medium">
-          Hak Cipta © 2026 HM Lab Studio. Semua hak cipta dilindungi undang-undang.
+          Hak Cipta © 2026 HITS Digital Studio. Semua hak cipta dilindungi undang-undang.
         </p>
       </div>
     </footer>

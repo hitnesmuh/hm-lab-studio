@@ -11,7 +11,7 @@ import { Breadcrumbs } from "@/components/json-ld";
 
 export const metadata: Metadata = {
   title: "Tentang Kami — Studio UI/UX Bandung",
-  description: "HM Lab Studio berdiri sejak 2020 di Bandung. Kenali visi, nilai, dan cara kerja tim desain dan engineering kami dalam membangun produk digital.",
+  description: "HITS Digital Studio berdiri sejak 2020 di Bandung. Kenali visi, nilai, dan cara kerja tim desain dan engineering kami dalam membangun produk digital.",
   alternates: { canonical: "/about" },
 };
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
       <PageHero
         title="Di balik setiap produk hebat,"
         accent="ada tim yang solid."
-        description="Sejak 2020, HM Lab Studio membantu bisnis dan instansi menerjemahkan proses yang rumit menjadi produk digital yang jelas, fungsional, dan berdampak nyata."
+        description="Sejak 2020, HITS Digital Studio membantu bisnis dan instansi menerjemahkan proses yang rumit menjadi produk digital yang jelas, fungsional, dan berdampak nyata."
         actions={
           <>
             <ButtonLink href="#nilai" size="lg">Nilai-Nilai Kami</ButtonLink>
@@ -67,13 +67,13 @@ export default function AboutPage() {
           {/* Layar splash identitas: selalu gelap (ink) di kedua tema, seperti bezel. */}
           <div
             role="img"
-            aria-label="Layar splash identitas HM Lab Studio: monogram HM dan wordmark"
+            aria-label="Layar splash identitas HITS Digital Studio: mark HITS dan wordmark"
             className="absolute inset-0 grid place-items-center bg-[#0A0E1A] text-[#FFFFFF]"
           >
             <Image src={splashWaves} alt="" fill priority sizes="(min-width: 901px) 877px, 110vw" className="object-cover" />
             <div className="relative flex flex-col items-center gap-3 md:gap-6">
-              <LogoMark className="h-auto w-[30vw] max-w-[220px]" />
-              <span className="pl-[0.3em] text-xs font-semibold uppercase tracking-[0.3em] md:text-lg">HM Lab Studio</span>
+              <LogoMark className="h-[16vw] max-h-[130px] w-auto" />
+              <span className="pl-[0.3em] text-xs font-semibold uppercase tracking-[0.3em] md:text-lg">HITS Digital Studio</span>
             </div>
           </div>
         </DeviceMockup>
@@ -92,13 +92,13 @@ export default function AboutPage() {
               <TwoTone title="Latar Belakang" accent="Studio" />
             </h2>
             <p className="mt-2 text-muted md:text-lg">
-              Berdiri sejak 03 Mei 2020, HM Lab Studio lahir dari dorongan untuk menjembatani ketelitian rekayasa
+              Berdiri sejak 03 Mei 2020, HITS Digital Studio lahir dari dorongan untuk menjembatani ketelitian rekayasa
               teknologi dan ketajaman desain visual dalam satu alur kerja yang terarah. Banyak bisnis dan tim produk
               membutuhkan kehadiran digital yang tidak hanya menarik secara estetika, tetapi juga kokoh secara struktur,
               mudah diakses, dan mampu tumbuh mengikuti kebutuhan operasional.
             </p>
             <p className="mt-4 text-muted md:text-lg">
-              Melalui pendekatan kolaboratif dan eksperimental yang rapi, HM Lab Studio membantu menerjemahkan ide serta
+              Melalui pendekatan kolaboratif dan eksperimental yang rapi, HITS Digital Studio membantu menerjemahkan ide serta
               kompleksitas proses menjadi solusi digital yang fungsional, jelas, dan berdampak nyata.
             </p>
           </Reveal>

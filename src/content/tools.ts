@@ -1,4 +1,4 @@
-// Teknologi yang ditampilkan di Home. Sesuaikan dengan stack HM Lab Studio yang sebenarnya.
+// Teknologi yang ditampilkan di Home. Sesuaikan dengan stack HITS Digital Studio yang sebenarnya.
 export const tools = [
   { name: "Figma", icon: "/images/tools/figma.png" },
   { name: "Next.js", icon: "/images/tools/nextjs.png" },

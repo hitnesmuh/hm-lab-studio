@@ -1,21 +1,25 @@
-// Monogram HM — master vektor HM-Graphic (public/brand/hm-lab-studio-logo-mark-*.svg).
-// Grid 1464×740: potongan H 1:2 (26,57°), potongan M 20°, lebar potongan 189, radius sudut 40.
-export const HM_MARK_PATH =
-  "M0 40A40 40 0 0 1 40 0L218.3 0A40 40 0 0 1 254.1 57.9L154.4 257.1A40 40 0 0 0 190.2 315L289.8 315A40 40 0 0 0 325.6 292.9L460.9 22.1A40 40 0 0 1 496.7 0L1424 0A40 40 0 0 1 1464 40L1464 700A40 40 0 0 1 1424 740L1138.5 740A40 40 0 0 1 1100.9 686.3L1245.3 289.7A40 40 0 0 0 1207.7 236L1103.8 236A40 40 0 0 0 1066.2 262.3L902 713.7A40 40 0 0 1 864.4 740L752.7 740A40 40 0 0 1 715.1 686.3L859.5 289.7A40 40 0 0 0 821.9 236L718 236A40 40 0 0 0 680.4 262.3L516.2 713.7A40 40 0 0 1 478.6 740L379.7 740A40 40 0 0 1 343.9 682.1L443.5 482.9A40 40 0 0 0 407.7 425L308.2 425A40 40 0 0 0 272.4 447.1L137 717.9A40 40 0 0 1 101.2 740L40 740A40 40 0 0 1 0 700Z";
+// Mark HITS — master vektor HM-Graphic (public/brand/hits-digital-studio-logo-mark-*.svg).
+// Grid 660×740: tiang 220, palang 180 miring 20°, radius sudut luar 40 / dalam 18.
+// Palang H naik ke kanan dan menyatu dengan tiang kanan; "titik" di atasnya membentuk ligatur "Hi".
+export const HITS_MARK_BODY_PATH =
+  "M0 40A40 40 0 0 1 40 0L180 0A40 40 0 0 1 220 40L220 294.3A18 18 0 0 0 244.2 311.2L606.3 179.4A40 40 0 0 1 660 217L660 700A40 40 0 0 1 620 740L480 740A40 40 0 0 1 440 700L440 445.6A18 18 0 0 0 415.8 428.7L231.8 495.7A18 18 0 0 0 220 512.6L220 700A40 40 0 0 1 180 740L40 740A40 40 0 0 1 0 700Z";
+export const HITS_MARK_DOT_PATH =
+  "M440 40A40 40 0 0 1 480 0L620 0A40 40 0 0 1 660 40L660 63.7A40 40 0 0 1 633.7 101.3L493.7 152.3A40 40 0 0 1 440 114.7Z";
 
 export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 1464 740" className={className} aria-hidden="true" focusable="false">
-      <path d={HM_MARK_PATH} fill="currentColor" />
+    <svg viewBox="0 0 660 740" className={className} aria-hidden="true" focusable="false">
+      <path d={HITS_MARK_BODY_PATH} fill="currentColor" />
+      <path d={HITS_MARK_DOT_PATH} fill="currentColor" />
     </svg>
   );
 }
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark className="h-6 w-auto md:h-7" />
-      <span className="text-[11px] font-semibold uppercase tracking-[0.3em] md:text-xs">HM Lab Studio</span>
+      <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.25em] md:text-xs">HITS Digital Studio</span>
     </span>
   );
 }

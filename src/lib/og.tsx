@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { HITS_MARK_BODY_PATH, HITS_MARK_DOT_PATH } from "@/components/logo";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -19,7 +20,13 @@ export function renderOg({ eyebrow, title }: { eyebrow: string; title: string })
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, letterSpacing: 8, fontWeight: 700 }}>HM LAB STUDIO</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <svg width={41} height={46} viewBox="0 0 660 740">
+            <path d={HITS_MARK_BODY_PATH} fill="#FFFFFF" />
+            <path d={HITS_MARK_DOT_PATH} fill="#C6FF3D" />
+          </svg>
+          <div style={{ display: "flex", fontSize: 28, letterSpacing: 8, fontWeight: 700 }}>HITS DIGITAL STUDIO</div>
+        </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 24, letterSpacing: 6, color: "#A1A1AA", textTransform: "uppercase" }}>
             {eyebrow}

@@ -1,5 +1,5 @@
 export const site = {
-  name: "HM Lab Studio",
+  name: "HITS Digital Studio",
   tagline: "Dirancang rapi, dibangun andal.",
   description:
     "Studio UI/UX & software house di Bandung. Jasa pembuatan website, web app, dan aplikasi mobile untuk bisnis dan instansi, dari riset sampai rilis.",

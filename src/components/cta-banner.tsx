@@ -13,9 +13,10 @@ export function CtaBanner({
     <section aria-labelledby="cta-title" className="mx-auto max-w-[1240px] px-4 md:px-0">
       <Reveal
         variant="scale"
-        className="relative flex flex-col gap-8 overflow-hidden rounded-[20px] bg-ink p-6 text-on-ink md:flex-row md:items-center md:gap-10 md:p-12"
+        className="relative flex flex-col gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-[#0A0E1A] p-6 text-[#FFFFFF] md:flex-row md:items-center md:gap-10 md:p-14"
       >
-        {/* Motif garis miring dari potongan monogram HM. */}
+        {/* Cahaya aksen + motif garis miring (identitas brand). */}
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-accent/30 blur-[90px]" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-[0.07] [background:repeating-linear-gradient(110deg,currentColor_0_2px,transparent_2px_28px)]"
@@ -24,12 +25,13 @@ export function CtaBanner({
           <h2 id="cta-title" className="display text-2xl font-bold md:text-4xl md:leading-[1.3]">
             {title}
           </h2>
-          <p className="mt-3 text-on-ink/75">{description}</p>
+          <p className="mt-3 text-[#FFFFFF]/75">{description}</p>
         </div>
         <ButtonLink
           href="/contact"
           size="lg"
-          className="relative shrink-0 !border-on-ink !bg-on-ink !text-ink hover:!opacity-90"
+          variant="accent"
+          className="relative shrink-0"
         >
           Konsultasikan Proyek
         </ButtonLink>

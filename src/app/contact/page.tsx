@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/json-ld";
 
 export const metadata: Metadata = {
   title: "Hubungi Kami — Diskusikan Proyek Anda",
-  description: `Konsultasikan proyek website, web app, atau aplikasi mobile Anda dengan HM Lab Studio. Isi form singkat, kami balas dalam ${site.replyTime}.`,
+  description: `Konsultasikan proyek website, web app, atau aplikasi mobile Anda dengan HITS Digital Studio. Isi form singkat, kami balas dalam ${site.replyTime}.`,
   alternates: { canonical: "/contact" },
 };
 
