@@ -10,7 +10,13 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const navItems = [{ href: "/", label: "Beranda" }, ...site.nav];
 
-const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+// Di Vercel, render untuk bot (blocking metadata) memberi usePathname() "/index" untuk Home,
+// sementara browser memberi "/": samakan agar tidak terjadi hydration mismatch (React #418).
+const normalize = (pathname: string) => (pathname === "/index" ? "/" : pathname);
+const isActive = (pathname: string, href: string) => {
+  const p = normalize(pathname);
+  return href === "/" ? p === "/" : p.startsWith(href);
+};
 
 export function Header() {
   const [open, setOpen] = useState(false);
