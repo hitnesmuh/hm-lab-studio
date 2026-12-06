@@ -120,7 +120,8 @@ export function HeroCover({ cover, coverAlt, meta, ...text }: HeroText & { cover
         {cover ? (
           <Image src={cover} alt={coverAlt} fill priority sizes="(min-width: 1240px) 1240px, 110vw" className="scale-105 object-cover object-top" />
         ) : (
-          <div className="absolute inset-0 grid place-items-center text-sm text-muted">[TBD: mockup layar proyek]</div>
+          // Belum ada cover: latar gelap dengan cahaya lime (tanpa teks placeholder).
+          <div aria-hidden="true" className="absolute -right-20 -top-20 size-[520px] rounded-full bg-accent/20 blur-[120px]" />
         )}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/80 to-bg/10" />
         <div className="relative flex min-h-[560px] flex-col justify-end px-6 pb-10 pt-48 md:min-h-[680px] md:px-16 md:pb-14">
@@ -228,6 +229,16 @@ export function FeatureSplit({
   );
 }
 
+/** Pengganti cover bila proyek belum punya gambar: nama klien di atas latar ink (bukan teks [TBD]). */
+function CoverFallback({ client }: { client: string }) {
+  return (
+    <div className="absolute inset-0 grid place-items-center bg-[#0A0E1A] p-6 text-center text-[#FFFFFF]">
+      <div aria-hidden="true" className="absolute -bottom-16 -right-10 size-48 rounded-full bg-accent/30 blur-[60px]" />
+      <span className="display relative text-2xl font-bold leading-tight md:text-3xl">{client}</span>
+    </div>
+  );
+}
+
 /** Kartu proyek: miring 3D mengikuti kursor + kilau; `featured` = kartu besar di grid Home. */
 export function ProjectCard({ study, featured = false }: { study: CaseStudy; featured?: boolean }) {
   return (
@@ -250,7 +261,7 @@ export function ProjectCard({ study, featured = false }: { study: CaseStudy; fea
               className="object-cover transition duration-700 group-hover:scale-[1.06] motion-reduce:group-hover:scale-100"
             />
           ) : (
-            <span>[TBD: cover {study.slug}]</span>
+            <CoverFallback client={study.client} />
           )}
           <span aria-hidden="true" className="tilt-glare pointer-events-none absolute inset-0" />
           <span className="absolute left-4 top-4 rounded-full bg-bg/85 px-3 py-1 text-xs font-semibold backdrop-blur">{study.year && !study.year.includes("[TBD") ? study.year : study.client}</span>

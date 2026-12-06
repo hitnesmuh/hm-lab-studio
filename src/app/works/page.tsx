@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/json-ld";
 
 export const metadata: Metadata = {
   title: "Portofolio & Studi Kasus",
-  description: "12 studi kasus 2023–2026: website, web app, sistem informasi, e-commerce, dan aplikasi mobile untuk korporasi, instansi, dan UMKM di Indonesia.",
+  description: `${getCaseStudies().length} studi kasus: website, web app, sistem informasi, e-commerce, dan aplikasi mobile untuk korporasi, instansi, dan UMKM di Indonesia.`,
   alternates: { canonical: "/works" },
 };
 
@@ -20,7 +20,7 @@ export default function WorksPage() {
       <HeroDark
         title="Portofolio &"
         highlight="Studi Kasus"
-        description="Pilihan proyek periode 2023–2026 yang menampilkan keahlian dan hasil kerja kami: website, web app, sistem informasi, e-commerce, dan aplikasi mobile."
+        description={`${studies.length} proyek pilihan yang menampilkan keahlian dan hasil kerja kami: website, web app, sistem informasi, e-commerce, dan aplikasi mobile.`}
         actions={
           <>
             <ButtonLink href="#daftar-karya" size="lg" variant="accent">Jelajahi Karya</ButtonLink>

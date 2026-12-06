@@ -34,7 +34,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
     { id: "tantangan", title: "Tantangan", body: c.challenge },
     { id: "pendekatan", title: "Pendekatan", body: c.approach },
     { id: "solusi", title: "Solusi", body: c.solution },
-  ];
+    // Bagian tanpa isi (proyek yang baru ditambahkan) tidak ditampilkan.
+  ].filter((s) => s.body && !s.body.includes("[TBD"));
 
   return (
     <article>
@@ -60,7 +61,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
           actions={
             <>
               <ButtonLink href="#ringkasan" size="lg" variant="accent">Lihat Detail</ButtonLink>
-              <ButtonLink href="#tampilan" size="lg" variant="ghost">Tampilan Desain</ButtonLink>
+              {gallery.length > 0 ? (
+                <ButtonLink href="#tampilan" size="lg" variant="ghost">Tampilan Desain</ButtonLink>
+              ) : (
+                <ButtonLink href="/works" size="lg" variant="ghost">Semua Karya</ButtonLink>
+              )}
             </>
           }
         />
@@ -96,12 +101,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
           </Reveal>
         ))}
 
+        {gallery.length > 0 && (
         <Reveal as="section" aria-labelledby="tampilan">
           <h2 id="tampilan" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Tampilan" accent="Desain" />
           </h2>
           <div className="mt-6 rounded-[20px] bg-surface p-4 md:p-10">
-            {gallery.length > 0 ? (
               <ul
                 className={`mx-auto grid gap-4 ${gallery.length >= 3 ? "md:grid-cols-3" : "grid-cols-2"}`}
                 // 2 potongan berasal dari cover kecil: batasi lebar agar tidak di-upscale berlebihan.
@@ -120,20 +125,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
                   </Reveal>
                 ))}
               </ul>
-            ) : (
-              <>
-                <p className="text-lg font-semibold">[TBD: nama modul]</p>
-                <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-                  {[1, 2, 3, 4].map((n) => (
-                    <div key={n} className="grid aspect-[9/19] place-items-center rounded-[16px] bg-line p-2 text-center text-xs text-muted">
-                      [TBD: layar {n}]
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
           </div>
         </Reveal>
+        )}
 
         {c.features && (
           <Reveal as="section" aria-labelledby="fitur">
