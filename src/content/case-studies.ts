@@ -416,7 +416,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Jadiseller",
     categories: ["Profil Perusahaan"],
     industry: "Bisnis Online — Reseller & Dropship",
-    year: "[TBD: tahun]",
+    year: "2023",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil program reseller dan dropship yang mengajak calon mitra bergabung, menampilkan katalog produk, kelas reseller, dan artikel bisnis.",
@@ -448,7 +448,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Kawit Fashion",
     categories: ["E-Commerce"],
     industry: "Fashion",
-    year: "[TBD: tahun]",
+    year: "2023",
     services: ["ui-ux-design", "website-development"],
     summary: "Website toko online bagi Kawit Fashion untuk menampilkan dan menjual koleksi produknya.",
     challenge:
@@ -472,7 +472,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Kawit Fashion",
     categories: ["Informasi Sistem"],
     industry: "Fashion",
-    year: "[TBD: tahun]",
+    year: "2023",
     services: ["ui-ux-design", "web-app-development"],
     summary: "Sistem pengelolaan konten (CMS) untuk mengelola toko online Kawit Fashion dari satu panel.",
     challenge:
@@ -496,7 +496,7 @@ export const caseStudies: CaseStudy[] = [
     client: "RSU Bahagia Makassar",
     categories: ["Profil Perusahaan"],
     industry: "Kesehatan — Rumah Sakit",
-    year: "[TBD: tahun]",
+    year: "2023",
     services: ["ui-ux-design", "website-development"],
     summary: "Website profil RSU Bahagia Makassar sebagai sumber informasi resmi rumah sakit bagi masyarakat.",
     challenge:
@@ -520,7 +520,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Tour & Travel Hajj",
     categories: ["Profil Perusahaan"],
     industry: "Perjalanan Haji & Umrah",
-    year: "[TBD: tahun]",
+    year: "2023",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil biro perjalanan haji dan umrah yang menampilkan paket perjalanan, informasi layanan, FAQ, dan kanal kontak.",
@@ -552,7 +552,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Antree Indonesia",
     categories: ["Informasi Sistem"],
     industry: "Teknologi — Sistem Manajemen Antrean",
-    year: "[TBD: tahun]",
+    year: "2023",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Panel web Antree.id untuk mengelola antrean, layar nomor antrean, laporan per vendor, dan konten games bagi pelanggan yang menunggu.",
@@ -585,7 +585,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Antree Indonesia",
     categories: ["Profil Perusahaan"],
     industry: "Teknologi — Sistem Manajemen Antrean",
-    year: "[TBD: tahun]",
+    year: "2023",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil Antree.id yang memperkenalkan sistem antrean dengan tiket mobile dan games, serta mengajak bisnis mendaftar demo.",
@@ -617,7 +617,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Yayasan CBI Sport",
     categories: ["Profil Perusahaan"],
     industry: "Pendidikan Olahraga",
-    year: "[TBD: tahun]",
+    year: "2024",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil CBI Sport School yang menampilkan sekolah mitra, pengurus, profil atlet, kegiatan, dan ajakan mendaftar.",
@@ -649,7 +649,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Yayasan CBI Sport",
     categories: ["Profil Perusahaan"],
     industry: "Kebugaran & Olahraga",
-    year: "[TBD: tahun]",
+    year: "2024",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil Maxfit Indonesia untuk menampilkan kelas olahraga, cara daftar, pelatihan pribadi, dokumentasi kegiatan, dan kontak.",
@@ -681,7 +681,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Yayasan CBI Sport",
     categories: ["Profil Perusahaan"],
     industry: "Yayasan — Olahraga & Gaya Hidup Sehat",
-    year: "[TBD: tahun]",
+    year: "2024",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil Yayasan Cendekia Bugar Insani yang menyatukan unit layanannya, dokumentasi kegiatan, dan artikel insight.",
@@ -713,7 +713,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Yayasan CBI Sport",
     categories: ["Informasi Sistem"],
     industry: "Olahraga — Penyelenggaraan Event",
-    year: "[TBD: tahun]",
+    year: "2024",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Web pendaftaran event olahraga Yayasan Cendekia Bugar Insani dengan formulir bertahap untuk kontingen, official, dan peserta hingga pembayaran.",
@@ -745,7 +745,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Yayasan CBI Sport",
     categories: ["Informasi Sistem"],
     industry: "Olahraga — Penyelenggaraan Event",
-    year: "[TBD: tahun]",
+    year: "2024",
     services: ["ui-ux-design", "web-app-development"],
     summary:
       "Panel Super Admin CBI untuk memantau pendapatan, pendaftaran kontingen, official, dan peserta event, serta mengelola data dan pengguna.",
@@ -777,7 +777,7 @@ export const caseStudies: CaseStudy[] = [
     client: "BT-ACC",
     categories: ["E-Commerce"],
     industry: "Elektronik — Baterai & Aksesori Ponsel",
-    year: "[TBD: tahun]",
+    year: "2024",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website katalog baterai dan aksesori ponsel BT-ACC dengan filter merek, produk terlaris, detail produk, dan tautan pembelian ke marketplace.",
@@ -809,7 +809,7 @@ export const caseStudies: CaseStudy[] = [
     client: "CLENP Indonesia",
     categories: ["E-Commerce"],
     industry: "Keamanan Rumah — Smart Lock",
-    year: "[TBD: tahun]",
+    year: "2024",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website katalog smart lock CLENP yang menampilkan seri produk, metode buka kunci, spesifikasi, dan jalur distributor.",
@@ -841,7 +841,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Soltech Indonesia",
     categories: ["E-Commerce"],
     industry: "Teknologi Informasi — Layanan & Perangkat IT",
-    year: "[TBD: tahun]",
+    year: "2024",
     services: ["ui-ux-design", "website-development"],
     summary:
       "Website Soltech Indonesia yang memadukan toko perangkat IT, paket layanan server, dan profil layanan IT profesional.",
@@ -874,7 +874,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Sensync",
     categories: ["Aplikasi Seluler"],
     industry: "Lingkungan — Pemantauan Kualitas Air",
-    year: "[TBD: tahun]",
+    year: "2023",
     services: ["ui-ux-design", "mobile-development"],
     summary:
       "Aplikasi seluler Sensync untuk memantau parameter kualitas air dari alat sensor, status perawatan alat, layanan kalibrasi, dan kontrak.",
@@ -906,7 +906,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Panji Teknologi",
     categories: ["Aplikasi Seluler"],
     industry: "Jasa Audit & Sertifikasi ISO",
-    year: "[TBD: tahun]",
+    year: "2023",
     services: ["ui-ux-design", "mobile-development"],
     summary:
       "Aplikasi seluler PanggilAku untuk menemukan dan memesan auditor ISO berdasarkan standar, tarif, rating, lokasi, dan jadwal.",
@@ -938,7 +938,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Pejuang Edukasi Indonesia",
     categories: ["Aplikasi Seluler", "Sistem Manajemen Pembelajaran"],
     industry: "Pendidikan — Kursus Online",
-    year: "[TBD: tahun]",
+    year: "2021",
     services: ["ui-ux-design", "mobile-development"],
     summary:
       "Aplikasi seluler OlaEdu untuk menemukan dan membeli kursus online serta bootcamp, lalu melanjutkan belajar dengan progres yang tercatat.",
