@@ -413,15 +413,15 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "profil-satu-seller",
     title: "Profil Perusahaan",
-    client: "Satu Seller",
+    client: "Jadiseller",
     categories: ["Profil Perusahaan"],
     industry: "Bisnis Online — Reseller & Dropship",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil program reseller dan dropship yang mengajak calon mitra bergabung, menampilkan katalog produk, kelas reseller, dan artikel bisnis.",
     challenge:
-      "Satu Seller mengajak masyarakat memulai bisnis online sebagai reseller atau dropshipper tanpa harus menyetok barang sendiri. Calon mitra perlu memahami cara kerja program, manfaat yang didapat, dan produk yang bisa dijual sebelum memutuskan mendaftar. Website juga harus menjadi tempat promo, event, dan materi edukasi bisnis agar calon mitra tetap terhubung.",
+      "Jadiseller mengajak masyarakat memulai bisnis online sebagai reseller atau dropshipper tanpa harus menyetok barang sendiri. Calon mitra perlu memahami cara kerja program, manfaat yang didapat, dan produk yang bisa dijual sebelum memutuskan mendaftar. Website juga harus menjadi tempat promo, event, dan materi edukasi bisnis agar calon mitra tetap terhubung.",
     approach:
       "Website disusun sebagai jalur konversi: hero dengan ajakan Gabung Sekarang, penjelasan bagaimana program membantu bisnis mitra, lalu event dan promo terbaru. Tombol Daftar Sekarang selalu tersedia di navigasi. Tampilan memakai kombinasi hitam dan kuning keemasan dengan fotografi orang yang hangat agar terasa meyakinkan sekaligus bersahabat.",
     solution:
@@ -433,9 +433,9 @@ export const caseStudies: CaseStudy[] = [
       "Kelas Reseller & Pendamping — menu khusus untuk kelas reseller dan menemukan pendamping.",
       "Artikel Bisnis — halaman artikel dengan tombol berbagi ke media sosial.",
     ],
-    deliverables: ["Website Profil Perusahaan"],
+    deliverables: ["UI/UX Design", "Website Profil Perusahaan"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Platform", value: "Web responsif" },
     ],
@@ -449,7 +449,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["E-Commerce"],
     industry: "Fashion",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary: "Website toko online bagi Kawit Fashion untuk menampilkan dan menjual koleksi produknya.",
     challenge:
       "Kawit Fashion membutuhkan kanal penjualan online milik sendiri agar koleksinya bisa ditemukan dan dibeli pelanggan kapan saja.",
@@ -457,9 +457,9 @@ export const caseStudies: CaseStudy[] = [
       "Website e-commerce dibangun dengan fokus pada katalog produk yang mudah dijelajahi dan alur belanja yang jelas bagi pelanggan.",
     solution:
       "Kawit Fashion kini memiliki toko online yang menjadi etalase koleksi dan jalur pembelian langsung bagi pelanggan. Pengelolaan isi tokonya didukung CMS terpisah.",
-    deliverables: ["Website E-Commerce"],
+    deliverables: ["UI/UX Design", "Website E-Commerce"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Kategori", value: "E-Commerce" },
       { label: "Platform", value: "Web" },
     ],
@@ -473,7 +473,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Informasi Sistem"],
     industry: "Fashion",
     year: "[TBD: tahun]",
-    services: ["web-app-development"],
+    services: ["ui-ux-design", "web-app-development"],
     summary: "Sistem pengelolaan konten (CMS) untuk mengelola toko online Kawit Fashion dari satu panel.",
     challenge:
       "Toko online Kawit Fashion membutuhkan cara bagi tim internal untuk memperbarui isi toko tanpa bergantung pada pengembang.",
@@ -481,9 +481,9 @@ export const caseStudies: CaseStudy[] = [
       "CMS dibangun sebagai aplikasi web terpisah dari storefront, sehingga tim dapat mengelola konten toko melalui panel admin.",
     solution:
       "Tim Kawit Fashion dapat mengelola isi toko online dari satu panel, sementara pelanggan tetap berbelanja melalui website e-commerce.",
-    deliverables: ["CMS E-Commerce"],
+    deliverables: ["UI/UX Design", "CMS E-Commerce"],
     results: [
-      { label: "Lingkup", value: "Web App" },
+      { label: "Lingkup", value: "UI/UX + Web App" },
       { label: "Kategori", value: "Informasi Sistem" },
       { label: "Platform", value: "Web" },
     ],
@@ -497,7 +497,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Profil Perusahaan"],
     industry: "Kesehatan — Rumah Sakit",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary: "Website profil RSU Bahagia Makassar sebagai sumber informasi resmi rumah sakit bagi masyarakat.",
     challenge:
       "Masyarakat membutuhkan sumber informasi resmi tentang rumah sakit yang mudah diakses sebelum memutuskan untuk berkunjung.",
@@ -505,9 +505,9 @@ export const caseStudies: CaseStudy[] = [
       "Website profil disusun dengan struktur informasi yang ringkas agar pengunjung cepat menemukan informasi yang mereka cari.",
     solution:
       "RSU Bahagia Makassar kini memiliki website profil resmi yang memperkenalkan rumah sakit kepada masyarakat.",
-    deliverables: ["Website Profil Rumah Sakit"],
+    deliverables: ["UI/UX Design", "Website Profil Rumah Sakit"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Kategori", value: "Profil Perusahaan" },
       { label: "Platform", value: "Web" },
     ],
@@ -521,7 +521,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Profil Perusahaan"],
     industry: "Perjalanan Haji & Umrah",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil biro perjalanan haji dan umrah yang menampilkan paket perjalanan, informasi layanan, FAQ, dan kanal kontak.",
     challenge:
@@ -537,9 +537,9 @@ export const caseStudies: CaseStudy[] = [
       "FAQ — pertanyaan umum seputar pendaftaran haji dan umrah dalam accordion.",
       "Kontak Lengkap — peta kantor, WhatsApp, email, dan media sosial.",
     ],
-    deliverables: ["Website Profil Perusahaan"],
+    deliverables: ["UI/UX Design", "Website Profil Perusahaan"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Platform", value: "Web responsif" },
     ],
@@ -553,7 +553,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Informasi Sistem"],
     industry: "Teknologi — Sistem Manajemen Antrean",
     year: "[TBD: tahun]",
-    services: ["web-app-development"],
+    services: ["ui-ux-design", "web-app-development"],
     summary:
       "Panel web Antree.id untuk mengelola antrean, layar nomor antrean, laporan per vendor, dan konten games bagi pelanggan yang menunggu.",
     challenge:
@@ -570,9 +570,9 @@ export const caseStudies: CaseStudy[] = [
       "QR Code & Games — QR untuk pelanggan dan pengelolaan daftar games.",
       "Login Fleksibel — masuk dengan email atau akun Google dan Apple.",
     ],
-    deliverables: ["Aplikasi Web Sistem Antrean", "Dashboard Admin"],
+    deliverables: ["UI/UX Design", "Aplikasi Web Sistem Antrean", "Dashboard Admin"],
     results: [
-      { label: "Lingkup", value: "Web App" },
+      { label: "Lingkup", value: "UI/UX + Web App" },
       { label: "Fitur utama", value: "6 fitur" },
       { label: "Status antrean", value: "4 kolom" },
     ],
@@ -586,7 +586,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Profil Perusahaan"],
     industry: "Teknologi — Sistem Manajemen Antrean",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil Antree.id yang memperkenalkan sistem antrean dengan tiket mobile dan games, serta mengajak bisnis mendaftar demo.",
     challenge:
@@ -602,9 +602,9 @@ export const caseStudies: CaseStudy[] = [
       "Alur Check-in QR — penjelasan tiket mobile dan menunggu sambil bermain games.",
       "Kontak WhatsApp — tombol mengambang dan ajakan bertanya via WhatsApp.",
     ],
-    deliverables: ["Website Profil Perusahaan"],
+    deliverables: ["UI/UX Design", "Website Profil Perusahaan"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Platform", value: "Web responsif" },
     ],
@@ -618,7 +618,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Profil Perusahaan"],
     industry: "Pendidikan Olahraga",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil CBI Sport School yang menampilkan sekolah mitra, pengurus, profil atlet, kegiatan, dan ajakan mendaftar.",
     challenge:
@@ -634,9 +634,9 @@ export const caseStudies: CaseStudy[] = [
       "Profil Atlet — halaman detail atlet dengan cabang olahraga dan data pribadi.",
       "Media & Kegiatan — menu khusus dokumentasi dan kegiatan sekolah.",
     ],
-    deliverables: ["Website Profil Sekolah"],
+    deliverables: ["UI/UX Design", "Website Profil Sekolah"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Platform", value: "Web responsif" },
     ],
@@ -650,7 +650,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Profil Perusahaan"],
     industry: "Kebugaran & Olahraga",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil Maxfit Indonesia untuk menampilkan kelas olahraga, cara daftar, pelatihan pribadi, dokumentasi kegiatan, dan kontak.",
     challenge:
@@ -666,9 +666,9 @@ export const caseStudies: CaseStudy[] = [
       "Dokumentasi Kegiatan — video kegiatan dan kejuaraan Maxfit.",
       "Kontak Lengkap — peta lokasi, WhatsApp, email, dan media sosial.",
     ],
-    deliverables: ["Website Profil Perusahaan"],
+    deliverables: ["UI/UX Design", "Website Profil Perusahaan"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Platform", value: "Web responsif" },
     ],
@@ -682,7 +682,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Profil Perusahaan"],
     industry: "Yayasan — Olahraga & Gaya Hidup Sehat",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary:
       "Website profil Yayasan Cendekia Bugar Insani yang menyatukan unit layanannya, dokumentasi kegiatan, dan artikel insight.",
     challenge:
@@ -698,9 +698,9 @@ export const caseStudies: CaseStudy[] = [
       "Insight — halaman artikel seputar olahraga dan gaya hidup sehat.",
       "Kontak di Navigasi — nomor telepon yang selalu terlihat.",
     ],
-    deliverables: ["Website Profil Yayasan"],
+    deliverables: ["UI/UX Design", "Website Profil Yayasan"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Unit layanan", value: "4 unit" },
     ],
@@ -714,7 +714,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Informasi Sistem"],
     industry: "Olahraga — Penyelenggaraan Event",
     year: "[TBD: tahun]",
-    services: ["web-app-development"],
+    services: ["ui-ux-design", "web-app-development"],
     summary:
       "Web pendaftaran event olahraga Yayasan Cendekia Bugar Insani dengan formulir bertahap untuk kontingen, official, dan peserta hingga pembayaran.",
     challenge:
@@ -730,9 +730,9 @@ export const caseStudies: CaseStudy[] = [
       "Ringkasan Biaya — rincian biaya pendaftaran sebelum membayar.",
       "Pilihan Metode Pembayaran — pemilihan metode seperti transfer bank.",
     ],
-    deliverables: ["Aplikasi Web Pendaftaran Event"],
+    deliverables: ["UI/UX Design", "Aplikasi Web Pendaftaran Event"],
     results: [
-      { label: "Lingkup", value: "Web App" },
+      { label: "Lingkup", value: "UI/UX + Web App" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Tahap pendaftaran", value: "4 tahap" },
     ],
@@ -746,7 +746,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Informasi Sistem"],
     industry: "Olahraga — Penyelenggaraan Event",
     year: "[TBD: tahun]",
-    services: ["web-app-development"],
+    services: ["ui-ux-design", "web-app-development"],
     summary:
       "Panel Super Admin CBI untuk memantau pendapatan, pendaftaran kontingen, official, dan peserta event, serta mengelola data dan pengguna.",
     challenge:
@@ -762,9 +762,9 @@ export const caseStudies: CaseStudy[] = [
       "Master Data — pengelolaan data event dan academy.",
       "User Management — pengelolaan akun pengguna panel.",
     ],
-    deliverables: ["Dashboard Admin"],
+    deliverables: ["UI/UX Design", "Dashboard Admin"],
     results: [
-      { label: "Lingkup", value: "Web App" },
+      { label: "Lingkup", value: "UI/UX + Web App" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Platform", value: "Web" },
     ],
@@ -778,7 +778,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["E-Commerce"],
     industry: "Elektronik — Baterai & Aksesori Ponsel",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary:
       "Website katalog baterai dan aksesori ponsel BT-ACC dengan filter merek, produk terlaris, detail produk, dan tautan pembelian ke marketplace.",
     challenge:
@@ -794,9 +794,9 @@ export const caseStudies: CaseStudy[] = [
       "Tautan Marketplace — pembelian melalui marketplace dan WhatsApp dari halaman produk.",
       "Pencarian & Pemilih Bahasa — kolom pencarian dan pilihan bahasa di header.",
     ],
-    deliverables: ["Website E-Commerce"],
+    deliverables: ["UI/UX Design", "Website E-Commerce"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Platform", value: "Web responsif" },
     ],
@@ -810,7 +810,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["E-Commerce"],
     industry: "Keamanan Rumah — Smart Lock",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary:
       "Website katalog smart lock CLENP yang menampilkan seri produk, metode buka kunci, spesifikasi, dan jalur distributor.",
     challenge:
@@ -826,9 +826,9 @@ export const caseStudies: CaseStudy[] = [
       "Produk Terlaris — bagian Best Seller di katalog.",
       "Pencarian & Pemilih Bahasa — kolom pencarian dan pilihan bahasa di header.",
     ],
-    deliverables: ["Website E-Commerce"],
+    deliverables: ["UI/UX Design", "Website E-Commerce"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Platform", value: "Web responsif" },
     ],
@@ -842,7 +842,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["E-Commerce"],
     industry: "Teknologi Informasi — Layanan & Perangkat IT",
     year: "[TBD: tahun]",
-    services: ["website-development"],
+    services: ["ui-ux-design", "website-development"],
     summary:
       "Website Soltech Indonesia yang memadukan toko perangkat IT, paket layanan server, dan profil layanan IT profesional.",
     challenge:
@@ -859,9 +859,9 @@ export const caseStudies: CaseStudy[] = [
       "Konsultasi Gratis — tombol Free Consultation dan Live Discussion.",
       "Testimoni — kutipan pengalaman pelanggan di beranda.",
     ],
-    deliverables: ["Website E-Commerce"],
+    deliverables: ["UI/UX Design", "Website E-Commerce"],
     results: [
-      { label: "Lingkup", value: "Website" },
+      { label: "Lingkup", value: "UI/UX + Website" },
       { label: "Fitur utama", value: "6 fitur" },
       { label: "Platform", value: "Web responsif" },
     ],
@@ -875,7 +875,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Aplikasi Seluler"],
     industry: "Lingkungan — Pemantauan Kualitas Air",
     year: "[TBD: tahun]",
-    services: ["mobile-development"],
+    services: ["ui-ux-design", "mobile-development"],
     summary:
       "Aplikasi seluler Sensync untuk memantau parameter kualitas air dari alat sensor, status perawatan alat, layanan kalibrasi, dan kontrak.",
     challenge:
@@ -891,9 +891,9 @@ export const caseStudies: CaseStudy[] = [
       "Kontrak & Poin Reward — masa berlaku kontrak dan poin di beranda.",
       "Layanan Kalibrasi & Belanja — informasi layanan kalibrasi dan menu belanja.",
     ],
-    deliverables: ["Aplikasi Seluler"],
+    deliverables: ["UI/UX Design", "Aplikasi Seluler"],
     results: [
-      { label: "Lingkup", value: "Aplikasi seluler" },
+      { label: "Lingkup", value: "UI/UX + Aplikasi Seluler" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Parameter dipantau", value: "5 parameter" },
     ],
@@ -907,7 +907,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Aplikasi Seluler"],
     industry: "Jasa Audit & Sertifikasi ISO",
     year: "[TBD: tahun]",
-    services: ["mobile-development"],
+    services: ["ui-ux-design", "mobile-development"],
     summary:
       "Aplikasi seluler PanggilAku untuk menemukan dan memesan auditor ISO berdasarkan standar, tarif, rating, lokasi, dan jadwal.",
     challenge:
@@ -923,9 +923,9 @@ export const caseStudies: CaseStudy[] = [
       "Kalender Ketersediaan — penanda tanggal yang tersedia dan tidak tersedia.",
       "Ringkasan Pesanan & Pendapatan — tab pesanan aktif, berhasil, dan dibatalkan beserta total pendapatan.",
     ],
-    deliverables: ["Aplikasi Seluler"],
+    deliverables: ["UI/UX Design", "Aplikasi Seluler"],
     results: [
-      { label: "Lingkup", value: "Aplikasi seluler" },
+      { label: "Lingkup", value: "UI/UX + Aplikasi Seluler" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Platform", value: "Aplikasi seluler" },
     ],
@@ -939,7 +939,7 @@ export const caseStudies: CaseStudy[] = [
     categories: ["Aplikasi Seluler", "Sistem Manajemen Pembelajaran"],
     industry: "Pendidikan — Kursus Online",
     year: "[TBD: tahun]",
-    services: ["mobile-development"],
+    services: ["ui-ux-design", "mobile-development"],
     summary:
       "Aplikasi seluler OlaEdu untuk menemukan dan membeli kursus online serta bootcamp, lalu melanjutkan belajar dengan progres yang tercatat.",
     challenge:
@@ -955,9 +955,9 @@ export const caseStudies: CaseStudy[] = [
       "Progres Belajar — bagian Let's keep moving dengan progress bar per kursus.",
       "Rekomendasi Kursus — daftar kursus yang direkomendasikan di beranda.",
     ],
-    deliverables: ["Aplikasi Seluler"],
+    deliverables: ["UI/UX Design", "Aplikasi Seluler"],
     results: [
-      { label: "Lingkup", value: "Aplikasi seluler" },
+      { label: "Lingkup", value: "UI/UX + Aplikasi Seluler" },
       { label: "Fitur utama", value: "5 fitur" },
       { label: "Jenis program", value: "Kursus + bootcamp" },
     ],

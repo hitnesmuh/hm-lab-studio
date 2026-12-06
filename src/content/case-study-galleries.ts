@@ -72,7 +72,7 @@ export const caseStudyGalleries: Record<string, GalleryImage[]> = {
     "Layar Informasi Order dengan status pesanan, tombol Hubungi Penjual dan Split Bill, serta layar Cari Alamat",
   ]),
   "profil-satu-seller": set("profil-satu-seller", 440, 330, [
-    "Hero Satuseller bertuliskan Daftar 1 Menit Buat Dapetin Jutaan Rupiah dengan tombol Gabung Sekarang",
+    "Hero Jadiseller bertuliskan Daftar 1 Menit Buat Dapetin Jutaan Rupiah dengan tombol Gabung Sekarang",
     "Bagian Bagaimana jadiseller Dapat Membantu Bisnis Kamu berisi empat kartu keunggulan bergambar, di atas judul Event & Promo Terbaru",
   ]),
   "profil-tour-travel-hajj": set("profil-tour-travel-hajj", 440, 330, [
