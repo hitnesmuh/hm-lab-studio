@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/reveal";
 import { CtaBanner } from "@/components/cta-banner";
-import { ButtonLink, FeatureSplit, PageHero, container } from "@/components/page-sections";
+import { ButtonLink, FeatureSplit, Hero3D, HeroStage, container } from "@/components/page-sections";
+import Image from "next/image";
 import { Chevron } from "@/components/ui/button";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { servicesFaq } from "@/content/faq";
@@ -50,15 +51,31 @@ export default function ServicesPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Layanan", path: "/services" }]} />
-      <PageHero
-        title="Layanan UI/UX, Website,"
-        accent="Web App & Mobile Development"
+      <Hero3D
+        eyebrow="Layanan · 4 keahlian, 1 tim"
+        title="Layanan UI/UX, Website, Web App &"
+        highlight="Mobile Development"
+        size="md"
         description="Empat layanan, satu tim yang sama dari riset sampai rilis. Tanpa repot mengoordinasikan banyak vendor."
         actions={
           <>
-            <ButtonLink href="/contact" size="lg">Konsultasikan Proyek</ButtonLink>
+            <ButtonLink href="/contact" size="lg" variant="accent">Konsultasikan Proyek</ButtonLink>
             <ButtonLink href="#ui-ux-design" size="lg" variant="ghost">Bandingkan Layanan</ButtonLink>
           </>
+        }
+        stage={
+          <HeroStage
+            left={webappLight}
+            right={mobileLight}
+            href="#website-development"
+            caption={<span className="font-semibold text-ink group-hover:underline">Website, web app, dan mobile dari satu tim</span>}
+            screen={
+              <div role="img" aria-label="Ilustrasi jendela browser berisi tata letak halaman website" className="absolute inset-0 bg-bg">
+                <Image src={websiteLight} alt="" fill priority sizes="(min-width: 768px) 700px, 110vw" className="object-cover dark:hidden" />
+                <Image src={websiteDark} alt="" fill priority sizes="(min-width: 768px) 700px, 110vw" className="hidden object-cover dark:block" />
+              </div>
+            }
+          />
         }
       />
 

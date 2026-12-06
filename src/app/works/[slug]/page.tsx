@@ -1,11 +1,10 @@
 import { Reveal } from "@/components/ui/reveal";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCaseStudies, getCaseStudy, getCaseStudyGallery, getService } from "@/lib/content";
 import { CtaBanner } from "@/components/cta-banner";
-import { ButtonLink, TwoTone, container } from "@/components/page-sections";
+import { ButtonLink, Hero3D, HeroStage, TwoTone, container } from "@/components/page-sections";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 
@@ -29,6 +28,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
   const c = getCaseStudy(slug);
   if (!c) notFound();
   const gallery = getCaseStudyGallery(c.slug);
+  // Kartu samping hero: karya lain dari klien yang sama dulu, lalu karya lain.
+  const all = getCaseStudies().filter((x) => x.slug !== c.slug && x.cover);
+  const others = [...all.filter((x) => x.client === c.client), ...all.filter((x) => x.client !== c.client)];
 
   const results = c.results.filter((r) => !`${r.label}${r.value}`.includes("[TBD"));
   const sections = [
@@ -49,28 +51,33 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
           creator: { "@type": "Organization", name: site.name, url: site.url },
         }}
       />
-      <header className={`${container} pt-4`}>
-        <div className="flex flex-col gap-10 rounded-[20px] bg-surface p-6 md:flex-row md:items-center md:p-10">
-          <div className="flex-1">
-            <Link href="/works" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink hover:underline">
-              ← Semua karya
-            </Link>
-            <h1 className="rise-solid display mt-4 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.5]">
-              <TwoTone title={c.title} accent={`oleh ${c.client}`} />
-            </h1>
-            <p className="rise mt-2 text-muted [--d:0.12s] md:text-lg">{c.summary}</p>
-            <div className="rise mt-8 [--d:0.2s]">
-              <ButtonLink href="#ringkasan">Lihat Detail</ButtonLink>
-            </div>
-          </div>
-          <div className="rise-solid relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-[16px] bg-line [--d:0.15s] p-4 text-center text-sm text-muted md:w-[520px]">
-            {c.cover ? (
-              <Image src={c.cover} alt={`Tampilan ${c.title} oleh ${c.client}`} fill priority sizes="(min-width: 768px) 520px, 110vw" className="object-cover" />
-            ) : (
-              "[TBD: mockup layar proyek]"
-            )}
-          </div>
-        </div>
+      <header>
+        <Hero3D
+          eyebrow={`${c.categories.join(" & ")}${c.year && !c.year.includes("[TBD") ? ` · ${c.year}` : ""}`}
+          title={c.title}
+          highlight={`oleh ${c.client}`}
+          size="md"
+          description={c.summary}
+          actions={
+            <>
+              <ButtonLink href="#ringkasan" size="lg" variant="accent">Lihat Detail</ButtonLink>
+              <ButtonLink href="/works" size="lg" variant="ghost">Semua Karya</ButtonLink>
+            </>
+          }
+          stage={
+            <HeroStage
+              left={others[0]?.cover}
+              right={others[1]?.cover}
+              screen={
+                c.cover ? (
+                  <Image src={c.cover} alt={`Tampilan ${c.title} oleh ${c.client}`} fill priority sizes="(min-width: 768px) 700px, 110vw" className="object-cover" />
+                ) : (
+                  <div className="absolute inset-0 grid place-items-center bg-line text-sm text-muted">[TBD: mockup layar proyek]</div>
+                )
+              }
+            />
+          }
+        />
       </header>
 
       <div className={`${container} mt-16 space-y-16 md:mt-[120px] md:space-y-20`}>

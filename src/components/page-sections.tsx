@@ -6,7 +6,6 @@ import { Reveal } from "@/components/ui/reveal";
 import { PointerParallax } from "@/components/ui/pointer-parallax";
 import type { CaseStudy } from "@/lib/content";
 import heroWaves from "../../public/images/home/hero-waves.webp";
-import worksBanner from "../../public/images/pages/works-banner.webp";
 
 export const container = "mx-auto max-w-[1240px] px-4 md:px-0";
 
@@ -20,139 +19,144 @@ export function TwoTone({ title, accent }: { title: string; accent?: string }) {
   );
 }
 
-/** Hero kartu kaca (Figma: Hero Banner di Home, About, Service). */
-export function PageHero({
+/** Hero 3D bersama (gaya Home): pill label, headline besar dengan highlight lime,
+ *  glow + gelombang, lalu panggung 3D parallax (opsional). Satu-satunya <h1> halaman. */
+export function Hero3D({
+  eyebrow,
   title,
-  accent,
+  highlight,
   description,
   actions,
-  children,
+  note,
+  size = "lg",
+  stage,
 }: {
+  eyebrow: string;
   title: string;
-  accent?: string;
+  /** Kata/frasa terakhir judul yang diberi highlight lime. */
+  highlight?: string;
   description: string;
   actions?: ReactNode;
-  children?: ReactNode;
+  note?: ReactNode;
+  /** "md" untuk judul panjang (mis. kata kunci SEO). */
+  size?: "lg" | "md";
+  stage?: ReactNode;
 }) {
   return (
-    <section className={`relative overflow-x-clip pt-4 ${children ? "pb-[110px] md:pb-[134px]" : "pb-4"}`}>
-      {/* Cahaya aksen + gelombang dekoratif (bukan konten). */}
-      <div aria-hidden="true" className="parallax pointer-events-none absolute left-1/2 top-1/3 size-[560px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px] [--p:60px]" />
+    <PointerParallax as="section" className="relative overflow-x-clip pb-12 pt-8 md:pb-20 md:pt-10">
+      <div aria-hidden="true" className="layer pointer-events-none absolute left-1/2 top-[38%] size-[560px] -translate-x-1/2 rounded-full bg-accent/25 blur-[120px] [--depth:-30px] md:size-[760px]" />
       <div
         aria-hidden="true"
         style={{ backgroundImage: `url(${heroWaves.src})` }}
-        className="drift pointer-events-none absolute left-1/2 top-1/2 aspect-[522/370] w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-60 mix-blend-difference dark:mix-blend-screen"
+        className="drift pointer-events-none absolute left-1/2 top-1/2 aspect-[522/370] w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-50 mix-blend-difference dark:mix-blend-screen"
       />
-      <div className={container}>
-        <div
-          className={`relative rounded-[24px] border border-line bg-surface/60 px-4 pt-14 backdrop-blur-[10px] md:rounded-[40px] md:px-16 md:pt-24 ${
-            children ? "" : "pb-14 md:min-h-[600px] md:pb-24 md:pt-[180px]"
-          }`}
-        >
-          <div className="text-center">
-            <h1 className="rise-solid display text-[clamp(2.25rem,5.5vw,4.5rem)] font-bold leading-[1.15] md:leading-[1.3]">
-              <TwoTone title={title} accent={accent} />
-            </h1>
-            <p className="rise mx-auto mt-4 max-w-3xl text-muted [--d:0.12s] md:text-lg">{description}</p>
-          </div>
+      <div className={`${container} relative`}>
+        <div className="text-center">
+          <h1>
+            <span className="rise mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-xs font-medium backdrop-blur md:text-sm">
+              <span className="pulse-dot size-2 rounded-full bg-accent text-accent" aria-hidden="true" />
+              {eyebrow}
+            </span>
+            <span
+              className={`rise-solid display mx-auto mt-6 block max-w-5xl font-bold [--d:0.05s] ${
+                size === "lg" ? "text-[clamp(2.25rem,6vw,5rem)] leading-[1.05]" : "text-[clamp(2rem,4.6vw,3.75rem)] leading-[1.1]"
+              }`}
+            >
+              {title}
+              {highlight && (
+                <>
+                  {" "}
+                  <span className="marker">{highlight}</span>
+                </>
+              )}
+            </span>
+          </h1>
+          <p className="rise mx-auto mt-6 max-w-2xl text-muted [--d:0.15s] md:text-lg">{description}</p>
           {actions && (
-            <div className="rise mt-10 flex flex-wrap items-center justify-center gap-2 [--d:0.22s] md:mt-12">{actions}</div>
+            <div className="rise mt-10 flex flex-wrap items-center justify-center gap-2 [--d:0.25s]">{actions}</div>
           )}
-          {children && <div className="rise-solid [--d:0.2s]">{children}</div>}
+          {note && <p className="rise mt-4 text-xs text-muted [--d:0.3s] md:text-sm">{note}</p>}
         </div>
+        {stage}
       </div>
-    </section>
+    </PointerParallax>
   );
 }
 
-/** Bingkai perangkat yang menjorok keluar dari kartu hero.
- *  Isi layar: gambar (opsional varian gelap yang ditukar sesuai tema), children, atau label placeholder. */
-export function DeviceMockup({
-  label,
-  image,
-  imageDark,
-  alt = "",
-  priority = false,
-  children,
-}: {
-  label?: string;
-  image?: StaticImageData;
-  imageDark?: StaticImageData;
-  alt?: string;
-  priority?: boolean;
-  children?: ReactNode;
-}) {
-  // >100vw di mobile: Lighthouse menilai gambar srcset dari nilai sizes; tampilan ~80vw x DPR
-  // butuh sizes minimal ~1,3x lebar tampil agar tidak dianggap resolusi rendah.
-  const sizes = "(min-width: 901px) 877px, 110vw";
+/** Kartu samping melayang (dekoratif) untuk panggung 3D. */
+type HeroImage = StaticImageData | string;
+
+function SideCard({ image, side }: { image: HeroImage; side: "left" | "right" }) {
+  const left = side === "left";
   return (
-    <div className="relative mx-auto -mb-[110px] mt-12 aspect-[901/504] w-full max-w-[901px] md:-mb-[134px] md:mt-14">
-      {/* Bezel selalu gelap (ink #0A0E1A dari palet) di kedua tema. */}
-      <div className="relative grid size-full place-items-center overflow-hidden rounded-t-[20px] border-[8px] border-b-0 border-[#0A0E1A] bg-bg text-center text-sm text-muted ring-1 ring-line md:rounded-t-[28px] md:border-[12px]">
-        {image && (
+    <div
+      aria-hidden="true"
+      className={`layer absolute hidden w-[34%] md:block ${
+        left ? "-left-6 top-10 [--depth:-26px] lg:-left-24" : "-right-6 top-24 [--depth:-34px] lg:-right-24"
+      }`}
+    >
+      <div className={`parallax ${left ? "[--p:50px]" : "[--p:70px]"}`}>
+        <div
+          className={`float overflow-hidden rounded-[18px] border border-line bg-surface shadow-2xl ${
+            left
+              ? "[transform:perspective(1200px)_rotateY(18deg)_rotateZ(-4deg)] [animation-delay:-2s]"
+              : "[transform:perspective(1200px)_rotateY(-18deg)_rotateZ(4deg)] [animation-delay:-4s]"
+          }`}
+        >
           <Image
             src={image}
-            alt={alt}
-            fill
-            priority={priority}
-            sizes={sizes}
-            className={`object-cover object-top ${imageDark ? "dark:hidden" : ""}`}
+            alt=""
+            sizes="340px"
+            // Cover studi kasus berupa path string (1200×780); ilustrasi berupa import statis.
+            {...(typeof image === "string" ? { width: 1200, height: 780 } : {})}
+            className="block h-auto w-full"
           />
-        )}
-        {imageDark && (
-          <Image
-            src={imageDark}
-            alt={alt}
-            fill
-            priority={priority}
-            sizes={sizes}
-            className="hidden object-cover object-top dark:block"
-          />
-        )}
-        {children}
-        {!image && !children && label}
+        </div>
       </div>
     </div>
   );
 }
 
-/** Banner judul halaman 400px (Figma: CTA Section di Projects & Contact). */
-export function PageBanner({
-  title,
-  accent,
-  description,
-  image,
+/** Panggung 3D: layar utama dalam bezel laptop + dua kartu melayang (desktop).
+ *  `screen` = isi layar (gambar/elemen); `href` membuat layar jadi tautan; `caption` di bawahnya. */
+export function HeroStage({
+  screen,
+  left,
+  right,
+  href,
+  caption,
+  compact = false,
 }: {
-  title: string;
-  accent?: string;
-  description: string;
-  image?: StaticImageData;
+  screen: ReactNode;
+  left?: HeroImage;
+  right?: HeroImage;
+  href?: string;
+  caption?: ReactNode;
+  compact?: boolean;
 }) {
-  return (
-    <section className={`${container} pt-4`}>
-      <div className="relative grid min-h-[280px] place-items-center overflow-hidden rounded-[20px] bg-surface px-4 py-16 md:min-h-[400px] md:px-[100px]">
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/2 size-[480px] -translate-x-1/2 rounded-full bg-accent/25 blur-[110px]" />
-        {image ? (
-          <>
-            <Image src={image} alt="" priority fill sizes="1240px" className="object-cover" />
-            <div aria-hidden="true" className="absolute inset-0 bg-[#0A0E1A]/40" />
-          </>
-        ) : (
-          <div
-            aria-hidden="true"
-            style={{ backgroundImage: `url(${worksBanner.src})` }}
-            className="drift pointer-events-none absolute left-1/2 top-[-130px] aspect-[800/567] w-[1240px] max-w-none -translate-x-1/2 bg-contain bg-no-repeat mix-blend-difference dark:mix-blend-screen"
-          />
-        )}
-        <div className={`relative text-center ${image ? "text-[#FFFFFF]" : ""}`}>
-          <h1 className="rise-solid display text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.5]">
-            {title}
-            {accent && <span className={image ? "text-[#FFFFFF]/70" : "text-muted"}> {accent}</span>}
-          </h1>
-          <p className={`rise mx-auto mt-2 max-w-3xl [--d:0.12s] md:text-lg ${image ? "text-[#FFFFFF]/80" : "text-muted"}`}>{description}</p>
-        </div>
+  const device = (
+    <>
+      <div className="relative aspect-[1200/780] overflow-hidden rounded-t-[20px] border-[8px] border-b-[14px] border-[#0A0E1A] bg-[#0A0E1A] shadow-[0_40px_80px_-30px_rgb(10_14_26/0.6)] md:rounded-t-[28px] md:border-[12px] md:border-b-[20px]">
+        <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none">{screen}</div>
       </div>
-    </section>
+      <div className="mx-auto h-3 w-[112%] -translate-x-[5.4%] rounded-b-[14px] bg-gradient-to-b from-[#2a2f3d] to-[#0A0E1A]" aria-hidden="true" />
+      {caption && <p className="mt-4 text-center text-sm text-muted">{caption}</p>}
+    </>
+  );
+  return (
+    <div className={`rise-solid relative mx-auto mt-12 [--d:0.2s] md:mt-16 ${compact ? "max-w-[820px]" : "max-w-[1000px]"}`}>
+      {left && <SideCard image={left} side="left" />}
+      {right && <SideCard image={right} side="right" />}
+      <div className={`layer relative z-10 mx-auto w-full [--depth:14px] ${compact ? "md:w-[64%]" : "md:w-[70%]"}`}>
+        {href ? (
+          <Link href={href} className="group block">
+            {device}
+          </Link>
+        ) : (
+          <div className="group">{device}</div>
+        )}
+      </div>
+    </div>
   );
 }
 

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { CtaBanner } from "@/components/cta-banner";
 import { LogoMark } from "@/components/logo";
-import { ButtonLink, DeviceMockup, PageHero, TwoTone, container } from "@/components/page-sections";
+import { ButtonLink, Hero3D, HeroStage, TwoTone, container } from "@/components/page-sections";
+import { getCaseStudies } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
 import Image from "next/image";
 import splashWaves from "../../../public/images/about/about-hero-screen-brand-waves-1802x1008.svg";
@@ -49,35 +50,42 @@ const values = [
 ];
 
 export default function AboutPage() {
+  const covers = getCaseStudies().flatMap((c) => (c.cover ? [c.cover] : []));
   return (
     <>
       <Breadcrumbs items={[{ name: "Tentang", path: "/about" }]} />
-      <PageHero
-        title="Di balik setiap produk hebat,"
-        accent="ada tim yang solid."
+      <Hero3D
+        eyebrow="Tentang HITS Digital Studio · Sejak 2020"
+        title="Di balik setiap produk hebat, ada tim yang"
+        highlight="solid."
         description="Sejak 2020, HITS Digital Studio membantu bisnis dan instansi menerjemahkan proses yang rumit menjadi produk digital yang jelas, fungsional, dan berdampak nyata."
         actions={
           <>
-            <ButtonLink href="#nilai" size="lg">Nilai-Nilai Kami</ButtonLink>
+            <ButtonLink href="#nilai" size="lg" variant="accent">Nilai-Nilai Kami</ButtonLink>
             <ButtonLink href="/works" size="lg" variant="ghost">Lihat Karya</ButtonLink>
           </>
         }
-      >
-        <DeviceMockup>
-          {/* Layar splash identitas: selalu gelap (ink) di kedua tema, seperti bezel. */}
-          <div
-            role="img"
-            aria-label="Layar splash identitas HITS Digital Studio: mark HITS dan wordmark"
-            className="absolute inset-0 grid place-items-center bg-[#0A0E1A] text-[#FFFFFF]"
-          >
-            <Image src={splashWaves} alt="" fill priority sizes="(min-width: 901px) 877px, 110vw" className="object-cover" />
-            <div className="relative flex flex-col items-center gap-3 md:gap-6">
-              <LogoMark className="h-[16vw] max-h-[130px] w-auto" />
-              <span className="pl-[0.3em] text-xs font-semibold uppercase tracking-[0.3em] md:text-lg">HITS Digital Studio</span>
-            </div>
-          </div>
-        </DeviceMockup>
-      </PageHero>
+        stage={
+          <HeroStage
+            left={covers[3]}
+            right={covers[4]}
+            screen={
+              /* Layar splash identitas: selalu gelap (ink) di kedua tema, seperti bezel. */
+              <div
+                role="img"
+                aria-label="Layar splash identitas HITS Digital Studio: mark HITS dan wordmark"
+                className="absolute inset-0 grid place-items-center bg-[#0A0E1A] text-[#FFFFFF]"
+              >
+                <Image src={splashWaves} alt="" fill priority sizes="(min-width: 768px) 700px, 110vw" className="object-cover" />
+                <div className="relative flex flex-col items-center gap-3 md:gap-6">
+                  <LogoMark className="h-[16vw] max-h-[120px] w-auto" />
+                  <span className="pl-[0.3em] text-xs font-semibold uppercase tracking-[0.3em] md:text-lg">HITS Digital Studio</span>
+                </div>
+              </div>
+            }
+          />
+        }
+      />
 
       <section aria-labelledby="latar-belakang" className={`${container} mt-16 md:mt-[120px]`}>
         <div className="flex flex-col items-center gap-10 md:flex-row md:justify-between">

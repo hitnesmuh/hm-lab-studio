@@ -2,7 +2,9 @@ import { Reveal } from "@/components/ui/reveal";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ContactForm } from "./contact-form";
-import { PageBanner, container } from "@/components/page-sections";
+import { ButtonLink, Hero3D, HeroStage, container } from "@/components/page-sections";
+import Image from "next/image";
+import { getCaseStudies } from "@/lib/content";
 import { site } from "@/lib/site";
 import contactBanner from "../../../public/images/pages/contact-banner.jpg";
 import { Breadcrumbs } from "@/components/json-ld";
@@ -32,14 +34,29 @@ const nextSteps = [
 ];
 
 export default function ContactPage() {
+  const covers = getCaseStudies().flatMap((c) => (c.cover ? [c.cover] : []));
   return (
     <>
       <Breadcrumbs items={[{ name: "Kontak", path: "/contact" }]} />
-      <PageBanner
-        title="Mari Berbincang,"
-        accent="Hubungi Kami"
+      <Hero3D
+        eyebrow={`Kontak · Balasan dalam ${site.replyTime}`}
+        title="Mari berbincang,"
+        highlight="hubungi kami."
         description={`Ceritakan ide atau kendala Anda. Kami balas dalam ${site.replyTime} dengan langkah awal yang jelas, tanpa komitmen.`}
-        image={contactBanner}
+        actions={
+          <>
+            <ButtonLink href="#form-inquiry" size="lg" variant="accent">Isi Form Inquiry</ButtonLink>
+            <ButtonLink href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" size="lg" variant="ghost">Chat WhatsApp</ButtonLink>
+          </>
+        }
+        stage={
+          <HeroStage
+            compact
+            left={covers[6]}
+            right={covers[9]}
+            screen={<Image src={contactBanner} alt="" fill priority sizes="(min-width: 768px) 530px, 110vw" className="object-cover" />}
+          />
+        }
       />
 
       <div className={`${container} mt-10`}>
@@ -84,7 +101,7 @@ export default function ContactPage() {
           </div>
         </Reveal>
 
-        <Reveal variant="right" delay={0.1} className="flex-1 rounded-[20px] bg-surface p-4 md:p-10">
+        <Reveal id="form-inquiry" variant="right" delay={0.1} className="flex-1 scroll-mt-28 rounded-[20px] bg-surface p-4 md:p-10">
           <h2 className="sr-only">Form inquiry</h2>
           <ContactForm />
         </Reveal>

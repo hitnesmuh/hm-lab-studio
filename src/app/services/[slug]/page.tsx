@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/reveal";
 import { notFound } from "next/navigation";
-import { getCaseStudiesByService, getService, getServices } from "@/lib/content";
-import { ButtonLink, PageHero, ProjectCard, TwoTone, container } from "@/components/page-sections";
+import { getCaseStudies, getCaseStudiesByService, getService, getServices } from "@/lib/content";
+import { ButtonLink, Hero3D, HeroStage, ProjectCard, TwoTone, container } from "@/components/page-sections";
+import Image from "next/image";
 import { CtaBanner } from "@/components/cta-banner";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
@@ -23,6 +24,12 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
   const s = getService(slug);
   if (!s) notFound();
   const related = getCaseStudiesByService(s.slug).slice(0, 2);
+  // Panggung hero: studi kasus layanan ini dulu, lalu karya lain sebagai pelengkap.
+  const pool = [...getCaseStudiesByService(s.slug), ...getCaseStudies()].filter((c, i, a) => c.cover && a.indexOf(c) === i);
+  const [main, left, right] = pool;
+  const words = s.seoTitle.split(" ");
+  const highlight = words.slice(-1)[0];
+  const title = words.slice(0, -1).join(" ");
 
   return (
     <>
@@ -37,14 +44,31 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
           areaServed: "ID",
         }}
       />
-      <PageHero
-        title={s.seoTitle}
+      <Hero3D
+        eyebrow={`Layanan · ${s.name}`}
+        title={title}
+        highlight={highlight}
         description={s.summary}
         actions={
           <>
-            <ButtonLink href="/contact" size="lg">Konsultasikan Proyek</ButtonLink>
+            <ButtonLink href="/contact" size="lg" variant="accent">Konsultasikan Proyek</ButtonLink>
             <ButtonLink href="/works" size="lg" variant="ghost">Lihat Studi Kasus</ButtonLink>
           </>
+        }
+        stage={
+          main && (
+            <HeroStage
+              left={left?.cover}
+              right={right?.cover}
+              href={`/works/${main.slug}`}
+              caption={
+                <>
+                  Studi kasus: <span className="font-semibold text-ink group-hover:underline">{main.title} — {main.client}</span>
+                </>
+              }
+              screen={<Image src={main.cover!} alt={`Tampilan ${main.title} oleh ${main.client}`} fill priority sizes="(min-width: 768px) 700px, 110vw" className="object-cover" />}
+            />
+          )
         }
       />
 
