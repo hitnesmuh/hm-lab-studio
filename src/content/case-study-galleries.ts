@@ -1,7 +1,7 @@
 /**
  * Galeri "Tampilan Desain" per studi kasus (HM-Graphic).
  * Setiap gambar adalah potongan dari cover proyek di `public/images/works/`
- * (tanpa upscale). Cover 600×390 hanya menghasilkan 2 potongan agar tetap tajam.
+ * (tanpa upscale). Cover 600×390, atau cover yang hanya punya 2 layar utuh, menghasilkan 2 potongan.
  */
 export type GalleryImage = { src: string; alt: string; width: number; height: number };
 
@@ -70,5 +70,71 @@ export const caseStudyGalleries: Record<string, GalleryImage[]> = {
   "menu-qr-pemesanan-online-tantri": set("menu-qr-pemesanan-online-tantri", 270, 360, [
     "Halaman menu H&M Cafe Bandung dengan foto restoran, tombol Reservasi, dan pencarian menu",
     "Layar Informasi Order dengan status pesanan, tombol Hubungi Penjual dan Split Bill, serta layar Cari Alamat",
+  ]),
+  "profil-satu-seller": set("profil-satu-seller", 440, 330, [
+    "Hero Satuseller bertuliskan Daftar 1 Menit Buat Dapetin Jutaan Rupiah dengan tombol Gabung Sekarang",
+    "Bagian Bagaimana jadiseller Dapat Membantu Bisnis Kamu berisi empat kartu keunggulan bergambar, di atas judul Event & Promo Terbaru",
+  ]),
+  "profil-tour-travel-hajj": set("profil-tour-travel-hajj", 440, 330, [
+    "Hero Welcome to Tours and Travel berlatar foto Masjidil Haram dengan tombol Mulai Sekarang",
+    "Bagian Tentang Kami berisi video Kakbah dan deskripsi About Tour & Travel",
+  ]),
+  "sistem-antrean-antree": set("sistem-antrean-antree", 440, 330, [
+    "Halaman login Welcome to antree.id dengan ilustrasi orang mengantre",
+    "Laporan antrean Bank Mandiri dengan ringkasan total dan grafik batang performa",
+    "Layar Nomor Antrian yang menampilkan nomor A0001 beserta daftar nomor berikutnya",
+  ]),
+  "profil-antree-indonesia": set("profil-antree-indonesia", 440, 330, [
+    "Hero antree.id bertuliskan Enjoy Queue Fun with Games! dengan ilustrasi 3D dan tombol Register Demo Now",
+    "Bagian video perkenalan Antree serta Why Customers Choose and Rely on Our Queuing System?",
+  ]),
+  "sports-school-cbi": set("sports-school-cbi", 440, 330, [
+    "Hero Selamat Datang di CBI Sport School dengan foto anak membawa bola basket dan tombol Daftarkan Sekarang",
+    "Carousel List Sekolah yang Bekerjasama berisi logo sekolah mitra, di atas bagian Profil Pengurus",
+  ]),
+  "maxfit-indonesia-cbi": set("maxfit-indonesia-cbi", 440, 330, [
+    "Hero Maxfit.id bertuliskan Temukan Semua Jenis Olahraga Dunia! dengan foto petinju dan tombol Lihat Kelas Lainnya",
+    "Bagian Dokumentasi Kegiatan Maxfit.id dengan video kejuaraan serta kartu Temukan Alasan Anda, Pelatihan Pribadi, dan Pilih Kelas Anda",
+  ]),
+  "profil-yayasan-cbi-sport": set("profil-yayasan-cbi-sport", 440, 330, [
+    "Hero Peran Yayasan Cendekia Bugar Insani dalam Mengembangkan Talenta dan Gaya Hidup Sehat dengan tombol Temukan Layanan Kami",
+    "Bagian Layanan Yayasan Cendekia Bugar Insani berisi kartu CBI Sport School, CBI Sport Academy, CBI Sport Event Organizer, dan Maxfit Indonesia",
+  ]),
+  "sistem-event-olahraga-cbi": set("sistem-event-olahraga-cbi", 440, 330, [
+    "Beranda event bertuliskan Yayasan Cendekia Bugar Insani Dengan Menginspirasi Melalui Event Olahraga dengan tombol Lihat Event Lainnya",
+    "Halaman event KEJURPROV ASBD dengan foto pertandingan judo dan tombol Daftar Sekarang",
+    "Formulir Form Register Event Olahraga dengan langkah Kontingen, Official, dan Peserta",
+  ]),
+  "sistem-keuangan-cbi": set("sistem-keuangan-cbi", 440, 330, [
+    "Halaman login Masuk ke Super Admin CBI berlatar foto peralatan olahraga",
+    "Dashboard dengan total kontingen, official, dan peserta serta diagram lingkaran Kontingen dan grafik batang Pendapatan",
+    "Tabel data Official dengan menu samping Event, Master Data, dan User Management",
+  ]),
+  "e-commerce-bt-acc": set("e-commerce-bt-acc", 440, 330, [
+    "Hero BT-ACC bertuliskan Empower Your Devices with Long-lasting Performance dengan foto baterai ponsel",
+    "Halaman katalog dengan filter merek ponsel dan kartu produk Best Seller CLP-LK-101",
+  ]),
+  "e-commerce-clenp-indonesia": set("e-commerce-clenp-indonesia", 440, 330, [
+    "Hero produk XingJi Smart Lock dengan ikon fitur seperti Face Id, Fingerprint, dan Password",
+    "Halaman katalog dengan filter kategori smart lock dan kartu produk Best Seller CLP-LK-101",
+  ]),
+  "e-commerce-soltech-indonesia": set("e-commerce-soltech-indonesia", 440, 330, [
+    "Hero Soltech bertuliskan Experience Seamless Solutions with Our Professional IT Service dengan tombol Shop Now",
+    "Bagian kanan hero dengan foto pelanggan sedang menelepon dan tombol Free Consultation",
+  ]),
+  "pedulilingkungan-sensync": set("pedulilingkungan-sensync", 270, 360, [
+    "Layar Dashboard Spinning berisi nilai PH, TSS, COD, NH3N, dan debit air limbah",
+    "Layar lokasi alat dengan tombol Hubungi Kami, informasi pemeliharaan dan kalibrasi terakhir, serta peringatan reparasi",
+    "Layar pembuka aplikasi dengan logo Sensync",
+  ]),
+  "panggilaku-panji-teknologi": set("panggilaku-panji-teknologi", 270, 360, [
+    "Daftar auditor dengan label sertifikasi ISO, tarif per mandays, rating, dan lokasi",
+    "Layar pembuka Panggilaku bertuliskan Meet your needs auditors in a matter of minutes dengan tombol Register dan Login",
+    "Layar Details Order untuk memilih Standard Certification ISO 9001:2015 atau ISO 14001:2015",
+  ]),
+  "olaedu-pejuang-edukasi": set("olaedu-pejuang-edukasi", 320, 240, [
+    "Layar pembuka OlaEdu bertuliskan Nourish your inner skills with OlaEdu dengan tombol Join",
+    "Beranda dengan pencarian, filter kategori kursus, banner #OlaEduForFuture, dan bagian Online Course",
+    "Layar Find Your Course dengan pencarian, filter kategori, dan banner promo #JADICEPE",
   ]),
 };
