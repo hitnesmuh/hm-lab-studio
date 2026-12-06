@@ -1,45 +1,19 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/reveal";
 import { CtaBanner } from "@/components/cta-banner";
-import { ButtonLink, FeatureSplit, Hero3D, HeroStage, container } from "@/components/page-sections";
+import { ButtonLink, FeatureSplit, HeroSplit, container } from "@/components/page-sections";
+import { PointerParallax } from "@/components/ui/pointer-parallax";
 import Image from "next/image";
 import { Chevron } from "@/components/ui/button";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { servicesFaq } from "@/content/faq";
 import { getServices } from "@/lib/content";
-import type { StaticImageData } from "next/image";
-import uiuxImage from "../../../public/images/home/services.jpg";
-import websiteLight from "../../../public/images/services/services-website-illustration-light-1042x800.svg";
-import websiteDark from "../../../public/images/services/services-website-illustration-dark-1042x800.svg";
-import webappLight from "../../../public/images/services/services-webapp-illustration-light-1042x800.svg";
-import webappDark from "../../../public/images/services/services-webapp-illustration-dark-1042x800.svg";
-import mobileLight from "../../../public/images/services/services-mobile-illustration-light-1042x800.svg";
-import mobileDark from "../../../public/images/services/services-mobile-illustration-dark-1042x800.svg";
+import { serviceVisuals } from "@/lib/service-visuals";
 
 export const metadata: Metadata = {
   title: "Layanan UI/UX, Website, Web App & Mobile",
   description: "Jasa UI/UX design, pembuatan website, web app, dan aplikasi mobile dalam satu tim. Lihat lingkup, estimasi durasi, dan cara kerja setiap layanan.",
   alternates: { canonical: "/services" },
-};
-
-/** Visual per layanan (kunci = slug). */
-const serviceVisuals: Record<string, { image: StaticImageData; imageDark?: StaticImageData; alt: string }> = {
-  "ui-ux-design": { image: uiuxImage, alt: "Tim merancang wireframe di atas kertas" },
-  "website-development": {
-    image: websiteLight,
-    imageDark: websiteDark,
-    alt: "Ilustrasi jendela browser berisi tata letak halaman website: navigasi, hero, dan kartu fitur",
-  },
-  "web-app-development": {
-    image: webappLight,
-    imageDark: webappDark,
-    alt: "Ilustrasi dashboard web app dengan kartu ringkasan, grafik garis, grafik batang, dan tabel data",
-  },
-  "mobile-development": {
-    image: mobileLight,
-    imageDark: mobileDark,
-    alt: "Ilustrasi tiga layar aplikasi mobile: beranda, detail, dan statistik",
-  },
 };
 
 const splitName = (name: string) => {
@@ -51,7 +25,7 @@ export default function ServicesPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Layanan", path: "/services" }]} />
-      <Hero3D
+      <HeroSplit
         eyebrow="Layanan · 4 keahlian, 1 tim"
         title="Layanan UI/UX, Website, Web App &"
         highlight="Mobile Development"
@@ -60,22 +34,38 @@ export default function ServicesPage() {
         actions={
           <>
             <ButtonLink href="/contact" size="lg" variant="accent">Konsultasikan Proyek</ButtonLink>
-            <ButtonLink href="#ui-ux-design" size="lg" variant="ghost">Bandingkan Layanan</ButtonLink>
+            <ButtonLink href="#faq" size="lg" variant="ghost">Lihat FAQ</ButtonLink>
           </>
         }
-        stage={
-          <HeroStage
-            left={webappLight}
-            right={mobileLight}
-            href="#website-development"
-            caption={<span className="font-semibold text-ink group-hover:underline">Website, web app, dan mobile dari satu tim</span>}
-            screen={
-              <div role="img" aria-label="Ilustrasi jendela browser berisi tata letak halaman website" className="absolute inset-0 bg-bg">
-                <Image src={websiteLight} alt="" fill priority sizes="(min-width: 768px) 700px, 110vw" className="object-cover dark:hidden" />
-                <Image src={websiteDark} alt="" fill priority sizes="(min-width: 768px) 700px, 110vw" className="hidden object-cover dark:block" />
-              </div>
-            }
-          />
+        visual={
+          <ul className="grid grid-cols-2 gap-3 md:gap-4" aria-label="Pilih layanan">
+            {getServices().map((s, i) => {
+              const v = serviceVisuals[s.slug];
+              return (
+                <li key={s.slug} className={i % 2 === 1 ? "translate-y-6 md:translate-y-10" : ""}>
+                  <PointerParallax className="h-full">
+                    <a href={`#${s.slug}`} className="tilt group relative block h-full overflow-hidden rounded-[22px] border border-line bg-surface p-2 hover:border-ink/30">
+                      <div className="relative aspect-[1042/800] overflow-hidden rounded-[16px] bg-bg">
+                        {v && (
+                          <>
+                            <Image src={v.image} alt="" fill priority={i < 2} sizes="(min-width: 768px) 260px, 50vw" className={`object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none ${v.imageDark ? "dark:hidden" : ""}`} />
+                            {v.imageDark && <Image src={v.imageDark} alt="" fill sizes="(min-width: 768px) 260px, 50vw" className="hidden object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none dark:block" />}
+                          </>
+                        )}
+                      </div>
+                      <span className="flex items-center justify-between gap-2 px-2 pb-1 pt-3 text-sm font-semibold md:text-base">
+                        {s.name}
+                        <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-300 group-hover:translate-x-0.5">
+                          <Chevron className="size-4" />
+                        </span>
+                      </span>
+                      <span aria-hidden="true" className="tilt-glare pointer-events-none absolute inset-0" />
+                    </a>
+                  </PointerParallax>
+                </li>
+              );
+            })}
+          </ul>
         }
       />
 

@@ -41,7 +41,9 @@
   }
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+/* Bagian yang selalu gelap (mis. hero Works) memakai data-theme="dark" lokal. */
+[data-theme="dark"] {
   color-scheme: dark;
   --color-bg: #0a0e1a;
   --color-surface: #141824;

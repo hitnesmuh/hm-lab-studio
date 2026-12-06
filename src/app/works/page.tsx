@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getCaseStudies, projectCategories } from "@/lib/content";
-import { ButtonLink, Hero3D, HeroStage, container } from "@/components/page-sections";
-import Image from "next/image";
+import { ButtonLink, HeroDark, container } from "@/components/page-sections";
 import { CtaBanner } from "@/components/cta-banner";
 import { WorksGrid } from "./works-grid";
 import { Breadcrumbs } from "@/components/json-ld";
@@ -14,13 +13,11 @@ export const metadata: Metadata = {
 
 export default function WorksPage() {
   const studies = getCaseStudies();
-  // Berbeda dari Home (yang memakai 3 cover pertama) agar panggung tiap halaman bervariasi.
-  const withCover = studies.filter((c) => c.cover);
-  const [main, left, right] = [withCover[2], withCover[5], withCover[8]];
+  const covers = studies.flatMap((c) => (c.cover ? [c.cover] : []));
   return (
     <>
       <Breadcrumbs items={[{ name: "Karya", path: "/works" }]} />
-      <Hero3D
+      <HeroDark
         eyebrow={`Portofolio · ${studies.length} proyek 2023–2026`}
         title="Portofolio &"
         highlight="Studi Kasus"
@@ -31,21 +28,7 @@ export default function WorksPage() {
             <ButtonLink href="/contact" size="lg" variant="ghost">Diskusikan Proyek</ButtonLink>
           </>
         }
-        stage={
-          main && (
-            <HeroStage
-              left={left?.cover}
-              right={right?.cover}
-              href={`/works/${main.slug}`}
-              caption={
-                <>
-                  Unggulan: <span className="font-semibold text-ink group-hover:underline">{main.title} — {main.client}</span>
-                </>
-              }
-              screen={<Image src={main.cover!} alt={`Tampilan ${main.title} oleh ${main.client}`} fill priority sizes="(min-width: 768px) 700px, 110vw" className="object-cover" />}
-            />
-          )
-        }
+        covers={covers}
       />
       <div id="daftar-karya" className={`${container} mt-10 scroll-mt-28 md:mt-20`}>
         <WorksGrid

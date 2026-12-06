@@ -2,9 +2,8 @@ import { Reveal } from "@/components/ui/reveal";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ContactForm } from "./contact-form";
-import { ButtonLink, Hero3D, HeroStage, container } from "@/components/page-sections";
+import { ButtonLink, HeroSplit, TiltFrame, container } from "@/components/page-sections";
 import Image from "next/image";
-import { getCaseStudies } from "@/lib/content";
 import { site } from "@/lib/site";
 import contactBanner from "../../../public/images/pages/contact-banner.jpg";
 import { Breadcrumbs } from "@/components/json-ld";
@@ -34,11 +33,10 @@ const nextSteps = [
 ];
 
 export default function ContactPage() {
-  const covers = getCaseStudies().flatMap((c) => (c.cover ? [c.cover] : []));
   return (
     <>
       <Breadcrumbs items={[{ name: "Kontak", path: "/contact" }]} />
-      <Hero3D
+      <HeroSplit
         eyebrow={`Kontak · Balasan dalam ${site.replyTime}`}
         title="Mari berbincang,"
         highlight="hubungi kami."
@@ -49,13 +47,28 @@ export default function ContactPage() {
             <ButtonLink href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" size="lg" variant="ghost">Chat WhatsApp</ButtonLink>
           </>
         }
-        stage={
-          <HeroStage
-            compact
-            left={covers[6]}
-            right={covers[9]}
-            screen={<Image src={contactBanner} alt="" fill priority sizes="(min-width: 768px) 530px, 110vw" className="object-cover" />}
-          />
+        visual={
+          <div className="relative mx-auto max-w-[520px] pb-10 md:pb-0">
+            <TiltFrame>
+              <div className="relative aspect-[5/4]">
+                <Image src={contactBanner} alt="" fill priority sizes="(min-width: 768px) 520px, 110vw" className="object-cover" />
+              </div>
+            </TiltFrame>
+            <div className="layer absolute left-0 top-8 [--depth:-26px] md:-left-12">
+              <div className="float rounded-2xl border border-line bg-bg/90 px-4 py-3 shadow-xl backdrop-blur flex items-center gap-3">
+                <span className="grid size-9 place-items-center rounded-full bg-accent text-on-accent" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" strokeLinecap="round" /></svg>
+                </span>
+                <span className="text-sm"><span className="block text-xs text-muted">Waktu balas</span><span className="font-semibold">{site.replyTime}</span></span>
+              </div>
+            </div>
+            <div className="layer absolute -bottom-2 right-0 [--depth:-34px] md:-right-10">
+              <div className="float rounded-2xl border border-line bg-bg/90 px-4 py-3 shadow-xl backdrop-blur [animation-delay:-2s]">
+                <span className="block text-xs text-muted">Langkah pertama</span>
+                <span className="text-sm font-semibold">Diskusi singkat, tanpa komitmen</span>
+              </div>
+            </div>
+          </div>
         }
       />
 

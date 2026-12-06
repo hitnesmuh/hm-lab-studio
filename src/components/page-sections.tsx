@@ -5,7 +5,6 @@ import { ButtonLink, Chevron } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { PointerParallax } from "@/components/ui/pointer-parallax";
 import type { CaseStudy } from "@/lib/content";
-import heroWaves from "../../public/images/home/hero-waves.webp";
 
 export const container = "mx-auto max-w-[1240px] px-4 md:px-0";
 
@@ -19,144 +18,142 @@ export function TwoTone({ title, accent }: { title: string; accent?: string }) {
   );
 }
 
-/** Hero 3D bersama (gaya Home): pill label, headline besar dengan highlight lime,
- *  glow + gelombang, lalu panggung 3D parallax (opsional). Satu-satunya <h1> halaman. */
-export function Hero3D({
-  eyebrow,
-  title,
-  highlight,
-  description,
-  actions,
-  note,
-  size = "lg",
-  stage,
-}: {
+/* ------------------------------------------------------------------ */
+/* Hero per halaman: tiap halaman punya komposisi sendiri (Home punya   */
+/* HomeHero 3D). Semua memakai satu <h1>: pill label + judul + highlight */
+/* ------------------------------------------------------------------ */
+
+type HeroText = {
   eyebrow: string;
   title: string;
-  /** Kata/frasa terakhir judul yang diberi highlight lime. */
+  /** Frasa terakhir judul yang diberi highlight lime. */
   highlight?: string;
   description: string;
   actions?: ReactNode;
   note?: ReactNode;
-  /** "md" untuk judul panjang (mis. kata kunci SEO). */
+  /** "md" untuk judul panjang. */
   size?: "lg" | "md";
-  stage?: ReactNode;
-}) {
+};
+
+function HeroHeading({ eyebrow, title, highlight, size = "lg", center = false }: Pick<HeroText, "eyebrow" | "title" | "highlight" | "size"> & { center?: boolean }) {
   return (
-    <PointerParallax as="section" className="relative overflow-x-clip pb-12 pt-8 md:pb-20 md:pt-10">
-      <div aria-hidden="true" className="layer pointer-events-none absolute left-1/2 top-[38%] size-[560px] -translate-x-1/2 rounded-full bg-accent/25 blur-[120px] [--depth:-30px] md:size-[760px]" />
-      <div
-        aria-hidden="true"
-        style={{ backgroundImage: `url(${heroWaves.src})` }}
-        className="drift pointer-events-none absolute left-1/2 top-1/2 aspect-[522/370] w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-50 mix-blend-difference dark:mix-blend-screen"
-      />
-      <div className={`${container} relative`}>
-        <div className="text-center">
-          <h1>
-            <span className="rise mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-xs font-medium backdrop-blur md:text-sm">
-              <span className="pulse-dot size-2 rounded-full bg-accent text-accent" aria-hidden="true" />
-              {eyebrow}
-            </span>
-            <span
-              className={`rise-solid display mx-auto mt-6 block max-w-5xl font-bold [--d:0.05s] ${
-                size === "lg" ? "text-[clamp(2.25rem,6vw,5rem)] leading-[1.05]" : "text-[clamp(2rem,4.6vw,3.75rem)] leading-[1.1]"
-              }`}
-            >
-              {title}
-              {highlight && (
-                <>
-                  {" "}
-                  <span className="marker">{highlight}</span>
-                </>
-              )}
-            </span>
-          </h1>
-          <p className="rise mx-auto mt-6 max-w-2xl text-muted [--d:0.15s] md:text-lg">{description}</p>
-          {actions && (
-            <div className="rise mt-10 flex flex-wrap items-center justify-center gap-2 [--d:0.25s]">{actions}</div>
-          )}
-          {note && <p className="rise mt-4 text-xs text-muted [--d:0.3s] md:text-sm">{note}</p>}
+    <h1 className={center ? "text-center" : ""}>
+      <span className="rise inline-flex items-center gap-2 rounded-full border border-line bg-bg/70 px-4 py-1.5 text-xs font-medium backdrop-blur md:text-sm">
+        <span className="pulse-dot size-2 rounded-full bg-accent text-accent" aria-hidden="true" />
+        {eyebrow}
+      </span>
+      <span
+        className={`rise-solid display mt-6 block font-bold [--d:0.05s] ${
+          size === "lg" ? "text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.05]" : "text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.1]"
+        }`}
+      >
+        {title}
+        {highlight && (
+          <>
+            {" "}
+            <span className="marker">{highlight}</span>
+          </>
+        )}
+      </span>
+    </h1>
+  );
+}
+
+function HeroCopy({ description, actions, note, center = false }: Pick<HeroText, "description" | "actions" | "note"> & { center?: boolean }) {
+  return (
+    <>
+      <p className={`rise mt-6 max-w-xl text-muted [--d:0.15s] md:text-lg ${center ? "mx-auto" : ""}`}>{description}</p>
+      {actions && (
+        <div className={`rise mt-10 flex flex-wrap items-center gap-2 [--d:0.25s] ${center ? "justify-center" : ""}`}>{actions}</div>
+      )}
+      {note && <p className="rise mt-4 text-xs text-muted [--d:0.3s] md:text-sm">{note}</p>}
+    </>
+  );
+}
+
+/** Split editorial: teks rata kiri, visual 3D di kanan (About, Services, detail layanan, Contact). */
+export function HeroSplit({ visual, ...text }: HeroText & { visual: ReactNode }) {
+  return (
+    <PointerParallax as="section" className="relative overflow-x-clip pb-12 pt-10 md:pb-20 md:pt-16">
+      <div aria-hidden="true" className="layer pointer-events-none absolute -bottom-24 right-[-20%] size-[420px] rounded-full bg-accent/25 blur-[120px] [--depth:-30px] md:bottom-auto md:right-[-10%] md:top-[10%] md:size-[680px]" />
+      <div className={`${container} relative grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr] md:gap-10`}>
+        <div>
+          <HeroHeading {...text} />
+          <HeroCopy {...text} />
         </div>
-        {stage}
+        <div className="rise-solid relative [--d:0.2s]">{visual}</div>
       </div>
     </PointerParallax>
   );
 }
 
-/** Kartu samping melayang (dekoratif) untuk panggung 3D. */
-type HeroImage = StaticImageData | string;
-
-function SideCard({ image, side }: { image: HeroImage; side: "left" | "right" }) {
-  const left = side === "left";
+/** Banner gelap penuh dengan dinding cover 3D bergerak di belakang (Works). */
+export function HeroDark({ covers, ...text }: HeroText & { covers: string[] }) {
+  const rows = [covers.slice(0, Math.ceil(covers.length / 2)), covers.slice(Math.ceil(covers.length / 2))];
   return (
-    <div
-      aria-hidden="true"
-      className={`layer absolute hidden w-[34%] md:block ${
-        left ? "-left-6 top-10 [--depth:-26px] lg:-left-24" : "-right-6 top-24 [--depth:-34px] lg:-right-24"
-      }`}
-    >
-      <div className={`parallax ${left ? "[--p:50px]" : "[--p:70px]"}`}>
-        <div
-          className={`float overflow-hidden rounded-[18px] border border-line bg-surface shadow-2xl ${
-            left
-              ? "[transform:perspective(1200px)_rotateY(18deg)_rotateZ(-4deg)] [animation-delay:-2s]"
-              : "[transform:perspective(1200px)_rotateY(-18deg)_rotateZ(4deg)] [animation-delay:-4s]"
-          }`}
-        >
-          <Image
-            src={image}
-            alt=""
-            sizes="340px"
-            // Cover studi kasus berupa path string (1200×780); ilustrasi berupa import statis.
-            {...(typeof image === "string" ? { width: 1200, height: 780 } : {})}
-            className="block h-auto w-full"
-          />
+    <section className={`${container} pt-4`}>
+      <div data-theme="dark" className="relative overflow-hidden rounded-[28px] bg-bg text-ink md:rounded-[40px]">
+        <div aria-hidden="true" className="wall-3d pointer-events-none absolute inset-x-[-15%] top-8 flex flex-col gap-4 opacity-45 md:top-4 md:gap-6">
+          {rows.map((row, r) => (
+            <div key={r} className={`flex w-max gap-4 motion-reduce:animate-none md:gap-6 ${r === 0 ? "animate-marquee" : "animate-marquee [animation-direction:reverse]"}`}>
+              {[0, 1].map((copy) =>
+                row.map((src) => (
+                  <div key={`${copy}-${src}`} className="w-[220px] shrink-0 overflow-hidden rounded-[14px] border border-line md:w-[340px]">
+                    <Image src={src} alt="" width={1200} height={780} sizes="340px" className="block h-auto w-full" />
+                  </div>
+                )),
+              )}
+            </div>
+          ))}
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/85 to-bg/30" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-20 size-[520px] rounded-full bg-accent/20 blur-[120px]" />
+        <div className="relative flex min-h-[560px] flex-col justify-end px-6 pb-12 pt-40 md:min-h-[640px] md:px-16 md:pb-16">
+          <HeroHeading {...text} />
+          <HeroCopy {...text} />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-/** Panggung 3D: layar utama dalam bezel laptop + dua kartu melayang (desktop).
- *  `screen` = isi layar (gambar/elemen); `href` membuat layar jadi tautan; `caption` di bawahnya. */
-export function HeroStage({
-  screen,
-  left,
-  right,
-  href,
-  caption,
-  compact = false,
-}: {
-  screen: ReactNode;
-  left?: HeroImage;
-  right?: HeroImage;
-  href?: string;
-  caption?: ReactNode;
-  compact?: boolean;
-}) {
-  const device = (
-    <>
-      <div className="relative aspect-[1200/780] overflow-hidden rounded-t-[20px] border-[8px] border-b-[14px] border-[#0A0E1A] bg-[#0A0E1A] shadow-[0_40px_80px_-30px_rgb(10_14_26/0.6)] md:rounded-t-[28px] md:border-[12px] md:border-b-[20px]">
-        <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none">{screen}</div>
-      </div>
-      <div className="mx-auto h-3 w-[112%] -translate-x-[5.4%] rounded-b-[14px] bg-gradient-to-b from-[#2a2f3d] to-[#0A0E1A]" aria-hidden="true" />
-      {caption && <p className="mt-4 text-center text-sm text-muted">{caption}</p>}
-    </>
-  );
+/** Cover proyek penuh lebar ala sinematik + chip meta (detail studi kasus). */
+export function HeroCover({ cover, coverAlt, meta, ...text }: HeroText & { cover?: string; coverAlt: string; meta: string[] }) {
   return (
-    <div className={`rise-solid relative mx-auto mt-12 [--d:0.2s] md:mt-16 ${compact ? "max-w-[820px]" : "max-w-[1000px]"}`}>
-      {left && <SideCard image={left} side="left" />}
-      {right && <SideCard image={right} side="right" />}
-      <div className={`layer relative z-10 mx-auto w-full [--depth:14px] ${compact ? "md:w-[64%]" : "md:w-[70%]"}`}>
-        {href ? (
-          <Link href={href} className="group block">
-            {device}
-          </Link>
+    <section className={`${container} pt-4`}>
+      <div data-theme="dark" className="relative overflow-hidden rounded-[28px] bg-bg text-ink md:rounded-[40px]">
+        {cover ? (
+          <Image src={cover} alt={coverAlt} fill priority sizes="(min-width: 1240px) 1240px, 110vw" className="scale-105 object-cover object-top" />
         ) : (
-          <div className="group">{device}</div>
+          <div className="absolute inset-0 grid place-items-center text-sm text-muted">[TBD: mockup layar proyek]</div>
         )}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/80 to-bg/10" />
+        <div className="relative flex min-h-[560px] flex-col justify-end px-6 pb-10 pt-48 md:min-h-[680px] md:px-16 md:pb-14">
+          <Link href="/works" className="rise mb-6 inline-flex w-fit items-center gap-1 text-sm text-muted hover:text-ink hover:underline">
+            ← Semua karya
+          </Link>
+          <HeroHeading {...text} />
+          <HeroCopy {...text} />
+          <ul className="rise mt-8 flex flex-wrap gap-2 [--d:0.3s]" aria-label="Info proyek">
+            {meta.map((m) => (
+              <li key={m} className="rounded-full border border-line bg-bg/60 px-3 py-1 text-xs font-medium backdrop-blur md:text-sm">{m}</li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
+  );
+}
+
+/** Gambar dalam kartu miring 3D yang mengikuti kursor (untuk visual HeroSplit). */
+export function TiltFrame({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <PointerParallax className={className}>
+      <div className="tilt group relative overflow-hidden rounded-[28px] border border-line bg-surface shadow-[0_40px_80px_-30px_rgb(10_14_26/0.55)]">
+        {children}
+        <span aria-hidden="true" className="tilt-glare pointer-events-none absolute inset-0" />
+      </div>
+    </PointerParallax>
   );
 }
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CtaBanner } from "@/components/cta-banner";
 import { LogoMark } from "@/components/logo";
-import { ButtonLink, Hero3D, HeroStage, TwoTone, container } from "@/components/page-sections";
-import { getCaseStudies } from "@/lib/content";
+import { ButtonLink, HeroSplit, TiltFrame, TwoTone, container } from "@/components/page-sections";
+import { getCaseStudies, getServices } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
 import Image from "next/image";
 import splashWaves from "../../../public/images/about/about-hero-screen-brand-waves-1802x1008.svg";
@@ -50,11 +50,15 @@ const values = [
 ];
 
 export default function AboutPage() {
-  const covers = getCaseStudies().flatMap((c) => (c.cover ? [c.cover] : []));
+  const facts = [
+    { label: "Berdiri", value: "2020" },
+    { label: "Studi kasus", value: `${getCaseStudies().length} proyek` },
+    { label: "Layanan", value: `${getServices().length} keahlian` },
+  ];
   return (
     <>
       <Breadcrumbs items={[{ name: "Tentang", path: "/about" }]} />
-      <Hero3D
+      <HeroSplit
         eyebrow="Tentang HITS Digital Studio · Sejak 2020"
         title="Di balik setiap produk hebat, ada tim yang"
         highlight="solid."
@@ -65,25 +69,37 @@ export default function AboutPage() {
             <ButtonLink href="/works" size="lg" variant="ghost">Lihat Karya</ButtonLink>
           </>
         }
-        stage={
-          <HeroStage
-            left={covers[3]}
-            right={covers[4]}
-            screen={
-              /* Layar splash identitas: selalu gelap (ink) di kedua tema, seperti bezel. */
+        visual={
+          <div className="relative mx-auto max-w-[560px] pb-10 md:pb-0">
+            <TiltFrame>
+              {/* Layar splash identitas: selalu gelap (ink) di kedua tema. */}
               <div
                 role="img"
                 aria-label="Layar splash identitas HITS Digital Studio: mark HITS dan wordmark"
-                className="absolute inset-0 grid place-items-center bg-[#0A0E1A] text-[#FFFFFF]"
+                className="relative grid aspect-[4/3] place-items-center bg-[#0A0E1A] text-[#FFFFFF]"
               >
-                <Image src={splashWaves} alt="" fill priority sizes="(min-width: 768px) 700px, 110vw" className="object-cover" />
-                <div className="relative flex flex-col items-center gap-3 md:gap-6">
-                  <LogoMark className="h-[16vw] max-h-[120px] w-auto" />
-                  <span className="pl-[0.3em] text-xs font-semibold uppercase tracking-[0.3em] md:text-lg">HITS Digital Studio</span>
+                <Image src={splashWaves} alt="" fill priority sizes="(min-width: 768px) 560px, 110vw" className="object-cover" />
+                <div className="relative flex flex-col items-center gap-3 md:gap-5">
+                  <LogoMark className="h-[18vw] max-h-[110px] w-auto" />
+                  <span className="pl-[0.3em] text-xs font-semibold uppercase tracking-[0.3em] md:text-base">HITS Digital Studio</span>
                 </div>
               </div>
-            }
-          />
+            </TiltFrame>
+            {/* Fakta dari data situs (bukan metrik karangan). */}
+            <ul className="pointer-events-none absolute inset-0" aria-label="Fakta studio">
+              {facts.map((f, i) => (
+                <li
+                  key={f.label}
+                  className={`layer absolute ${["-top-5 left-0 [--depth:-22px] md:-left-10", "right-0 top-1/3 [--depth:-34px] md:-right-10", "-bottom-2 left-8 [--depth:-28px] md:-bottom-8"][i]}`}
+                >
+                  <div className="float rounded-2xl border border-line bg-bg/90 px-4 py-3 shadow-xl backdrop-blur" style={{ animationDelay: `-${i * 1.5}s` }}>
+                    <span className="block text-xs text-muted">{f.label}</span>
+                    <span className="display block text-2xl font-bold">{f.value}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         }
       />
 

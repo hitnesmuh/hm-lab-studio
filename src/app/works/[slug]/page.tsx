@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getCaseStudies, getCaseStudy, getCaseStudyGallery, getService } from "@/lib/content";
 import { CtaBanner } from "@/components/cta-banner";
-import { ButtonLink, Hero3D, HeroStage, TwoTone, container } from "@/components/page-sections";
+import { ButtonLink, HeroCover, TwoTone, container } from "@/components/page-sections";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 
@@ -28,9 +28,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
   const c = getCaseStudy(slug);
   if (!c) notFound();
   const gallery = getCaseStudyGallery(c.slug);
-  // Kartu samping hero: karya lain dari klien yang sama dulu, lalu karya lain.
-  const all = getCaseStudies().filter((x) => x.slug !== c.slug && x.cover);
-  const others = [...all.filter((x) => x.client === c.client), ...all.filter((x) => x.client !== c.client)];
 
   const results = c.results.filter((r) => !`${r.label}${r.value}`.includes("[TBD"));
   const sections = [
@@ -52,30 +49,20 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
         }}
       />
       <header>
-        <Hero3D
-          eyebrow={`${c.categories.join(" & ")}${c.year && !c.year.includes("[TBD") ? ` · ${c.year}` : ""}`}
+        <HeroCover
+          eyebrow={c.categories.join(" & ")}
           title={c.title}
           highlight={`oleh ${c.client}`}
           size="md"
           description={c.summary}
+          cover={c.cover}
+          coverAlt={`Tampilan ${c.title} oleh ${c.client}`}
+          meta={[c.client, ...(c.year && !c.year.includes("[TBD") ? [c.year] : []), ...c.services.map((x) => getService(x)?.name ?? x)]}
           actions={
             <>
               <ButtonLink href="#ringkasan" size="lg" variant="accent">Lihat Detail</ButtonLink>
-              <ButtonLink href="/works" size="lg" variant="ghost">Semua Karya</ButtonLink>
+              <ButtonLink href="#tampilan" size="lg" variant="ghost">Tampilan Desain</ButtonLink>
             </>
-          }
-          stage={
-            <HeroStage
-              left={others[0]?.cover}
-              right={others[1]?.cover}
-              screen={
-                c.cover ? (
-                  <Image src={c.cover} alt={`Tampilan ${c.title} oleh ${c.client}`} fill priority sizes="(min-width: 768px) 700px, 110vw" className="object-cover" />
-                ) : (
-                  <div className="absolute inset-0 grid place-items-center bg-line text-sm text-muted">[TBD: mockup layar proyek]</div>
-                )
-              }
-            />
           }
         />
       </header>

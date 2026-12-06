@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/reveal";
 import { notFound } from "next/navigation";
 import { getCaseStudies, getCaseStudiesByService, getService, getServices } from "@/lib/content";
-import { ButtonLink, Hero3D, HeroStage, ProjectCard, TwoTone, container } from "@/components/page-sections";
+import { ButtonLink, HeroSplit, ProjectCard, TiltFrame, TwoTone, container } from "@/components/page-sections";
+import Link from "next/link";
+import { serviceVisuals } from "@/lib/service-visuals";
 import Image from "next/image";
 import { CtaBanner } from "@/components/cta-banner";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
@@ -26,7 +28,8 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
   const related = getCaseStudiesByService(s.slug).slice(0, 2);
   // Panggung hero: studi kasus layanan ini dulu, lalu karya lain sebagai pelengkap.
   const pool = [...getCaseStudiesByService(s.slug), ...getCaseStudies()].filter((c, i, a) => c.cover && a.indexOf(c) === i);
-  const [main, left, right] = pool;
+  const [main] = pool;
+  const visual = serviceVisuals[s.slug];
   const words = s.seoTitle.split(" ");
   const highlight = words.slice(-1)[0];
   const title = words.slice(0, -1).join(" ");
@@ -44,7 +47,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
           areaServed: "ID",
         }}
       />
-      <Hero3D
+      <HeroSplit
         eyebrow={`Layanan · ${s.name}`}
         title={title}
         highlight={highlight}
@@ -52,23 +55,31 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
         actions={
           <>
             <ButtonLink href="/contact" size="lg" variant="accent">Konsultasikan Proyek</ButtonLink>
-            <ButtonLink href="/works" size="lg" variant="ghost">Lihat Studi Kasus</ButtonLink>
+            <ButtonLink href="#lingkup" size="lg" variant="ghost">Lihat Lingkup</ButtonLink>
           </>
         }
-        stage={
-          main && (
-            <HeroStage
-              left={left?.cover}
-              right={right?.cover}
-              href={`/works/${main.slug}`}
-              caption={
-                <>
-                  Studi kasus: <span className="font-semibold text-ink group-hover:underline">{main.title} — {main.client}</span>
-                </>
-              }
-              screen={<Image src={main.cover!} alt={`Tampilan ${main.title} oleh ${main.client}`} fill priority sizes="(min-width: 768px) 700px, 110vw" className="object-cover" />}
-            />
-          )
+        visual={
+          <div className="relative mx-auto max-w-[560px] pb-16 md:pb-10">
+            {visual && (
+              <TiltFrame>
+                <div className="relative aspect-[1042/800] bg-bg">
+                  <Image src={visual.image} alt={visual.alt} fill priority sizes="(min-width: 768px) 560px, 110vw" className={`object-cover ${visual.imageDark ? "dark:hidden" : ""}`} />
+                  {visual.imageDark && <Image src={visual.imageDark} alt={visual.alt} fill priority sizes="(min-width: 768px) 560px, 110vw" className="hidden object-cover dark:block" />}
+                </div>
+              </TiltFrame>
+            )}
+            {main && (
+              <div className="layer absolute -bottom-2 -left-3 w-[58%] [--depth:-30px] md:-left-12">
+                <Link href={`/works/${main.slug}`} className="float group block overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl">
+                  <Image src={main.cover!} alt={`Tampilan ${main.title} oleh ${main.client}`} width={1200} height={780} sizes="320px" className="block h-auto w-full" />
+                  <span className="block px-3 py-2 text-xs md:text-sm">
+                    <span className="text-muted">Studi kasus: </span>
+                    <span className="font-semibold group-hover:underline">{main.title}</span>
+                  </span>
+                </Link>
+              </div>
+            )}
+          </div>
         }
       />
 
