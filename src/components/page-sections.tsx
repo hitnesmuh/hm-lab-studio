@@ -8,6 +8,9 @@ import type { CaseStudy } from "@/lib/content";
 
 export const container = "mx-auto max-w-[1240px] px-4 md:px-0";
 
+/** Banner selebar layar yang naik ke belakang header sticky (tinggi header: 72px mobile, 92px desktop). */
+const fullBleed = "relative -mt-[72px] overflow-hidden md:-mt-[92px]";
+
 /** Judul dua nada: kata aksen memakai warna muted dari palet (pengganti hijau Figma). */
 export function TwoTone({ title, accent }: { title: string; accent?: string }) {
   return (
@@ -86,8 +89,8 @@ export function HeroSplit({ visual, ...text }: HeroText & { visual: ReactNode })
 export function HeroDark({ covers, ...text }: HeroText & { covers: string[] }) {
   const rows = [covers.slice(0, Math.ceil(covers.length / 2)), covers.slice(Math.ceil(covers.length / 2))];
   return (
-    <section className={`${container} pt-4`}>
-      <div data-theme="dark" className="relative overflow-hidden rounded-[28px] bg-bg text-ink md:rounded-[40px]">
+    <section data-theme="dark" className={`${fullBleed} bg-bg text-ink`}>
+      <div className="relative">
         <div aria-hidden="true" className="wall-3d pointer-events-none absolute inset-x-[-15%] top-8 flex flex-col gap-4 opacity-45 md:top-4 md:gap-6">
           {rows.map((row, r) => (
             <div key={r} className={`flex w-max gap-4 motion-reduce:animate-none md:gap-6 ${r === 0 ? "animate-marquee" : "animate-marquee [animation-direction:reverse]"}`}>
@@ -103,7 +106,7 @@ export function HeroDark({ covers, ...text }: HeroText & { covers: string[] }) {
         </div>
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/85 to-bg/30" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-20 size-[520px] rounded-full bg-accent/20 blur-[120px]" />
-        <div className="relative flex min-h-[560px] flex-col justify-end px-6 pb-12 pt-40 md:min-h-[640px] md:px-16 md:pb-16">
+        <div className={`${container} relative flex min-h-[620px] flex-col justify-end pb-12 pt-48 md:min-h-[720px] md:pb-20`}>
           <HeroHeading {...text} />
           <HeroCopy {...text} />
         </div>
@@ -115,16 +118,16 @@ export function HeroDark({ covers, ...text }: HeroText & { covers: string[] }) {
 /** Cover proyek penuh lebar ala sinematik + chip meta (detail studi kasus). */
 export function HeroCover({ cover, coverAlt, meta, ...text }: HeroText & { cover?: string; coverAlt: string; meta: string[] }) {
   return (
-    <section className={`${container} pt-4`}>
-      <div data-theme="dark" className="relative overflow-hidden rounded-[28px] bg-bg text-ink md:rounded-[40px]">
+    <section data-theme="dark" className={`${fullBleed} bg-bg text-ink`}>
+      <div className="relative">
         {cover ? (
-          <Image src={cover} alt={coverAlt} fill priority sizes="(min-width: 1240px) 1240px, 110vw" className="scale-105 object-cover object-top" />
+          <Image src={cover} alt={coverAlt} fill priority sizes="100vw" className="scale-105 object-cover object-top" />
         ) : (
           // Belum ada cover: latar gelap dengan cahaya lime (tanpa teks placeholder).
           <div aria-hidden="true" className="absolute -right-20 -top-20 size-[520px] rounded-full bg-accent/20 blur-[120px]" />
         )}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/80 to-bg/10" />
-        <div className="relative flex min-h-[560px] flex-col justify-end px-6 pb-10 pt-48 md:min-h-[680px] md:px-16 md:pb-14">
+        <div className={`${container} relative flex min-h-[620px] flex-col justify-end pb-12 pt-48 md:min-h-[760px] md:pb-20`}>
           <Link href="/works" className="rise mb-6 inline-flex w-fit items-center gap-1 text-sm text-muted hover:text-ink hover:underline">
             ← Semua karya
           </Link>
