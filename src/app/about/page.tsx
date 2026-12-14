@@ -158,7 +158,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="nilai" id="nilai" className={`${container} mt-24 scroll-mt-28 md:mt-[120px]`}>
+      <section aria-labelledby="nilai-judul" id="nilai" className={`${container} mt-24 scroll-mt-28 md:mt-[120px]`}>
         <Reveal className="text-center">
           <h2 id="nilai-judul" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Nilai-Nilai" accent="Inti" />

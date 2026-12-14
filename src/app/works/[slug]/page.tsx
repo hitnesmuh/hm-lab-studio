@@ -71,7 +71,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
       </header>
 
       <div className={`${container} mt-16 space-y-16 md:mt-[120px] md:space-y-20`}>
-        <Reveal as="section" aria-labelledby="ringkasan" id="ringkasan" className="scroll-mt-28">
+        <Reveal as="section" aria-labelledby="ringkasan-judul" id="ringkasan" className="scroll-mt-28">
           <h2 id="ringkasan-judul" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
             <TwoTone title="Ringkasan" accent="Proyek" />
           </h2>

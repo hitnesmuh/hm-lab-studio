@@ -84,7 +84,7 @@ export function Header() {
             type="button"
             className="flex h-full items-center rounded-full bg-surface/80 px-5 text-sm uppercase tracking-[0.2em] backdrop-blur"
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls={open ? "mobile-menu" : undefined}
             aria-label={open ? "Tutup menu" : "Buka menu"}
             onClick={() => setOpen((v) => !v)}
           >
