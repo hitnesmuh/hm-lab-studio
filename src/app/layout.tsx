@@ -16,6 +16,8 @@ const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // Verifikasi kepemilikan Google Search Console (metode HTML tag).
+  verification: { google: "ziJUA8iJJilX6kQa7abZZ1kw9-Zf79E2PUfhTpNxJCs" },
   title: {
     default: "HITS Digital Studio — Software House di Bandung",
     template: "%s — HITS Digital Studio",
