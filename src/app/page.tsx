@@ -1,6 +1,15 @@
 import { CtaBanner } from "@/components/cta-banner";
 import { HomeAbout, HomeHero, HomeProcess, HomeProjects, HomeProof, HomeServices, HomeShowcase } from "@/components/home/sections";
+import type { Metadata } from "next";
 import { getCaseStudies, getServices } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: { absolute: "HITS Digital Studio — Software House di Bandung" },
+  description: site.description,
+  path: "/",
+});
 
 export default function HomePage() {
   const studies = getCaseStudies();

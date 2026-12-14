@@ -1,12 +1,32 @@
 import type { MetadataRoute } from "next";
 import { getCaseStudies, getServices } from "@/lib/content";
-import { site } from "@/lib/site";
+import { absUrl } from "@/lib/seo";
+
+/** Tanggal pembaruan konten terakhir. Perbarui saat copy/karya berubah agar lastmod tetap jujur. */
+const CONTENT_UPDATED = new Date("2026-12-08");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/about", "/services", "/works", "/contact"];
+  const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
+    { path: "/", priority: 1, changeFrequency: "weekly" },
+    { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/works", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/about", priority: 0.7, changeFrequency: "yearly" },
+    { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
+  ];
   return [
-    ...pages.map((p) => ({ url: `${site.url}${p}`, priority: p === "" ? 1 : 0.8 })),
-    ...getServices().map((s) => ({ url: `${site.url}/services/${s.slug}`, priority: 0.8 })),
-    ...getCaseStudies().map((c) => ({ url: `${site.url}/works/${c.slug}`, priority: 0.6 })),
+    ...pages.map((p) => ({ url: absUrl(p.path), lastModified: CONTENT_UPDATED, changeFrequency: p.changeFrequency, priority: p.priority })),
+    ...getServices().map((s) => ({
+      url: absUrl(`/services/${s.slug}`),
+      lastModified: CONTENT_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    ...getCaseStudies().map((c) => ({
+      url: absUrl(`/works/${c.slug}`),
+      lastModified: CONTENT_UPDATED,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+      ...(c.cover && { images: [absUrl(c.cover)] }),
+    })),
   ];
 }

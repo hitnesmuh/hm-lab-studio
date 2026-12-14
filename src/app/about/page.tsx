@@ -9,12 +9,13 @@ import splashWaves from "../../../public/images/about/about-hero-screen-brand-wa
 import compositionLight from "../../../public/images/about/about-visimisi-brand-composition-light-960x960.svg";
 import compositionDark from "../../../public/images/about/about-visimisi-brand-composition-dark-960x960.svg";
 import { Breadcrumbs } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Tentang Kami — Studio UI/UX Bandung",
+export const metadata: Metadata = pageMetadata({
+  title: "Tentang Kami, Sejak 2020 di Bandung",
   description: "HITS Digital Studio berdiri sejak 2020 di Bandung. Kenali visi, nilai, dan cara kerja tim desain dan engineering kami dalam membangun produk digital.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const missions = [
   {

@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/reveal";
 import { notFound } from "next/navigation";
 import { getCaseStudies, getCaseStudiesByService, getService, getServices } from "@/lib/content";
-import { ButtonLink, HeroSplit, ProjectCard, TiltFrame, TwoTone, container } from "@/components/page-sections";
+import { ButtonLink, HeroSplit, ProjectCard, TextLink, TiltFrame, TwoTone, container } from "@/components/page-sections";
 import Link from "next/link";
 import { serviceVisuals } from "@/lib/service-visuals";
 import Image from "next/image";
 import { CtaBanner } from "@/components/cta-banner";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
-import { site } from "@/lib/site";
+import { pageMetadata, serviceSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getServices().map((s) => ({ slug: s.slug }));
@@ -18,14 +18,16 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return { title: s.seoTitle, description: s.seoDescription, alternates: { canonical: `/services/${s.slug}` } };
+  return pageMetadata({ title: s.seoTitle, description: s.seoDescription, path: `/services/${s.slug}`, ownImage: true });
 }
 
 export default async function ServiceDetailPage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
   const s = getService(slug);
   if (!s) notFound();
-  const related = getCaseStudiesByService(s.slug).slice(0, 2);
+  const byService = getCaseStudiesByService(s.slug);
+  const related = byService.filter((c) => c.cover).slice(0, 3);
+  const others = getServices().filter((x) => x.slug !== s.slug);
   // Panggung hero: studi kasus layanan ini dulu, lalu karya lain sebagai pelengkap.
   const pool = [...getCaseStudiesByService(s.slug), ...getCaseStudies()].filter((c, i, a) => c.cover && a.indexOf(c) === i);
   const [main] = pool;
@@ -37,16 +39,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
   return (
     <>
       <Breadcrumbs items={[{ name: "Layanan", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]} />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: s.name,
-          description: s.seoDescription,
-          provider: { "@type": "Organization", name: site.name, url: site.url },
-          areaServed: "ID",
-        }}
-      />
+      <JsonLd data={serviceSchema(s, byService)} />
       <HeroSplit
         title={title}
         highlight={highlight}
@@ -116,8 +109,27 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
               </Reveal>
             ))}
           </div>
+          <div className="mt-8">
+            <TextLink href="/works">Lihat semua studi kasus di portofolio</TextLink>
+          </div>
         </section>
       )}
+
+      <nav aria-labelledby="layanan-lain" className={`${container} mt-24 md:mt-[120px]`}>
+        <h2 id="layanan-lain" className="display text-2xl font-bold md:text-4xl">
+          <TwoTone title="Layanan" accent="Lainnya" />
+        </h2>
+        <ul className="mt-6 grid gap-3 md:grid-cols-3">
+          {others.map((o) => (
+            <li key={o.slug}>
+              <Link href={`/services/${o.slug}`} className="group flex h-full flex-col gap-1 rounded-[20px] border border-transparent bg-surface p-6 transition-colors hover:border-line">
+                <span className="font-semibold group-hover:underline">{o.seoTitle}</span>
+                <span className="text-sm text-muted">{o.summary}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div className="mt-24 md:mt-[120px]">
         <CtaBanner title={`Butuh ${s.name}? Mari bahas kebutuhan Anda.`} />

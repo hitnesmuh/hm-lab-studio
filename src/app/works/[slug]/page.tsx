@@ -4,9 +4,10 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getCaseStudies, getCaseStudy, getCaseStudyGallery, getService } from "@/lib/content";
 import { CtaBanner } from "@/components/cta-banner";
-import { ButtonLink, HeroCover, TwoTone, container } from "@/components/page-sections";
+import Link from "next/link";
+import { ButtonLink, HeroCover, ProjectCard, TwoTone, container } from "@/components/page-sections";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
-import { site } from "@/lib/site";
+import { caseStudyDescription, caseStudySchema, caseStudyTitle, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getCaseStudies().map((c) => ({ slug: c.slug }));
@@ -16,11 +17,8 @@ export async function generateMetadata({ params }: PageProps<"/works/[slug]">): 
   const { slug } = await params;
   const c = getCaseStudy(slug);
   if (!c) return {};
-  return {
-    title: `${c.title} oleh ${c.client}`.length > 42 ? `${c.title} oleh ${c.client}` : `${c.title} oleh ${c.client} — Studi Kasus`,
-    description: c.summary,
-    alternates: { canonical: `/works/${c.slug}` },
-  };
+  const meta = pageMetadata({ title: caseStudyTitle(c), description: caseStudyDescription(c), path: `/works/${c.slug}`, ownImage: true });
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article" } };
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]">) {
@@ -28,6 +26,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
   const c = getCaseStudy(slug);
   if (!c) notFound();
   const gallery = getCaseStudyGallery(c.slug);
+  const usedServices = c.services.flatMap((x) => getService(x) ?? []);
+  // Karya lain dengan layanan "terberat" yang sama (mis. Mobile Development), lalu klien yang sama.
+  const primary = c.services.at(-1);
+  const relatedWorks = getCaseStudies()
+    .filter((o) => o.slug !== c.slug && o.cover)
+    .map((o) => ({ o, score: (primary && o.services.includes(primary) ? 2 : 0) + (o.client === c.client ? 1 : 0) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ o }) => o);
 
   const results = c.results.filter((r) => !`${r.label}${r.value}`.includes("[TBD"));
   const sections = [
@@ -40,15 +47,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
   return (
     <article>
       <Breadcrumbs items={[{ name: "Karya", path: "/works" }, { name: c.title, path: `/works/${c.slug}` }]} />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "CreativeWork",
-          name: `${c.title} oleh ${c.client}`,
-          description: c.summary,
-          creator: { "@type": "Organization", name: site.name, url: site.url },
-        }}
-      />
+      <JsonLd data={caseStudySchema(c)} />
       <header>
         <HeroCover
           title={c.title}
@@ -81,7 +80,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
               ["Klien", c.client],
               ["Industri", c.industry],
               ["Tahun", c.year],
-              ["Layanan", c.services.map((s) => getService(s)?.name).join(", ")],
             ]
               // Tahun disembunyikan sampai pemilik mengisi tahun per proyek.
               .filter(([, v]) => v && !v.includes("[TBD"))
@@ -91,6 +89,21 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
                 <dd className="mt-1 font-semibold">{v}</dd>
               </div>
             ))}
+            {usedServices.length > 0 && (
+              <div className="rounded-[20px] bg-surface px-6 py-5">
+                <dt className="text-sm text-muted">Layanan</dt>
+                <dd className="mt-1 font-semibold">
+                  {usedServices.map((sv, i) => (
+                    <span key={sv.slug}>
+                      {i > 0 && ", "}
+                      <Link href={`/services/${sv.slug}`} className="underline decoration-line underline-offset-4 hover:decoration-current">
+                        {sv.name}
+                      </Link>
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
           </dl>
         </Reveal>
 
@@ -177,6 +190,21 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
             ))}
           </dl>
         </Reveal>
+        )}
+
+        {relatedWorks.length > 0 && (
+          <section aria-labelledby="karya-lain">
+            <h2 id="karya-lain" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+              <TwoTone title="Karya" accent="Lainnya" />
+            </h2>
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              {relatedWorks.map((o, i) => (
+                <Reveal key={o.slug} delay={i * 0.1}>
+                  <ProjectCard study={o} />
+                </Reveal>
+              ))}
+            </div>
+          </section>
         )}
       </div>
 

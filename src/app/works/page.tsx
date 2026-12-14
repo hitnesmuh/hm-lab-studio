@@ -3,13 +3,16 @@ import { getCaseStudies, projectCategories } from "@/lib/content";
 import { ButtonLink, HeroDark, container } from "@/components/page-sections";
 import { CtaBanner } from "@/components/cta-banner";
 import { WorksGrid } from "./works-grid";
-import { Breadcrumbs } from "@/components/json-ld";
+import { Breadcrumbs, JsonLd } from "@/components/json-ld";
+import { absUrl, caseStudyId, collectionSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Portofolio & Studi Kasus",
-  description: `${getCaseStudies().length} studi kasus: website, web app, sistem informasi, e-commerce, dan aplikasi mobile untuk korporasi, instansi, dan UMKM di Indonesia.`,
-  alternates: { canonical: "/works" },
-};
+const description = `${getCaseStudies().length} studi kasus: website, web app, sistem informasi, e-commerce, dan aplikasi mobile untuk korporasi, instansi, dan UMKM di Indonesia.`;
+
+export const metadata: Metadata = pageMetadata({
+  title: "Portofolio Website & Aplikasi",
+  description,
+  path: "/works",
+});
 
 export default function WorksPage() {
   const studies = getCaseStudies();
@@ -17,6 +20,17 @@ export default function WorksPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Karya", path: "/works" }]} />
+      <JsonLd
+        data={{
+          ...collectionSchema({
+            path: "/works",
+            name: "Portofolio & Studi Kasus HITS Digital Studio",
+            description,
+            items: studies.map((c) => ({ url: absUrl(`/works/${c.slug}`), name: `${c.title} oleh ${c.client}` })),
+          }),
+          hasPart: studies.map((c) => ({ "@id": caseStudyId(c) })),
+        }}
+      />
       <HeroDark
         title="Portofolio &"
         highlight="Studi Kasus"

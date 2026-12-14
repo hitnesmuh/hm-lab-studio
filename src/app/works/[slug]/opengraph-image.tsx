@@ -1,7 +1,7 @@
 import { getCaseStudies, getCaseStudy } from "@/lib/content";
 import { ogSize, renderOg } from "@/lib/og";
 
-export const alt = "Studi kasus HITS Digital Studio";
+export const alt = "Studi kasus proyek oleh HITS Digital Studio";
 export const size = ogSize;
 export const contentType = "image/png";
 

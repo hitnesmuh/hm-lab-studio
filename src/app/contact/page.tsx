@@ -7,12 +7,13 @@ import Image from "next/image";
 import { site } from "@/lib/site";
 import contactBanner from "../../../public/images/pages/contact-banner.jpg";
 import { Breadcrumbs } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Hubungi Kami — Diskusikan Proyek Anda",
   description: `Konsultasikan proyek website, web app, atau aplikasi mobile Anda dengan HITS Digital Studio. Isi form singkat, kami balas dalam ${site.replyTime}.`,
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 function InfoItem({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (

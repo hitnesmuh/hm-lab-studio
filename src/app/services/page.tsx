@@ -9,12 +9,16 @@ import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { servicesFaq } from "@/content/faq";
 import { getServices } from "@/lib/content";
 import { serviceVisuals } from "@/lib/service-visuals";
+import { absUrl, collectionSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Layanan UI/UX, Website, Web App & Mobile",
-  description: "Jasa UI/UX design, pembuatan website, web app, dan aplikasi mobile dalam satu tim. Lihat lingkup, estimasi durasi, dan cara kerja setiap layanan.",
-  alternates: { canonical: "/services" },
-};
+const description =
+  "Jasa UI/UX design, pembuatan website, web app, dan aplikasi mobile dalam satu tim. Lihat lingkup, estimasi durasi, dan cara kerja setiap layanan.";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Layanan UI/UX, Web & Aplikasi Mobile",
+  description,
+  path: "/services",
+});
 
 const splitName = (name: string) => {
   const i = name.lastIndexOf(" ");
@@ -25,6 +29,14 @@ export default function ServicesPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Layanan", path: "/services" }]} />
+      <JsonLd
+        data={collectionSchema({
+          path: "/services",
+          name: "Layanan HITS Digital Studio",
+          description,
+          items: getServices().map((s) => ({ url: absUrl(`/services/${s.slug}`), name: s.seoTitle })),
+        })}
+      />
       <HeroSplit
         title="Layanan UI/UX, Website, Web App &"
         highlight="Mobile Development"
@@ -86,7 +98,7 @@ export default function ServicesPage() {
                 reverse={i % 2 === 1}
                 actions={
                   <>
-                    <ButtonLink href={`/services/${s.slug}`}>Pelajari {s.shortName}</ButtonLink>
+                    <ButtonLink href={`/services/${s.slug}`}>Pelajari {s.name}</ButtonLink>
                     <ButtonLink href="/works" variant="ghost">Lihat Karya</ButtonLink>
                   </>
                 }

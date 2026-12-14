@@ -6,7 +6,7 @@ export const services: Service[] = [
     name: "UI/UX Design",
     shortName: "UI/UX",
     summary: "Antarmuka yang intuitif, dibangun dari riset pengguna.",
-    seoTitle: "Jasa UI/UX Design",
+    seoTitle: "Jasa UI/UX Design di Bandung",
     seoDescription:
       "Jasa UI/UX design di Bandung: riset pengguna, wireframe, prototipe, dan design system agar produk digital Anda mudah dipakai dan siap dikembangkan.",
     problem:
@@ -19,9 +19,9 @@ export const services: Service[] = [
     name: "Website Development",
     shortName: "Website",
     summary: "Website cepat dan SEO-friendly yang mewakili brand Anda.",
-    seoTitle: "Jasa Pembuatan Website Profesional",
+    seoTitle: "Jasa Pembuatan Website di Bandung",
     seoDescription:
-      "Jasa pembuatan website company profile dan landing page yang cepat, SEO-friendly, dan mudah dikelola. Dari desain sampai online, satu tim.",
+      "Jasa pembuatan website di Bandung untuk company profile dan landing page: cepat, SEO-friendly, dan mudah dikelola. Dari desain sampai online, satu tim.",
     problem:
       "Website lambat dan sulit diperbarui menghilangkan calon klien. Kami membangun situs yang cepat, rapi, dan mudah dikelola.",
     scope: ["Company profile & landing page", "Integrasi CMS", "SEO teknis", "Optimasi performa"],
@@ -45,9 +45,9 @@ export const services: Service[] = [
     name: "Mobile Development",
     shortName: "Mobile",
     summary: "Aplikasi Android & iOS dari desain sampai rilis.",
-    seoTitle: "Jasa Pembuatan Aplikasi Android & iOS",
+    seoTitle: "Jasa Pembuatan Aplikasi Mobile",
     seoDescription:
-      "Jasa pembuatan aplikasi Android dan iOS, dari desain UI/UX, development, sampai rilis ke Play Store dan App Store. Konsultasikan ide aplikasi Anda.",
+      "Jasa pembuatan aplikasi mobile Android dan iOS, dari desain UI/UX, development, sampai rilis ke Play Store dan App Store. Konsultasikan ide aplikasi Anda.",
     problem:
       "Aplikasi yang lambat dan sering crash merusak kepercayaan pengguna. Kami membangun aplikasi yang stabil dan nyaman dipakai.",
     scope: ["Aplikasi Android & iOS", "Desain mobile-first", "Integrasi backend", "Rilis ke store"],

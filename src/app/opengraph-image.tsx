@@ -1,6 +1,6 @@
 import { ogSize, renderOg } from "@/lib/og";
 
-export const alt = "HITS Digital Studio — Studio UI/UX, Web & Mobile App";
+export const alt = "HITS Digital Studio — Software House di Bandung";
 export const size = ogSize;
 export const contentType = "image/png";
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -7,6 +7,8 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
+import { ogBase, organizationSchema, websiteSchema } from "@/lib/seo";
+import { getServices } from "@/lib/content";
 import { themeInitScript } from "@/components/theme-toggle";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -15,14 +17,25 @@ const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "HITS Digital Studio — Studio UI/UX, Web & Mobile App",
+    default: "HITS Digital Studio — Software House di Bandung",
     template: "%s — HITS Digital Studio",
   },
   description: site.description,
-  openGraph: { type: "website", locale: "id_ID", siteName: site.name },
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  // Canonical & og:url diset per halaman lewat pageMetadata(), agar tidak terwariskan ke 404.
+  openGraph: { ...ogBase },
   twitter: { card: "summary_large_image" },
-  alternates: { canonical: "/" },
   robots: site.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0e1a" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -32,23 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: site.name,
-            url: site.url,
-            description: site.description,
-            slogan: site.tagline,
-            foundingDate: "2020-05-03",
-            email: site.email,
-            telephone: "+6285111587733",
-            address: { "@type": "PostalAddress", addressLocality: "Bandung", addressCountry: "ID" },
-            areaServed: { "@type": "Country", name: "Indonesia" },
-            knowsAbout: ["UI/UX Design", "Website Development", "Web App Development", "Mobile App Development"],
-          }}
-        />
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url, inLanguage: "id-ID" }} />
+        <JsonLd data={organizationSchema(getServices())} />
+        <JsonLd data={websiteSchema()} />
         <Header />
         <main id="main" className="flex-1">
           {children}

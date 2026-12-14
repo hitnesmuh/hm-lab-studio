@@ -30,6 +30,7 @@ export function HomeHero({ studies }: { studies: CaseStudy[] }) {
       <div className={`${container} relative`}>
         <div className="text-center">
           <h1>
+            <span className="rise eyebrow mb-5 block [--d:0s]">Software House &amp; Studio UI/UX di Bandung</span>{" "}
             <span className="rise-solid display block text-[clamp(2.5rem,7vw,6rem)] font-bold leading-[1.05] [--d:0.05s]">
               Dirancang rapi,
               <br />
@@ -259,7 +260,7 @@ export function HomeServices({ services }: { services: Service[] }) {
                 <div className="details-body">
                   <p className="mt-2 text-xs leading-[18px] md:text-sm">{s.summary} {s.problem}</p>
                   <Link href={`/services/${s.slug}`} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold hover:underline">
-                    Pelajari layanan <Chevron className="size-4" />
+                    Pelajari layanan {s.name} <Chevron className="size-4" />
                   </Link>
                 </div>
               </details>

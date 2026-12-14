@@ -1,0 +1,188 @@
+// Helper SEO (HM-SEO / HM-FE): metadata per halaman + entitas JSON-LD dengan @id konsisten.
+import type { Metadata } from "next";
+import type { CaseStudy, Service } from "@/lib/content";
+import { getService } from "@/lib/content";
+import { site } from "@/lib/site";
+
+export const baseUrl = site.url.replace(/\/$/, "");
+export const absUrl = (path: string) => (path === "/" ? baseUrl : `${baseUrl}${path}`);
+
+/** @id entitas global: dirujuk dari Service, CreativeWork, dan WebSite. */
+export const ORG_ID = `${baseUrl}/#organization`;
+export const WEBSITE_ID = `${baseUrl}/#website`;
+
+const BRAND_SUFFIX = ` — ${site.name}`;
+export const TITLE_MAX = 60;
+
+/** openGraph ditimpa utuh oleh segmen anak (shallow merge), jadi field dasar diulang di sini. */
+export const ogBase = { type: "website", locale: "id_ID", siteName: site.name } as const;
+
+/**
+ * Gambar OG default (app/opengraph-image.tsx). Saat halaman menimpa `openGraph`, gambar file dari
+ * segmen induk ikut hilang, jadi dicantumkan eksplisit. Segmen yang punya opengraph-image sendiri
+ * (services/[slug], works/[slug]) memanggil dengan `ownImage: true` agar gambarnya tidak tertimpa.
+ */
+const defaultImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — Software House di Bandung` };
+
+/** Metadata standar halaman: canonical + og:url selalu sama dengan path kanonis. */
+export function pageMetadata({ title, description, path, ownImage = false }: { title: Metadata["title"]; description: string; path: string; ownImage?: boolean }): Metadata {
+  const images = ownImage ? {} : { images: [defaultImage] };
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { ...ogBase, url: path, ...images },
+    twitter: { card: "summary_large_image", ...images },
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Studi kasus: judul & deskripsi unik dalam batas panjang SERP.        */
+/* ------------------------------------------------------------------ */
+
+const serviceNames = (c: CaseStudy) => c.services.map((s) => getService(s)?.name ?? s);
+
+/** Judul ≤ 60 karakter (termasuk brand); brand dilepas hanya bila nama proyek terlalu panjang. */
+export function caseStudyTitle(c: CaseStudy): Metadata["title"] {
+  const base = `${c.title} oleh ${c.client}`;
+  const withLabel = `${base} — Studi Kasus`;
+  if ((withLabel + BRAND_SUFFIX).length <= TITLE_MAX) return withLabel;
+  if ((base + BRAND_SUFFIX).length <= TITLE_MAX) return base;
+  if (withLabel.length <= TITLE_MAX) return { absolute: withLabel };
+  return { absolute: base.slice(0, TITLE_MAX) };
+}
+
+/** Deskripsi 120–160 karakter: ringkasan proyek, dilengkapi fakta proyek bila terlalu pendek. */
+export function caseStudyDescription(c: CaseStudy): string {
+  const summary = c.summary.trim();
+  if (summary.length >= 120 && summary.length <= 160) return summary;
+  if (summary.length > 160) return `${summary.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+  const names = serviceNames(c);
+  const year = c.year && !c.year.includes("[TBD") ? `, ${c.year}` : "";
+  const candidates = [
+    `${summary} Studi kasus ${names.join(" & ")} oleh ${site.name}${year}.`,
+    `${summary} Studi kasus ${names.join(" & ")} oleh ${site.name}.`,
+    `${summary} Studi kasus ${names.join(" & ")}${year}.`,
+    `${summary} Studi kasus ${c.industry}${year}.`,
+    `${summary} Studi kasus oleh ${site.name}.`,
+  ];
+  return candidates.find((d) => d.length >= 120 && d.length <= 160) ?? candidates.find((d) => d.length <= 160) ?? summary;
+}
+
+/* ------------------------------------------------------------------ */
+/* JSON-LD                                                              */
+/* ------------------------------------------------------------------ */
+
+export const serviceId = (s: Pick<Service, "slug">) => `${absUrl(`/services/${s.slug}`)}#service`;
+export const caseStudyId = (c: Pick<CaseStudy, "slug">) => `${absUrl(`/works/${c.slug}`)}#creativework`;
+
+export function organizationSchema(services: Service[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": ORG_ID,
+    name: site.name,
+    alternateName: "HITS",
+    url: baseUrl,
+    logo: { "@type": "ImageObject", url: absUrl("/logo.png"), width: 512, height: 512 },
+    image: absUrl("/opengraph-image"),
+    description: site.description,
+    slogan: site.tagline,
+    foundingDate: "2020-05-03",
+    foundingLocation: { "@type": "Place", name: "Bandung, Jawa Barat, Indonesia" },
+    email: site.email,
+    telephone: "+6285111587733",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bandung",
+      addressRegion: "Jawa Barat",
+      addressCountry: "ID",
+    },
+    areaServed: { "@type": "Country", name: "Indonesia" },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: site.email,
+      telephone: "+6285111587733",
+      url: absUrl("/contact"),
+      areaServed: "ID",
+      availableLanguage: ["id"],
+    },
+    knowsAbout: ["UI/UX Design", "Website Development", "Web App Development", "Mobile App Development"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Layanan HITS Digital Studio",
+      itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@id": serviceId(s) } })),
+    },
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: site.name,
+    url: baseUrl,
+    inLanguage: "id-ID",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function serviceSchema(s: Service, works: CaseStudy[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": serviceId(s),
+    name: s.seoTitle,
+    serviceType: s.name,
+    description: s.seoDescription,
+    url: absUrl(`/services/${s.slug}`),
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "Indonesia" },
+    availableChannel: { "@type": "ServiceChannel", serviceUrl: absUrl("/contact") },
+    ...(works.length > 0 && { subjectOf: works.map((c) => ({ "@id": caseStudyId(c) })) }),
+  };
+}
+
+export function caseStudySchema(c: CaseStudy) {
+  const year = c.year && /^\d{4}$/.test(c.year) ? c.year : undefined;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": caseStudyId(c),
+    name: `${c.title} oleh ${c.client}`,
+    headline: `${c.title} oleh ${c.client}`,
+    description: caseStudyDescription(c),
+    url: absUrl(`/works/${c.slug}`),
+    ...(c.cover && { image: absUrl(c.cover) }),
+    inLanguage: "id-ID",
+    ...(year && { dateCreated: year }),
+    genre: c.categories.join(", "),
+    keywords: [...c.categories, c.industry, ...serviceNames(c)].join(", "),
+    creator: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: c.services.map((s) => ({ "@id": serviceId({ slug: s }) })),
+    isPartOf: { "@id": `${absUrl("/works")}#collection` },
+  };
+}
+
+/** CollectionPage + ItemList untuk halaman daftar (/works, /services). */
+export function collectionSchema({ path, name, description, items }: { path: string; name: string; description: string; items: { url: string; name: string }[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${absUrl(path)}#collection`,
+    name,
+    description,
+    url: absUrl(path),
+    inLanguage: "id-ID",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, url: it.url, name: it.name })),
+    },
+  };
+}
