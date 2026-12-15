@@ -19,13 +19,13 @@ export function HomeHero({ studies }: { studies: CaseStudy[] }) {
   const withCover = studies.filter((s) => s.cover);
   const [main, left, right] = withCover;
   return (
-    <PointerParallax as="section" className="relative overflow-x-clip pb-16 pt-14 md:pb-24 md:pt-20">
+    <PointerParallax as="section" className="relative -mt-[72px] overflow-x-clip pb-16 pt-[120px] md:-mt-[92px] md:pb-24 md:pt-[140px]">
       {/* Cahaya aksen + gelombang dekoratif (bukan konten). */}
       <div aria-hidden="true" className="layer pointer-events-none absolute left-1/2 top-[38%] size-[620px] -translate-x-1/2 rounded-full bg-accent/25 blur-[120px] [--depth:-30px] md:size-[820px]" />
       <div
         aria-hidden="true"
         style={{ backgroundImage: `url(${heroWaves.src})` }}
-        className="drift pointer-events-none absolute left-1/2 top-1/2 aspect-[522/370] w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-50 mix-blend-difference dark:mix-blend-screen"
+        className="drift pointer-events-none absolute left-1/2 top-1/2 aspect-[522/370] w-[1495px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-50 mix-blend-difference [mask-image:radial-gradient(closest-side,black_55%,transparent)] dark:mix-blend-screen"
       />
       <div className={`${container} relative`}>
         <div className="text-center">
@@ -38,8 +38,8 @@ export function HomeHero({ studies }: { studies: CaseStudy[] }) {
             </span>
           </h1>
           <p className="rise mx-auto mt-6 max-w-2xl text-muted [--d:0.15s] md:text-lg">
-            Studio UI/UX &amp; software house di Bandung untuk website, web app, dan aplikasi mobile bagi bisnis, startup,
-            dan instansi yang ingin tumbuh lewat digital. Satu tim menangani riset, desain, hingga rilis.
+            Website, web app, dan aplikasi mobile untuk bisnis, startup, dan instansi. Satu tim menangani riset, desain,
+            hingga rilis.
           </p>
           <div className="rise mt-10 flex flex-wrap items-center justify-center gap-2 [--d:0.25s]">
             <ButtonLink href="/contact" size="lg" variant="accent">Konsultasikan Proyek</ButtonLink>
@@ -49,7 +49,7 @@ export function HomeHero({ studies }: { studies: CaseStudy[] }) {
         </div>
 
         {main && (
-          <div className="rise-solid relative mx-auto mt-14 max-w-[1000px] [--d:0.2s] md:mt-20">
+          <div className="rise-solid relative mx-auto mt-12 max-w-[1000px] [--d:0.2s] md:mt-14">
             {/* Kartu samping (desktop) — kedalaman berbeda untuk efek 3D. */}
             {left && (
               <div aria-hidden="true" className="layer absolute -left-6 top-10 hidden w-[34%] [--depth:-26px] md:block lg:-left-24">
