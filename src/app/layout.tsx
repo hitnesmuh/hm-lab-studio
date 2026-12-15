@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ClickTracker } from "@/components/analytics/click-tracker";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -54,7 +57,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <WhatsAppFloat />
         <Analytics />
+        <ClickTracker />
+        <GoogleAnalytics />
         <SpeedInsights />
       </body>
     </html>

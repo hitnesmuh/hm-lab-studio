@@ -6,6 +6,7 @@ import { budgetOptions } from "@/lib/inquiry/options";
 import type { InquiryState } from "@/lib/inquiry/schema";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
+import { trackEvent } from "@/lib/track";
 
 const serviceLabels = [
   { value: "ui-ux-design", label: "UI/UX Design" },
@@ -26,6 +27,19 @@ export function ContactForm() {
   const statusRef = useRef<HTMLDivElement>(null);
 
   const mountedAt = useRef(0);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Datang dari CTA studi kasus/layanan (?layanan=a,b): centang layanan terkait.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("layanan")?.split(",") ?? [];
+    formRef.current?.querySelectorAll<HTMLInputElement>('input[name="services"]').forEach((el) => {
+      if (wanted.includes(el.value)) el.checked = true;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (state.status === "success") trackEvent("Inquiry Submitted", { page: "/contact" });
+  }, [state.status]);
 
   // React mereset form setelah submit, jadi waktu mulai diisi ulang setiap state berubah.
   useEffect(() => {
@@ -51,7 +65,7 @@ export function ContactForm() {
   const picked = Array.isArray(v.services) ? v.services : [];
 
   return (
-    <form action={action} noValidate className="space-y-5 md:space-y-10">
+    <form ref={formRef} action={action} noValidate className="space-y-5 md:space-y-10">
       {state.status === "error" && (
         <div ref={statusRef} tabIndex={-1} role="alert" className="rounded-xl border border-danger p-4 text-sm text-danger outline-none">
           {state.message}

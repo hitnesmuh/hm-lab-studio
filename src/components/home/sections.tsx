@@ -79,7 +79,7 @@ export function HomeHero({ studies }: { studies: CaseStudy[] }) {
                     width={1200}
                     height={780}
                     priority
-                    sizes="(min-width: 768px) 700px, 110vw"
+                    sizes="(min-width: 768px) 700px, calc(100vw - 32px)"
                     className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                 </div>

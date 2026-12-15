@@ -1,13 +1,19 @@
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
 export function CtaBanner({
   title = "Siap mewujudkan produk digital Anda?",
   description = `Ceritakan kebutuhan Anda lewat form singkat. Kami balas dalam ${site.replyTime} dengan langkah awal yang jelas, tanpa komitmen.`,
+  href = "/contact",
+  whatsappText,
 }: {
   title?: string;
   description?: string;
+  /** Tujuan tombol utama, mis. /contact?layanan=website-development#form-inquiry. */
+  href?: string;
+  /** Bila diisi, tampil tombol WhatsApp kedua dengan pesan pembuka ini. */
+  whatsappText?: string;
 }) {
   return (
     <section aria-labelledby="cta-title" className="mx-auto max-w-[1240px] px-4 md:px-0">
@@ -27,14 +33,23 @@ export function CtaBanner({
           </h2>
           <p className="mt-3 text-[#FFFFFF]/75">{description}</p>
         </div>
-        <ButtonLink
-          href="/contact"
-          size="lg"
-          variant="accent"
-          className="relative shrink-0"
-        >
-          Konsultasikan Proyek
-        </ButtonLink>
+        <div className="relative flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center md:flex-col md:items-stretch lg:flex-row lg:items-center">
+          <ButtonLink href={href} size="lg" variant="accent">
+            Konsultasikan Proyek
+          </ButtonLink>
+          {whatsappText && (
+            <ButtonLink
+              href={whatsappLink(whatsappText)}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+              variant="ghost"
+              className="!text-[#FFFFFF]"
+            >
+              Chat WhatsApp
+            </ButtonLink>
+          )}
+        </div>
       </Reveal>
     </section>
   );

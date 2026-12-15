@@ -95,9 +95,12 @@ export function HeroDark({ covers, ...text }: HeroText & { covers: string[] }) {
           {rows.map((row, r) => (
             <div key={r} className={`flex w-max gap-4 motion-reduce:animate-none md:gap-6 ${r === 0 ? "animate-marquee" : "animate-marquee [animation-direction:reverse]"}`}>
               {[0, 1].map((copy) =>
-                row.map((src) => (
+                row.map((src, i) => (
                   <div key={`${copy}-${src}`} className="w-[220px] shrink-0 overflow-hidden rounded-[14px] border border-line md:w-[340px]">
-                    <Image src={src} alt="" width={1200} height={780} sizes="340px" className="block h-auto w-full" />
+                    {/* Kartu pertama yang langsung terlihat dimuat segera (elemen LCP halaman Karya). */}
+                    <Image src={src} alt="" width={1200} height={780} sizes="(min-width: 768px) 340px, 220px"
+                      loading={copy === 0 && i < 5 ? "eager" : "lazy"} fetchPriority={copy === 0 && i < 2 ? "high" : undefined}
+                      className="block h-auto w-full" />
                   </div>
                 )),
               )}
@@ -260,7 +263,7 @@ export function ProjectCard({ study, featured = false }: { study: CaseStudy; fea
               src={study.cover}
               alt={`Tampilan ${study.title} oleh ${study.client}`}
               fill
-              sizes={featured ? "(min-width: 768px) 820px, 110vw" : "(min-width: 768px) 400px, 110vw"}
+              sizes={featured ? "(min-width: 768px) 820px, calc(100vw - 32px)" : "(min-width: 768px) 400px, calc(100vw - 32px)"}
               className="object-cover transition duration-700 group-hover:scale-[1.06] motion-reduce:group-hover:scale-100"
             />
           ) : (

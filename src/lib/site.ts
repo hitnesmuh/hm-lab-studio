@@ -18,3 +18,8 @@ export const site = {
     { href: "/contact", label: "Kontak" },
   ],
 } as const;
+
+/** Link WhatsApp dengan pesan pembuka yang sudah terisi. */
+export function whatsappLink(text: string) {
+  return `${site.whatsappUrl}?text=${encodeURIComponent(text)}`;
+}

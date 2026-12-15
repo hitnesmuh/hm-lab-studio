@@ -7,7 +7,12 @@ import { CtaBanner } from "@/components/cta-banner";
 import Link from "next/link";
 import { ButtonLink, HeroCover, ProjectCard, TwoTone, container } from "@/components/page-sections";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
+import { site } from "@/lib/site";
 import { caseStudyDescription, caseStudySchema, caseStudyTitle, pageMetadata } from "@/lib/seo";
+
+/** "A", "A dan B", "A, B, dan C". */
+const listJoin = (xs: string[]) =>
+  xs.length < 2 ? (xs[0] ?? "layanan kami") : `${xs.slice(0, -1).join(", ")}${xs.length > 2 ? "," : ""} dan ${xs.at(-1)}`;
 
 export function generateStaticParams() {
   return getCaseStudies().map((c) => ({ slug: c.slug }));
@@ -209,7 +214,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
       </div>
 
       <div className="mt-24 md:mt-[120px]">
-        <CtaBanner title="Punya tantangan serupa? Mari bahas solusinya." />
+        <CtaBanner
+          title="Punya kebutuhan serupa? Mari bahas solusinya."
+          description={`Kami siap membantu lewat ${listJoin(usedServices.map((x) => x.name))} untuk bisnis Anda. Ceritakan kebutuhannya, kami balas dalam ${site.replyTime}, tanpa komitmen.`}
+          href={`/contact?layanan=${c.services.join(",")}#form-inquiry`}
+          whatsappText={`Halo HITS Digital Studio, saya tertarik membuat proyek seperti "${c.title}". Boleh konsultasi?`}
+        />
       </div>
     </article>
   );

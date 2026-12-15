@@ -132,7 +132,11 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
       </nav>
 
       <div className="mt-24 md:mt-[120px]">
-        <CtaBanner title={`Butuh ${s.name}? Mari bahas kebutuhan Anda.`} />
+        <CtaBanner
+          title={`Butuh ${s.name}? Mari bahas kebutuhan Anda.`}
+          href={`/contact?layanan=${s.slug}#form-inquiry`}
+          whatsappText={`Halo HITS Digital Studio, saya ingin konsultasi ${s.name}.`}
+        />
       </div>
     </>
   );
