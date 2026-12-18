@@ -22,7 +22,7 @@ export function CtaBanner({
         className="relative flex flex-col gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-[#0A0E1A] p-6 text-[#FFFFFF] md:flex-row md:items-center md:gap-10 md:p-14"
       >
         {/* Cahaya aksen + motif garis miring (identitas brand). */}
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-accent/30 blur-[90px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full glow [--glow:30%]" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-[0.07] [background:repeating-linear-gradient(110deg,currentColor_0_2px,transparent_2px_28px)]"

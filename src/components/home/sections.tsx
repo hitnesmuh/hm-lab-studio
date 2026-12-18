@@ -21,7 +21,7 @@ export function HomeHero({ studies }: { studies: CaseStudy[] }) {
   return (
     <PointerParallax as="section" className="relative -mt-[72px] overflow-x-clip pb-16 pt-[120px] md:-mt-[92px] md:pb-24 md:pt-[140px]">
       {/* Cahaya aksen + gelombang dekoratif (bukan konten). */}
-      <div aria-hidden="true" className="layer pointer-events-none absolute left-1/2 top-[38%] size-[620px] -translate-x-1/2 rounded-full bg-accent/25 blur-[120px] [--depth:-30px] md:size-[820px]" />
+      <div aria-hidden="true" className="layer pointer-events-none absolute left-1/2 top-[38%] size-[760px] -translate-x-1/2 rounded-full glow [--glow:40%] [--depth:-30px] md:size-[1000px]" />
       <div
         aria-hidden="true"
         style={{ backgroundImage: `url(${heroWaves.src})` }}

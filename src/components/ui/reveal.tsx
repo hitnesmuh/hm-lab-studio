@@ -2,6 +2,22 @@
 
 import { useEffect, useRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 
+/** Satu IntersectionObserver untuk semua Reveal (lebih ringan daripada satu per elemen). */
+let sharedIo: IntersectionObserver | null = null;
+const callbacks = new WeakMap<Element, () => void>();
+function observe(el: Element, cb: () => void) {
+  sharedIo ??= new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && callbacks.get(e.target)?.()),
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  callbacks.set(el, cb);
+  sharedIo.observe(el);
+}
+function unobserve(el: Element) {
+  callbacks.delete(el);
+  sharedIo?.unobserve(el);
+}
+
 export type RevealVariant = "up" | "left" | "right" | "scale";
 
 /**
@@ -27,23 +43,25 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    let done = false;
     const show = (instant = false) => {
+      if (done) return;
+      done = true;
       // Pengaman tampil instan (tanpa transisi): tidak ada teks setengah transparan
       // saat alat audit (Lighthouse/axe) memeriksa kontras.
       if (instant) el.dataset.instant = "";
       el.dataset.shown = "";
-      io.disconnect();
+      unobserve(el);
       clearTimeout(fallback);
     };
-    const io = new IntersectionObserver(([entry]) => entry.isIntersecting && show(), {
-      rootMargin: "0px 0px -8% 0px",
-    });
-    io.observe(el);
-    // Pengaman: jangan pernah biarkan konten tersembunyi bila observer tidak terpicu
-    // (mis. tab di latar belakang, alat screenshot, atau browser yang tidak biasa).
-    const fallback = setTimeout(() => show(true), 2500);
+    observe(el, () => show());
+    // Pengaman bila observer tidak terpicu (tab latar belakang, alat screenshot): hanya elemen
+    // yang dekat viewport yang dipaksa tampil, agar tidak ada lonjakan render untuk seluruh halaman.
+    const fallback = setTimeout(() => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 1.5) show(true);
+    }, 2500);
     return () => {
-      io.disconnect();
+      unobserve(el);
       clearTimeout(fallback);
     };
   }, []);

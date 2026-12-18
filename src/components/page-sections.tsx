@@ -73,7 +73,7 @@ function HeroCopy({ description, actions, note, center = false }: Pick<HeroText,
 export function HeroSplit({ visual, ...text }: HeroText & { visual: ReactNode }) {
   return (
     <PointerParallax as="section" className="relative overflow-x-clip pb-12 pt-10 md:pb-20 md:pt-16">
-      <div aria-hidden="true" className="layer pointer-events-none absolute -bottom-24 right-[-20%] size-[420px] rounded-full bg-accent/25 blur-[120px] [--depth:-30px] md:bottom-auto md:right-[-10%] md:top-[10%] md:size-[680px]" />
+      <div aria-hidden="true" className="layer pointer-events-none absolute -bottom-24 right-[-20%] size-[420px] rounded-full glow [--glow:25%] [--depth:-30px] md:bottom-auto md:right-[-10%] md:top-[10%] md:size-[680px]" />
       <div className={`${container} relative grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr] md:gap-10`}>
         <div>
           <HeroHeading {...text} />
@@ -108,7 +108,7 @@ export function HeroDark({ covers, ...text }: HeroText & { covers: string[] }) {
           ))}
         </div>
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/85 to-bg/30" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-20 size-[520px] rounded-full bg-accent/20 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-20 size-[520px] rounded-full glow [--glow:20%]" />
         <div className={`${container} relative flex min-h-[620px] flex-col justify-end pb-12 pt-48 md:min-h-[720px] md:pb-20`}>
           <HeroHeading {...text} />
           <HeroCopy {...text} />
@@ -127,7 +127,7 @@ export function HeroCover({ cover, coverAlt, meta, ...text }: HeroText & { cover
           <Image src={cover} alt={coverAlt} fill priority sizes="100vw" className="scale-105 object-cover object-top" />
         ) : (
           // Belum ada cover: latar gelap dengan cahaya lime (tanpa teks placeholder).
-          <div aria-hidden="true" className="absolute -right-20 -top-20 size-[520px] rounded-full bg-accent/20 blur-[120px]" />
+          <div aria-hidden="true" className="absolute -right-20 -top-20 size-[520px] rounded-full glow [--glow:20%]" />
         )}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/80 to-bg/10" />
         <div className={`${container} relative flex min-h-[620px] flex-col justify-end pb-12 pt-48 md:min-h-[760px] md:pb-20`}>
@@ -239,7 +239,7 @@ export function FeatureSplit({
 function CoverFallback({ client }: { client: string }) {
   return (
     <div className="absolute inset-0 grid place-items-center bg-[#0A0E1A] p-6 text-center text-[#FFFFFF]">
-      <div aria-hidden="true" className="absolute -bottom-16 -right-10 size-48 rounded-full bg-accent/30 blur-[60px]" />
+      <div aria-hidden="true" className="absolute -bottom-16 -right-10 size-48 rounded-full glow [--glow:30%]" />
       <span className="display relative text-2xl font-bold leading-tight md:text-3xl">{client}</span>
     </div>
   );

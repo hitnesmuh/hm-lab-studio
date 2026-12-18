@@ -179,6 +179,12 @@ body {
 .drift {
   animation: drift 18s ease-in-out infinite alternate;
 }
+/* Di HP gelombang diam: animasi elemen 1500px + blend mode berat untuk CPU ponsel. */
+@media (max-width: 767px) {
+  .drift {
+    animation: none;
+  }
+}
 
 /* Kartu hasil filter Karya & isi accordion saat dibuka. */
 @keyframes fade-in {
@@ -236,6 +242,11 @@ details[open] > .details-body {
 /* Bidang 3D untuk dinding portofolio. */
 .wall-3d {
   transform: perspective(1400px) rotateX(22deg) rotateZ(-7deg) scale(1.15);
+}
+
+.glow {
+  /* Cahaya aksen lembut tanpa filter blur (blur besar mahal untuk dirender di HP). */
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) var(--glow, 25%), transparent) 0%, color-mix(in srgb, var(--color-accent) calc(var(--glow, 25%) * 0.55), transparent) 45%, transparent 100%);
 }
 
 /* Highlight aksen di belakang kata (marker). */
