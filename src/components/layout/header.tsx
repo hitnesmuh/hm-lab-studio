@@ -40,11 +40,11 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-bg focus:p-2">
         Lewati ke konten
       </a>
-      <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-4 px-4 md:h-[70px] md:px-0 lg:px-0">
+      <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-2 px-4 sm:gap-4 md:h-[70px] md:px-0 lg:px-0">
         <Link
           href="/"
           aria-label="HITS Digital Studio, beranda"
-          className="flex h-full items-center rounded-full bg-surface/80 px-5 backdrop-blur"
+          className="flex h-full items-center rounded-full bg-surface/80 px-4 backdrop-blur sm:px-5"
         >
           <Logo />
         </Link>
@@ -77,12 +77,12 @@ export function Header() {
         </div>
 
         <div className="flex h-full items-center gap-2 lg:hidden">
-          <div className="flex h-full items-center rounded-full bg-surface/80 px-3 backdrop-blur">
+          <div className="hidden h-full items-center rounded-full bg-surface/80 px-3 backdrop-blur sm:flex">
             <ThemeToggle />
           </div>
           <button
             type="button"
-            className="flex h-full items-center rounded-full bg-surface/80 px-5 text-sm uppercase tracking-[0.2em] backdrop-blur"
+            className="flex h-full items-center rounded-full bg-surface/80 px-4 text-sm uppercase tracking-[0.2em] backdrop-blur sm:px-5"
             aria-expanded={open}
             aria-controls={open ? "mobile-menu" : undefined}
             aria-label={open ? "Tutup menu" : "Buka menu"}
@@ -111,6 +111,11 @@ export function Header() {
               ))}
             </ul>
           </nav>
+          {/* Di layar < 640px saklar tema tidak muat di header, jadi tampil di sini. */}
+          <div className="mt-10 flex items-center justify-between border-t border-line pt-6 sm:hidden">
+            <span className="text-sm text-muted" aria-hidden="true">Mode gelap</span>
+            <ThemeToggle />
+          </div>
           <ButtonLink href="/contact" size="lg" variant="accent" onClick={() => setOpen(false)} className="mt-10 w-full">
             Diskusikan Proyek
           </ButtonLink>

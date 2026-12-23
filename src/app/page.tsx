@@ -17,13 +17,16 @@ export default function HomePage() {
     <>
       <HomeHero studies={studies} />
       <HomeShowcase studies={studies} />
-      <HomeProof studies={studies} />
-      <HomeProjects studies={studies.slice(0, 6)} />
-      <HomeAbout />
-      <HomeServices services={getServices()} />
-      <HomeProcess />
-      <div className="mt-24 md:mt-[120px]">
-        <CtaBanner />
+      {/* Bagian di bawah layar pertama: layout & paint ditunda sampai mendekati viewport. */}
+      <div className="cv-auto">
+        <HomeProof studies={studies} />
+        <HomeProjects studies={studies.slice(0, 6)} />
+        <HomeAbout />
+        <HomeServices services={getServices()} />
+        <HomeProcess />
+        <div className="mt-24 md:mt-[120px]">
+          <CtaBanner />
+        </div>
       </div>
     </>
   );

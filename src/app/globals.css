@@ -80,13 +80,33 @@
 
 html {
   scroll-behavior: smooth;
+  /* clip di html: Chrome Android tidak lagi melebarkan layout viewport karena
+     dekorasi yang keluar tepi (tombol MENU & WhatsApp sempat terdorong keluar layar). */
+  overflow-x: clip;
+}
+
+/* Konten di bawah layar pertama: browser melewati layout/paint sampai mendekati viewport.
+   Tinggi perkiraan = tinggi nyata blok di Home (diukur 2026-12-23); "auto" mengingat tinggi aslinya. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 6800px;
+}
+@media (min-width: 768px) {
+  .cv-auto {
+    contain-intrinsic-size: auto 4600px;
+  }
+}
+@media (min-width: 1024px) {
+  .cv-auto {
+    contain-intrinsic-size: auto 4160px;
+  }
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-inter), system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 :focus-visible {
