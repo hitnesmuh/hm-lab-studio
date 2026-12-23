@@ -1,7 +1,10 @@
+import { FaqList } from "@/components/faq/faq-list";
+import { getIndustries } from "@/lib/content/industries";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/reveal";
 import { CtaBanner } from "@/components/cta-banner";
-import { ButtonLink, FeatureSplit, HeroSplit, container } from "@/components/page-sections";
+import { ButtonLink, FeatureSplit, HeroSplit, TextLink, container } from "@/components/page-sections";
 import { PointerParallax } from "@/components/ui/pointer-parallax";
 import Image from "next/image";
 import { Chevron } from "@/components/ui/button";
@@ -109,50 +112,35 @@ export default function ServicesPage() {
       </div>
 
       <section aria-labelledby="faq" className={`${container} mt-24 md:mt-[120px]`}>
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: servicesFaq.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: { "@type": "Answer", text: [...f.answer, ...(f.bullets ?? [])].join(" ") },
-            })),
-          }}
-        />
         <Reveal>
           <p className="eyebrow">Sebelum memulai</p>
           <h2 id="faq" className="display mt-3 text-3xl font-bold md:text-5xl">
             Pertanyaan yang <span className="text-muted">Sering Diajukan</span>
           </h2>
         </Reveal>
-        <Reveal delay={0.1} className="mt-8 flex flex-col gap-4">
-          {servicesFaq.map((f) => (
-            <details
-              key={f.question}
-              name="faq"
-              className="group rounded-[20px] border border-transparent bg-surface px-6 py-5 transition-colors hover:border-line open:border-line"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {f.question}
-                <Chevron className="size-5 shrink-0 rotate-90 transition-transform duration-200 group-open:-rotate-90 motion-reduce:transition-none" />
-              </summary>
-              <div className="details-body mt-3 max-w-4xl space-y-2 text-sm text-muted md:text-base">
-                {f.answer.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-                {f.bullets && (
-                  <ul className="list-disc space-y-1 pl-5">
-                    {f.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </details>
-          ))}
+        <Reveal delay={0.1} className="mt-8">
+          <FaqList items={servicesFaq} />
         </Reveal>
+        <div className="mt-8">
+          <TextLink href="/faq">Lihat semua pertanyaan</TextLink>
+        </div>
       </section>
+
+      <nav aria-labelledby="per-industri" className={`${container} mt-24 md:mt-[120px]`}>
+        <h2 id="per-industri" className="display text-3xl font-bold md:text-5xl">
+          Solusi per <span className="text-muted">Industri</span>
+        </h2>
+        <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+          {getIndustries().map((ind) => (
+            <li key={ind.slug}>
+              <Link href={`/industri/${ind.slug}`} className="group flex h-full flex-col gap-1 rounded-[20px] bg-surface p-6">
+                <span className="font-semibold group-hover:underline">{ind.name}</span>
+                <span className="text-sm text-muted">{ind.seoTitle}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div className="mt-24 md:mt-[120px]">
         <CtaBanner />

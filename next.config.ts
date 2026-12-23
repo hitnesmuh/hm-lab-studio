@@ -6,11 +6,11 @@ const isDev = process.env.NODE_ENV !== "production";
 // (halaman tetap statis). vercel.live = Vercel Toolbar di Preview.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://vercel.live${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://vercel.live https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://vercel.live https://vercel.com",
+  "img-src 'self' data: blob: https://vercel.live https://vercel.com https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' https://vercel.live",
-  "connect-src 'self' https://vercel.live wss://ws-us3.pusher.com",
+  "connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "frame-src https://vercel.live",
   "frame-ancestors 'none'",
   "base-uri 'self'",

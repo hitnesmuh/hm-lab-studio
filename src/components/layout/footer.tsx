@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { getServices } from "@/lib/content";
+import { getIndustries } from "@/lib/content/industries";
 import { Logo } from "@/components/logo";
 
 export function Footer() {
@@ -39,6 +40,17 @@ export function Footer() {
               {site.nav.map((i) => (
                 <li key={i.href}>
                   <Link href={i.href} className="hover:underline">{i.label}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/faq" className="hover:underline">FAQ</Link>
+              </li>
+            </ul>
+            <p className="mb-2 mt-6 font-bold">Industri</p>
+            <ul className="space-y-1 text-sm">
+              {getIndustries().map((i) => (
+                <li key={i.slug}>
+                  <Link href={`/industri/${i.slug}`} className="hover:underline">{i.name}</Link>
                 </li>
               ))}
             </ul>

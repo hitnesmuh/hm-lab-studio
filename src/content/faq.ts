@@ -30,3 +30,47 @@ export const servicesFaq: FaqItem[] = [
     ],
   },
 ];
+
+/** FAQ umum (halaman /faq): gabungan FAQ layanan + pertanyaan seputar cara kerja. Semua jawaban berbasis fakta situs. */
+export const generalFaq: FaqItem[] = [
+  {
+    question: "Layanan apa saja yang disediakan HITS Digital Studio?",
+    answer: ["Kami menyediakan empat layanan yang bisa diambil terpisah atau sekaligus:"],
+    bullets: ["UI/UX Design", "Website Development", "Web App Development", "Mobile Development"],
+  },
+  {
+    question: "Apakah bisa hanya memesan desain UI/UX tanpa development?",
+    answer: [
+      "Bisa. Sebagian besar proyek di portofolio kami adalah pekerjaan UI/UX Design: riset, wireframe, hingga desain antarmuka siap serah ke tim developer Anda.",
+    ],
+  },
+  {
+    question: "Apakah melayani klien di luar Bandung?",
+    answer: [
+      "Ya. Studio kami berbasis di Bandung, dan kami juga menangani klien dari kota lain, misalnya RSU Bahagia Makassar dan Kabupaten Sumedang. Diskusi dan koordinasi proyek bisa dilakukan secara online.",
+    ],
+  },
+  {
+    question: "Bagaimana tahapan kerjanya?",
+    answer: ["Setiap proyek berjalan dalam empat tahap yang jelas:"],
+    bullets: [
+      "Discovery: memahami tujuan bisnis, pengguna, dan batasan, lalu menyusun scope dan penawaran.",
+      "Desain UI/UX: wireframe dan prototipe interaktif yang bisa Anda uji dan beri masukan.",
+      "Development: pengembangan dengan standar performa, keamanan, dan aksesibilitas.",
+      "Rilis & Dukungan: peluncuran, lalu perbaikan dan pengembangan lanjutan sesuai kesepakatan.",
+    ],
+  },
+  {
+    question: "Teknologi apa yang digunakan?",
+    answer: [
+      "Kami memilih teknologi sesuai kebutuhan proyek. Yang biasa kami gunakan antara lain Figma untuk desain; Next.js, React, Vue.js, dan Laravel untuk web; Flutter untuk aplikasi mobile; serta MySQL, Firebase, Docker, dan AWS untuk data dan infrastruktur.",
+    ],
+  },
+  {
+    question: "Bagaimana cara memulai proyek?",
+    answer: [
+      "Isi form inquiry di halaman Kontak atau chat kami lewat WhatsApp. Ceritakan tujuan, target pengguna, dan tenggat waktu Anda; kami membalas dalam 1x24 jam kerja dengan langkah awal yang jelas, tanpa komitmen.",
+    ],
+  },
+];
+
