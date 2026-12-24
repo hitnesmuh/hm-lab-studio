@@ -15,6 +15,7 @@ export const site = {
     { href: "/about", label: "Tentang" },
     { href: "/services", label: "Layanan" },
     { href: "/works", label: "Karya" },
+    { href: "/insights", label: "Insight" },
     { href: "/contact", label: "Kontak" },
   ],
 } as const;

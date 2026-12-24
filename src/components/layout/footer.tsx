@@ -45,6 +45,9 @@ export function Footer() {
               <li>
                 <Link href="/faq" className="hover:underline">FAQ</Link>
               </li>
+              <li>
+                <Link href="/bandung" className="hover:underline">Software House Bandung</Link>
+              </li>
             </ul>
             <p className="mb-2 mt-6 font-bold">Industri</p>
             <ul className="space-y-1 text-sm">

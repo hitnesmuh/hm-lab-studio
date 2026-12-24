@@ -50,7 +50,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Utama" className="hidden h-full rounded-full bg-surface/80 px-5 backdrop-blur lg:block">
-          <ul className="flex h-full items-center gap-2">
+          <ul className="flex h-full items-center gap-0.5 xl:gap-2">
             {navItems.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -58,7 +58,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-2 px-2 py-2 text-sm transition-colors ${
+                    className={`flex items-center gap-2 px-1.5 py-2 text-sm xl:px-2 transition-colors ${
                       active ? "font-semibold text-ink" : "text-muted hover:text-ink"
                     }`}
                   >

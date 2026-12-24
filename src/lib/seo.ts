@@ -186,3 +186,41 @@ export function collectionSchema({ path, name, description, items }: { path: str
     },
   };
 }
+
+/** BlogPosting untuk artikel /insights/[slug]; penulis & penerbit = organisasi (tanpa nama orang). */
+export function articleSchema(a: { slug: string; title: string; description: string; published: string; updated?: string; category: string }) {
+  const url = absUrl(`/insights/${a.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: a.title,
+    description: a.description,
+    url,
+    mainEntityOfPage: url,
+    image: absUrl("/opengraph-image"),
+    inLanguage: "id-ID",
+    datePublished: a.published,
+    dateModified: a.updated ?? a.published,
+    articleSection: a.category,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": `${absUrl("/insights")}#collection` },
+  };
+}
+
+/** Service lokal untuk landing /bandung: areaServed kota Bandung. */
+export function localServiceSchema({ path, name, description }: { path: string; name: string; description: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${absUrl(path)}#service`,
+    name,
+    description,
+    url: absUrl(path),
+    serviceType: "Pembuatan website, web app, dan aplikasi mobile",
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "City", name: "Bandung" },
+    availableChannel: { "@type": "ServiceChannel", serviceUrl: absUrl("/contact") },
+  };
+}
