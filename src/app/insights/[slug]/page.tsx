@@ -22,8 +22,9 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
     title: `${title} — ${site.name}`.length <= TITLE_MAX ? title : { absolute: title },
     description: a.description,
     path: `/insights/${a.slug}`,
+    ownImage: true,
   });
-  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: a.published, modifiedTime: a.updated ?? a.published } };
+  return { ...meta, alternates: { ...meta.alternates, types: { "application/rss+xml": [{ url: "/insights/feed.xml", title: "Insight — HITS Digital Studio" }] } }, openGraph: { ...meta.openGraph, type: "article", publishedTime: a.published, modifiedTime: a.updated ?? a.published } };
 }
 
 function Block({ block }: { block: InsightBlock }) {

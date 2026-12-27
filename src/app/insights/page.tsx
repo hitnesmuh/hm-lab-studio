@@ -10,11 +10,12 @@ import { absUrl, collectionSchema, pageMetadata } from "@/lib/seo";
 const description =
   "Panduan praktis seputar perencanaan website, web app, aplikasi mobile, dan UI/UX: dari menyusun brief hingga memahami tahapan proyek, oleh HITS Digital Studio.";
 
-export const metadata: Metadata = pageMetadata({
+const base = pageMetadata({
   title: "Insight — Panduan Website & Aplikasi",
   description,
   path: "/insights",
 });
+export const metadata: Metadata = { ...base, alternates: { ...base.alternates, types: { "application/rss+xml": [{ url: "/insights/feed.xml", title: "Insight — HITS Digital Studio" }] } } };
 
 export default function InsightsPage() {
   const articles = getInsights();
