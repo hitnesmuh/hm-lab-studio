@@ -48,7 +48,7 @@ export default function ServicesPage() {
         actions={
           <>
             <ButtonLink href="/contact" size="lg" variant="accent">Konsultasikan Proyek</ButtonLink>
-            <ButtonLink href="#faq" size="lg" variant="ghost">Lihat FAQ</ButtonLink>
+            <ButtonLink href="/estimasi" size="lg" variant="ghost">Hitung Estimasi Biaya</ButtonLink>
           </>
         }
         visual={

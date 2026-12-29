@@ -29,12 +29,20 @@ export function ContactForm() {
   const mountedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Datang dari CTA studi kasus/layanan (?layanan=a,b): centang layanan terkait.
+  // Datang dari CTA studi kasus/layanan (?layanan=a,b) atau kalkulator /estimasi (+ ?anggaran=&pesan=): isi field terkait.
   useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("layanan")?.split(",") ?? [];
-    formRef.current?.querySelectorAll<HTMLInputElement>('input[name="services"]').forEach((el) => {
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get("layanan")?.split(",") ?? [];
+    const form = formRef.current;
+    form?.querySelectorAll<HTMLInputElement>('input[name="services"]').forEach((el) => {
       if (wanted.includes(el.value)) el.checked = true;
     });
+    const budget = params.get("anggaran");
+    const select = form?.querySelector<HTMLSelectElement>('select[name="budget"]');
+    if (select && budget && (budgetOptions as readonly string[]).includes(budget)) select.value = budget;
+    const message = params.get("pesan");
+    const textarea = form?.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (textarea && message && !textarea.value) textarea.value = message.slice(0, 2000);
   }, []);
 
   useEffect(() => {

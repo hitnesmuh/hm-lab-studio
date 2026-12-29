@@ -46,6 +46,9 @@ export function Footer() {
                 <Link href="/faq" className="hover:underline">FAQ</Link>
               </li>
               <li>
+                <Link href="/estimasi" className="hover:underline">Estimasi Biaya</Link>
+              </li>
+              <li>
                 <Link href="/bandung" className="hover:underline">Software House Bandung</Link>
               </li>
             </ul>

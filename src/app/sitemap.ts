@@ -5,7 +5,7 @@ import { getInsights } from "@/lib/content/insights";
 import { absUrl } from "@/lib/seo";
 
 /** Tanggal pembaruan konten terakhir. Perbarui saat copy/karya berubah agar lastmod tetap jujur. */
-const CONTENT_UPDATED = new Date("2026-12-24");
+const CONTENT_UPDATED = new Date("2026-12-29");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.7, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
     { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/estimasi", priority: 0.8, changeFrequency: "monthly" },
     { path: "/bandung", priority: 0.9, changeFrequency: "monthly" },
     { path: "/insights", priority: 0.7, changeFrequency: "weekly" },
   ];
