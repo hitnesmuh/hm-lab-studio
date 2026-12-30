@@ -16,6 +16,11 @@ const set = (slug: string, width: number, height: number, alts: string[]) =>
   alts.map((alt, i) => img(slug, i + 1, width, height, alt));
 
 export const caseStudyGalleries: Record<string, GalleryImage[]> = {
+  "piggy-money-manager": set("piggy-money-manager", 270, 360, [
+    "Beranda Piggy dengan total saldo, ringkasan pemasukan dan pengeluaran, serta tombol Pemasukan, Pengeluaran, dan Transfer",
+    "Halaman Anggaran berisi total pengeluaran nyata terhadap batas terencana dan sisa anggaran per kategori",
+    "Halaman Target Keuangan dengan progres Dana darurat, Liburan ke Bali, dan Laptop baru",
+  ]),
   "sistem-penggantian-biaya-sectoor": set("sistem-penggantian-biaya-sectoor", 340, 460, [
     "Layar QR Code berisi kode QR untuk dipindai nasabah beserta tautan transaksi yang dapat disalin",
     "Beranda kurir Jhon Doe dengan ringkasan pekerjaan sukses dan daftar Jadwal Hari Ini berisi lokasi pickup",

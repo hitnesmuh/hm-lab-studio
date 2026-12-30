@@ -12,6 +12,39 @@ const cover = (slug: string) => `/images/works/works-${slug}-cover-1200x780.webp
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "piggy-money-manager",
+    title: "Piggy Money Manager",
+    client: "HITS Digital Studio (produk internal)",
+    categories: ["Aplikasi Seluler"],
+    industry: "Keuangan Pribadi",
+    year: "2026",
+    services: ["ui-ux-design", "mobile-development"],
+    summary:
+      "Aplikasi pencatat keuangan dan anggaran pribadi yang tetap jalan tanpa internet, bisa membaca screenshot notifikasi bank, dan menjaga data pengguna tetap di ponselnya.",
+    challenge:
+      "Mencatat pengeluaran harian itu membosankan, jadi banyak orang berhenti setelah beberapa hari. Data keuangan juga sangat pribadi: pengguna ingin tahu ke mana uangnya pergi tanpa harus menyerahkan semua datanya ke server, dan aplikasinya harus tetap bisa dipakai saat sinyal hilang.",
+    approach:
+      "Kami membangun Piggy sebagai aplikasi offline-first: semua transaksi disimpan dulu di database lokal ponsel, lalu disinkronkan ke server saat online dengan kunci idempotensi agar tidak ada transaksi ganda. Nominal uang disimpan sebagai bilangan bulat dalam satuan sen, tidak pernah sebagai angka desimal mentah, sehingga saldo selalu tepat. Untuk mempercepat pencatatan, teks pada screenshot notifikasi bank, e-wallet, dan struk dibaca langsung di perangkat.",
+    solution:
+      "Pengguna dapat mengelola banyak dompet, mencatat pemasukan dan pengeluaran, menyusun anggaran per kategori, dan memantau target tabungan serta utang-piutang. Screenshot transaksi masuk ke kotak Perlu Ditinjau sebagai draf yang tinggal dikonfirmasi. Copilot menyusun insight keuangan dari data lokal tanpa mengirim apa pun keluar ponsel, dan mode privasi menyamarkan semua nominal di layar.",
+    features: [
+      "Multi-Dompet & Transaksi — saldo per dompet, pemasukan, pengeluaran, dan transaksi berulang.",
+      "Baca Screenshot Transaksi — OCR di perangkat untuk notifikasi bank, e-wallet, dan struk, lalu ditinjau di kotak Perlu Ditinjau.",
+      "Anggaran, Target & Utang — anggaran per kategori, target tabungan, serta pencatatan utang-piutang per kontak.",
+      "Copilot Insight — insight keuangan berbasis aturan yang dihitung di ponsel, tanpa koneksi jaringan.",
+      "Laporan & Ekspor PDF — ringkasan arus kas dan laporan yang bisa dibagikan.",
+      "Offline-First & Privasi — sinkronisasi saat online, kunci biometrik, penyimpanan token aman, dan mode sembunyikan saldo.",
+    ],
+    deliverables: ["UI/UX Design", "Aplikasi Seluler (Android & iOS)", "REST API & Database", "CI/CD & Pengujian Otomatis"],
+    results: [
+      { label: "Lingkup", value: "UI/UX + Mobile + API" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Mode", value: "Offline-first" },
+    ],
+    stack: ["Flutter", "Drift (SQLite)", "Google ML Kit", "NestJS", "Prisma", "PostgreSQL", "Codemagic"],
+    cover: cover("piggy-money-manager"),
+  },
+  {
     slug: "sistem-penggantian-biaya-sectoor",
     title: "Sistem Penggantian Biaya",
     client: "PT Sectoor Indonesia",
