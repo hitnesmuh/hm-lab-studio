@@ -47,7 +47,7 @@ export function WorksGrid({
             type="button"
             aria-pressed={active === c.slug}
             onClick={() => setActive(c.slug)}
-            className="shrink-0 py-1 text-sm text-muted hover:text-ink aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:underline aria-pressed:underline-offset-8"
+            className="shrink-0 py-3 text-sm text-muted hover:text-ink aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:underline aria-pressed:underline-offset-8"
           >
             {c.label}
           </button>

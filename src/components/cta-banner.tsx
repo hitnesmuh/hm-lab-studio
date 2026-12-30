@@ -16,7 +16,7 @@ export function CtaBanner({
   whatsappText?: string;
 }) {
   return (
-    <section aria-labelledby="cta-title" className="mx-auto max-w-[1240px] px-4 md:px-0">
+    <section aria-labelledby="cta-title" className="mx-auto max-w-[1240px] px-4 md:px-6 xl:px-0">
       <Reveal
         variant="scale"
         className="relative flex flex-col gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-[#0A0E1A] p-6 text-[#FFFFFF] md:flex-row md:items-center md:gap-10 md:p-14"

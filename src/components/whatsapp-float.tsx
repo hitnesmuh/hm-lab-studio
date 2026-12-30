@@ -12,7 +12,7 @@ export function WhatsAppFloat() {
         rel="noopener noreferrer"
         aria-label="Chat WhatsApp dengan HITS Digital Studio (tab baru)"
         data-track-label="Floating WhatsApp"
-        className="group fixed bottom-4 right-4 z-20 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-[#0A0E1A] shadow-[0_12px_30px_-8px_rgb(10_14_26/0.55)] transition-transform duration-150 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none print:hidden md:bottom-6 md:right-6 md:px-5"
+        className="group fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-20 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-[#0A0E1A] shadow-[0_12px_30px_-8px_rgb(10_14_26/0.55)] transition-transform duration-150 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none print:hidden md:right-6 md:px-5 lg:bottom-6"
       >
         <svg
           viewBox="0 0 24 24"

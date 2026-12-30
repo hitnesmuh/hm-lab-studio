@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { PointerParallax } from "@/components/ui/pointer-parallax";
 import type { CaseStudy } from "@/lib/content";
 
-export const container = "mx-auto max-w-[1240px] px-4 md:px-0";
+export const container = "mx-auto max-w-[1240px] px-4 md:px-6 xl:px-0";
 
 /** Banner selebar layar yang naik ke belakang header sticky (tinggi header: 72px mobile, 92px desktop). */
 const fullBleed = "relative -mt-[72px] overflow-hidden md:-mt-[92px]";

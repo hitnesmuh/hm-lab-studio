@@ -8,6 +8,7 @@ import { WhatsAppFloat } from "@/components/whatsapp-float";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { TabBar } from "@/components/layout/tab-bar";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 import { ogBase, organizationSchema, websiteSchema } from "@/lib/seo";
@@ -37,6 +38,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Konten boleh sampai tepi layar ber-notch; tab bar menambah padding safe-area sendiri.
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0e1a" },
@@ -49,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
         <JsonLd data={organizationSchema(getServices())} />
         <JsonLd data={websiteSchema()} />
         <Header />
@@ -58,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <WhatsAppFloat />
+        <TabBar />
         <Analytics />
         <ClickTracker />
         <GoogleAnalytics />

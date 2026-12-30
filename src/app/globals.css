@@ -317,3 +317,27 @@ details[open] > .details-body {
     animation: none !important;
   }
 }
+
+/* Lembar menu bawah (TabBar): naik dari bawah seperti bottom sheet aplikasi. */
+dialog.sheet[open] {
+  animation: sheet-up 0.28s var(--ease-out-soft);
+}
+dialog.sheet[open]::backdrop {
+  animation: sheet-fade 0.28s ease-out;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet[open],
+  dialog.sheet[open]::backdrop {
+    animation: none;
+  }
+}

@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 import heroWaves from "../../../public/images/home/hero-waves.webp";
 import servicesImage from "../../../public/images/home/services.jpg";
 
-const container = "mx-auto max-w-[1240px] px-4 md:px-0";
+const container = "mx-auto max-w-[1240px] px-4 md:px-6 xl:px-0";
 
 /** Hero: panggung 3D portofolio — mockup utama + kartu proyek melayang (parallax kursor & scroll). */
 export function HomeHero({ studies }: { studies: CaseStudy[] }) {

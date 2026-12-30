@@ -13,7 +13,7 @@ export function Footer() {
       </div>
 
       <div className="bg-bg py-10">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-4 md:grid-cols-[480px_1fr_1fr] md:gap-5 md:px-0">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-4 md:grid-cols-[480px_1fr_1fr] md:gap-5 md:px-6 xl:px-0">
           <div className="space-y-2">
             <Logo />
             <p className="font-bold">HITS Digital Studio</p>
@@ -73,7 +73,7 @@ export function Footer() {
           </div>
         </div>
         <hr className="mx-auto mt-5 max-w-[1240px] border-line" />
-        <p className="mx-auto mt-5 max-w-[1240px] px-4 text-center text-sm font-medium">
+        <p className="mx-auto mt-5 max-w-[1240px] px-4 pb-16 text-center text-sm font-medium lg:pb-0">
           Hak Cipta © 2026 HITS Digital Studio. Semua hak cipta dilindungi undang-undang.
         </p>
       </div>
