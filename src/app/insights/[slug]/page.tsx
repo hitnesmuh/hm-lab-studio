@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBanner } from "@/components/cta-banner";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
-import { ProjectCard, TextLink, TwoTone, container } from "@/components/page-sections";
+import { ButtonLink, ProjectCard, TextLink, TwoTone, container } from "@/components/page-sections";
 import { getCaseStudy, getService } from "@/lib/content";
 import { formatDate, getInsight, getInsights, readingMinutes, type InsightBlock } from "@/lib/content/insights";
 import { articleSchema, pageMetadata, TITLE_MAX } from "@/lib/seo";
@@ -75,6 +75,12 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
               </section>
             ))}
           </div>
+
+          {a.cta && (
+            <div className="mt-10">
+              <ButtonLink href={a.cta.href} size="lg" variant="accent">{a.cta.label}</ButtonLink>
+            </div>
+          )}
 
           {services.length > 0 && (
             <aside aria-labelledby="layanan-terkait" className="mt-14 rounded-[24px] border border-line bg-surface p-6 md:p-8">

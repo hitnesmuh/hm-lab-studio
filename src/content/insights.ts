@@ -1,9 +1,12 @@
 import type { ServiceSlug } from "@/lib/content/types";
+import { addOns, rush, tiers } from "@/content/pricing";
+import { formatPrice, formatWeeks } from "@/lib/estimate";
 
 /**
  * Artikel Insights (SEO long-tail + edukasi calon klien).
- * Aturan konten: edukatif, tanpa statistik/harga/klaim hasil karangan. Angka durasi hanya mengutip
- * FAQ resmi situs. Contoh proyek hanya merujuk studi kasus nyata di portofolio.
+ * Aturan konten: edukatif, tanpa statistik/klaim hasil karangan. Harga & durasi hanya diambil dari
+ * src/content/pricing.ts (kisaran resmi yang disetujui) agar selalu sama dengan kalkulator /estimasi.
+ * Contoh proyek hanya merujuk studi kasus nyata di portofolio.
  */
 export type InsightBlock =
   | { type: "p"; text: string }
@@ -28,9 +31,95 @@ export interface Insight {
   services: ServiceSlug[];
   /** Slug studi kasus yang relevan sebagai contoh nyata. */
   caseStudies: string[];
+  /** Tombol ajakan di akhir artikel (mis. ke kalkulator estimasi). */
+  cta?: { href: string; label: string };
 }
 
+/** Baris daftar harga satu layanan, mis. "Landing page (1–3 halaman, ...): Rp4–8 juta, 2–3 minggu". */
+const tierLines = (slug: ServiceSlug) =>
+  tiers[slug].map((t) => `${t.label} (${t.hint}): ${formatPrice(t.price)}, ${formatWeeks(t.weeks)}`);
+
+const addOnLine = (id: string) => {
+  const a = addOns.find((x) => x.id === id)!;
+  return "percent" in a.price ? `${a.label}: +${a.price.percent}% dari biaya layanan terkait` : `${a.label}: +${formatPrice(a.price)}`;
+};
+
 export const insights: Insight[] = [
+  {
+    slug: "biaya-membuat-website-dan-aplikasi",
+    title: "Berapa Biaya Membuat Website dan Aplikasi?",
+    seoTitle: "Biaya Membuat Website & Aplikasi",
+    description:
+      "Kisaran biaya dan durasi pembuatan website, web app, aplikasi mobile, dan UI/UX design, plus faktor yang membuat biaya naik atau turun. Hitung estimasinya.",
+    intro:
+      "\"Berapa biayanya?\" hampir selalu menjadi pertanyaan pertama, dan jawaban jujurnya: tergantung scope. Agar Anda punya gambaran sebelum berdiskusi, berikut kisaran biaya yang kami pakai di kalkulator estimasi, beserta hal-hal yang membuat angkanya bergeser.",
+    published: "2026-12-31",
+    category: "Perencanaan Proyek",
+    sections: [
+      {
+        heading: "Kisaran biaya pembuatan website",
+        blocks: [
+          { type: "ul", items: tierLines("website-development") },
+          { type: "p", text: "Landing page cocok untuk kampanye atau produk tunggal. Company profile adalah pilihan paling umum untuk bisnis dan instansi, termasuk CMS agar konten bisa diperbarui sendiri. Kategori kompleks mencakup situs dengan banyak halaman, blog, atau integrasi ke sistem lain." },
+        ],
+      },
+      {
+        heading: "Kisaran biaya web app dan dashboard",
+        blocks: [
+          { type: "ul", items: tierLines("web-app-development") },
+          { type: "p", text: "Biaya web app lebih tinggi karena ada database, aturan bisnis, hak akses per peran, dan pengujian per skenario data. Memulai dari MVP, yaitu fitur inti yang paling dibutuhkan, adalah cara paling aman untuk mengendalikan anggaran." },
+        ],
+      },
+      {
+        heading: "Kisaran biaya aplikasi mobile",
+        blocks: [
+          { type: "ul", items: tierLines("mobile-development") },
+          { type: "p", text: "Aplikasi mobile membutuhkan backend, pengujian di berbagai perangkat, dan proses rilis ke Play Store serta App Store. Fitur seperti notifikasi, mode offline, pembayaran, atau data real-time menggeser proyek ke kategori yang lebih tinggi." },
+        ],
+      },
+      {
+        heading: "Kisaran biaya UI/UX design",
+        blocks: [
+          { type: "ul", items: tierLines("ui-ux-design") },
+          { type: "p", text: "UI/UX design bisa diambil terpisah jika Anda sudah punya tim developer, atau digabung dengan development. Jika digabung, biaya keduanya dijumlahkan dan durasinya bertambah sekitar dua minggu per layanan untuk koordinasi." },
+        ],
+      },
+      {
+        heading: "Faktor yang membuat biaya naik atau turun",
+        blocks: [
+          { type: "ul", items: [
+            "Jumlah halaman, layar, dan peran pengguna: semakin banyak, semakin besar desain dan pengujiannya.",
+            "Integrasi: payment gateway, API pihak ketiga, atau sistem internal yang sudah ada.",
+            "Kustomisasi desain: desain yang sepenuhnya baru membutuhkan waktu lebih lama daripada memakai design system yang sudah ada.",
+            "Kesiapan konten: teks, foto, dan data yang belum siap sering menjadi penyebab jadwal mundur.",
+            "Timeline: proyek bisa dipercepat dengan menambah orang di tim, tetapi biayanya ikut naik.",
+          ] },
+          { type: "p", text: "Beberapa kebutuhan tambahan yang paling sering diminta, dengan perkiraan biayanya:" },
+          { type: "ul", items: [...["copywriting", "multi-bahasa", "pembayaran", "integrasi", "maintenance"].map(addOnLine), `Timeline dipercepat: biaya +${rush.costPercent}%, durasi sekitar ${Math.round((1 - rush.weeksFactor) * 100)}% lebih singkat`] },
+        ],
+      },
+      {
+        heading: "Cara menekan biaya tanpa mengorbankan kualitas",
+        blocks: [
+          { type: "ol", items: [
+            "Tentukan satu tujuan utama untuk rilis pertama, lalu tunda fitur yang \"bagus jika ada\".",
+            "Siapkan brief yang jelas: siapa penggunanya, masalah apa yang diselesaikan, dan contoh referensi yang Anda sukai.",
+            "Siapkan konten lebih awal, terutama teks dan foto produk atau layanan.",
+            "Bangun bertahap: mulai dari MVP, ukur hasilnya, lalu kembangkan berdasarkan data pemakaian.",
+          ] },
+        ],
+      },
+      {
+        heading: "Angka ini estimasi, bukan harga final",
+        blocks: [
+          { type: "p", text: "Kisaran di atas membantu Anda menyiapkan anggaran. Harga final kami susun setelah sesi discovery singkat, berdasarkan scope yang disepakati bersama, sehingga Anda hanya membayar sesuai kebutuhan proyek. Coba kalkulator estimasi untuk menghitung kombinasi layanan Anda, lalu kirim hasilnya sebagai brief." },
+        ],
+      },
+    ],
+    services: ["website-development", "web-app-development", "mobile-development", "ui-ux-design"],
+    caseStudies: ["piggy-money-manager", "dashboard-dinas-pmstp-sumedang", "profil-rsu-bahagia-makassar"],
+    cta: { href: "/estimasi", label: "Hitung Estimasi Biaya" },
+  },
   {
     slug: "website-vs-web-app",
     title: "Website atau Web App: Mana yang Dibutuhkan Bisnis Anda?",

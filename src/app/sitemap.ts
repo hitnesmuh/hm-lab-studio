@@ -5,7 +5,7 @@ import { getInsights } from "@/lib/content/insights";
 import { absUrl } from "@/lib/seo";
 
 /** Tanggal pembaruan konten terakhir. Perbarui saat copy/karya berubah agar lastmod tetap jujur. */
-const CONTENT_UPDATED = new Date("2026-12-29");
+const CONTENT_UPDATED = new Date("2026-12-31");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
