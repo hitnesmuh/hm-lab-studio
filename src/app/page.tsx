@@ -1,5 +1,6 @@
 import { CtaBanner } from "@/components/cta-banner";
-import { HomeAbout, HomeHero, HomeProcess, HomeProjects, HomeProof, HomeServices, HomeShowcase } from "@/components/home/sections";
+import { HomeAbout, HomeHero, HomeProcess, HomeProjects, HomeProof, HomeServices, HomeShowcase, HomeTestimonials } from "@/components/home/sections";
+import { getApprovedTestimonials } from "@/lib/content/testimonials";
 import type { Metadata } from "next";
 import { getCaseStudies, getServices } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <HomeAbout />
         <HomeServices services={getServices()} />
         <HomeProcess />
+        <HomeTestimonials items={getApprovedTestimonials()} />
         <div className="mt-24 md:mt-[120px]">
           <CtaBanner />
         </div>

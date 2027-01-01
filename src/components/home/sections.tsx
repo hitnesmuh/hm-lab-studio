@@ -9,6 +9,7 @@ import { ProjectCard } from "@/components/page-sections";
 import { PointerParallax } from "@/components/ui/pointer-parallax";
 import { tools } from "@/content/tools";
 import { site } from "@/lib/site";
+import type { PublishedTestimonial } from "@/lib/content/testimonials";
 import heroWaves from "../../../public/images/home/hero-waves.webp";
 import servicesImage from "../../../public/images/home/services.jpg";
 
@@ -332,6 +333,39 @@ export function HomeProcess() {
           </Reveal>
         ))}
       </ol>
+    </section>
+  );
+}
+
+/** Testimoni: hanya yang sudah disetujui klien. Tanpa data, section tidak dirender sama sekali. */
+export function HomeTestimonials({ items }: { items: PublishedTestimonial[] }) {
+  if (items.length === 0) return null;
+  return (
+    <section aria-labelledby="kata-klien" className={`${container} mt-24 md:mt-[120px]`}>
+      <SectionHeading id="kata-klien" eyebrow="Testimoni" title="Kata" accent="Klien Kami" />
+      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {items.map((t, i) => (
+          <Reveal as="li" key={t.caseStudy} delay={(i % 3) * 0.1} className="h-full">
+            <figure className="flex h-full flex-col rounded-[20px] border border-line bg-surface p-6 md:p-8">
+              <span aria-hidden="true" className="display text-5xl leading-none font-bold text-muted">
+                &ldquo;
+              </span>
+              <blockquote className="mt-2 flex-1 text-base leading-relaxed md:text-lg">
+                <p>{t.quote}</p>
+              </blockquote>
+              <figcaption className="mt-6 border-t border-line pt-4 text-sm">
+                <span className="block font-bold">{t.client}</span>
+                <Link
+                  href={`/works/${t.caseStudy}`}
+                  className="mt-2 block font-medium underline underline-offset-4 hover:text-muted"
+                >
+                  Lihat studi kasus<span className="sr-only"> {t.client}</span>
+                </Link>
+              </figcaption>
+            </figure>
+          </Reveal>
+        ))}
+      </ul>
     </section>
   );
 }
