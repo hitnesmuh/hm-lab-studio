@@ -12,6 +12,39 @@ const cover = (slug: string) => `/images/works/works-${slug}-cover-1200x780.webp
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "undangan-pernikahan-digital",
+    title: "Undangan Pernikahan Digital",
+    client: "Klien Pribadi",
+    categories: ["Aplikasi Situs Web"],
+    industry: "Pernikahan & Acara",
+    year: "2026",
+    services: ["ui-ux-design", "web-app-development"],
+    summary:
+      "Website undangan pernikahan bertema taman malam dengan tautan pribadi untuk setiap tamu, RSVP per acara, kartu masuk QR, dan halaman keluarga untuk mengirim undangan lewat WhatsApp.",
+    challenge:
+      "Undangan cetak mahal dan sulit dilacak: keluarga tidak tahu siapa yang sudah menerima, siapa yang akan hadir, dan berapa orang yang datang ke akad atau resepsi. Undangan digital biasa juga terasa seragam dan tidak menyapa tamu dengan namanya.",
+    approach:
+      "Kami merancang undangan sebagai pengalaman membuka amplop: tamu melihat namanya di amplop bersegel, menekan Buka undangan, lalu musik mulai dan ruangan demi ruangan terbuka. Setiap tamu punya alamat pribadi yang dibuat dari daftar tamu di Excel, lengkap dengan acara yang boleh dihadiri dan kuota orangnya. Data tamu, RSVP, dan ucapan disimpan di basis data yang hanya bisa dibuka oleh server undangan.",
+    solution:
+      "Tamu dapat melihat detail akad dan resepsi, menyimpan jadwal ke kalender, membuka peta, mengonfirmasi kehadiran sesuai kuota, menulis ucapan, dan menerima kartu masuk QR. Keluarga memakai halaman khusus untuk melihat status setiap undangan dan mengirimnya lewat WhatsApp dengan pesan yang sudah disiapkan, lalu merekap jawaban RSVP kembali ke Excel.",
+    features: [
+      "Tautan Pribadi per Tamu — amplop menyapa nama tamu, dengan acara dan kuota orang yang sesuai undangannya.",
+      "RSVP & Kartu Masuk QR — konfirmasi kehadiran per acara sesuai kuota, lalu kartu QR untuk ditunjukkan di lokasi.",
+      "Jadwal, Peta & Kalender — hitung mundur, kalender acara, tautan peta, dan berkas kalender untuk disimpan tamu.",
+      "Buku Ucapan & Hadiah Digital — ucapan dari tamu dan nomor rekening yang mudah disalin.",
+      "Halaman Keluarga — status undangan per tamu dan tombol WhatsApp dengan pesan siap kirim, dengan akses terpisah per pihak keluarga.",
+      "Impor & Rekap Excel — daftar tamu dimasukkan dari Excel dan jawaban RSVP direkap kembali ke Excel.",
+    ],
+    deliverables: ["UI/UX Design", "Website Undangan", "Halaman Keluarga", "Database & Skrip Daftar Tamu", "Pengujian Otomatis"],
+    results: [
+      { label: "Lingkup", value: "UI/UX + Web + Database" },
+      { label: "Fitur utama", value: "6 fitur" },
+      { label: "Tamu", value: "Tautan pribadi" },
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Playwright", "Vercel"],
+    cover: cover("undangan-pernikahan-digital"),
+  },
+  {
     slug: "piggy-money-manager",
     title: "Piggy Money Manager",
     client: "HITS Digital Studio (produk internal)",
