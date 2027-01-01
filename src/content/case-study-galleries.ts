@@ -16,6 +16,11 @@ const set = (slug: string, width: number, height: number, alts: string[]) =>
   alts.map((alt, i) => img(slug, i + 1, width, height, alt));
 
 export const caseStudyGalleries: Record<string, GalleryImage[]> = {
+  "undangan-pernikahan-digital": set("undangan-pernikahan-digital", 375, 500, [
+    "Halaman depan undangan dengan nama mempelai contoh di bingkai renda, polaroid bunga, dan lencana tanggal acara",
+    "Bagian Tanggal acara berisi kalender Juli 2027 dengan tanggal acara ditandai dan hitung mundur hari, jam, menit, detik",
+    "Kartu Resepsi berisi tanggal, jam, nama gedung contoh, tombol Buka peta, dan Simpan ke kalender",
+  ]),
   "piggy-money-manager": set("piggy-money-manager", 270, 360, [
     "Beranda Piggy dengan total saldo, ringkasan pemasukan dan pengeluaran, serta tombol Pemasukan, Pengeluaran, dan Transfer",
     "Halaman Anggaran berisi total pengeluaran nyata terhadap batas terencana dan sisa anggaran per kategori",
