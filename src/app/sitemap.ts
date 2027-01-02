@@ -32,12 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...[...pages, ...services].map((p) => ({ url: absUrl(p.path), lastModified: CONTENT_UPDATED, changeFrequency: p.changeFrequency, priority: p.priority, ...alternates(p.path) })),
     ...english.map((p) => ({ url: absUrl(lp("en", p.path)), lastModified: CONTENT_UPDATED, changeFrequency: p.changeFrequency, priority: Math.round(p.priority * 0.8 * 10) / 10, ...alternates(p.path) })),
-    ...getIndustries().map((i) => ({
-      url: absUrl(`/industri/${i.slug}`),
-      lastModified: CONTENT_UPDATED,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    ...getIndustries().flatMap((i) => {
+      const path = `/industri/${i.slug}`;
+      const base = { lastModified: CONTENT_UPDATED, changeFrequency: "monthly" as const, ...alternates(path) };
+      return [{ url: absUrl(path), priority: 0.8, ...base }, { url: absUrl(lp("en", path)), priority: 0.6, ...base }];
+    }),
     // Artikel & studi kasus: versi ID dan EN, masing-masing dengan hreflang.
     ...getInsights().flatMap((a) => {
       const path = `/insights/${a.slug}`;

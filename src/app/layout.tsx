@@ -54,7 +54,10 @@ const footerLinks: FooterLinks = {
     id: getServices("id").map(({ slug, name }) => ({ slug, name })),
     en: getServices("en").map(({ slug, name }) => ({ slug, name })),
   },
-  industries: getIndustries().map(({ slug, name }) => ({ slug, name })),
+  industries: {
+    id: getIndustries("id").map(({ slug, name }) => ({ slug, name })),
+    en: getIndustries("en").map(({ slug, name }) => ({ slug, name })),
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -10,8 +10,7 @@ import { ui } from "@/i18n/ui";
 export type FooterLinks = {
   /** Nama layanan per bahasa (dari layout akar, agar data konten tidak ikut ke bundle browser). */
   services: Record<Locale, { slug: string; name: string }[]>;
-  /** Halaman industri: baru tersedia dalam Bahasa Indonesia. */
-  industries: { slug: string; name: string }[];
+  industries: Record<Locale, { slug: string; name: string }[]>;
 };
 
 /** Client component hanya untuk membaca bahasa dari URL; isinya statis. */
@@ -66,18 +65,14 @@ export function Footer({ links }: { links: FooterLinks }) {
                 </li>
               ))}
             </ul>
-            {locale === "id" && (
-              <>
-                <p className="mb-2 mt-6 font-bold">{t.footer.industries}</p>
-                <ul className="space-y-1 text-sm">
-                  {links.industries.map((i) => (
-                    <li key={i.slug}>
-                      <Link href={`/industri/${i.slug}`} className="hover:underline">{i.name}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
+            <p className="mb-2 mt-6 font-bold">{t.footer.industries}</p>
+            <ul className="space-y-1 text-sm">
+              {links.industries[locale].map((i) => (
+                <li key={i.slug}>
+                  <Link href={lp(locale, `/industri/${i.slug}`)} className="hover:underline">{i.name}</Link>
+                </li>
+              ))}
+            </ul>
           </nav>
           <div>
             <p className="mb-2 font-bold">{t.footer.services}</p>
