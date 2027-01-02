@@ -7,7 +7,9 @@ import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
+import { Footer, type FooterLinks } from "@/components/layout/footer";
+import { HtmlLang } from "@/components/layout/language-switch";
+import { getIndustries } from "@/lib/content/industries";
 import { TabBar } from "@/components/layout/tab-bar";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
@@ -46,6 +48,15 @@ export const viewport: Viewport = {
   ],
 };
 
+// Data footer disiapkan di server: footer client tidak perlu memuat file konten.
+const footerLinks: FooterLinks = {
+  services: {
+    id: getServices("id").map(({ slug, name }) => ({ slug, name })),
+    en: getServices("en").map(({ slug, name }) => ({ slug, name })),
+  },
+  industries: getIndustries().map(({ slug, name }) => ({ slug, name })),
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={`${inter.variable} ${montserrat.variable} antialiased`} suppressHydrationWarning>
@@ -59,7 +70,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer links={footerLinks} />
+        <HtmlLang />
         <WhatsAppFloat />
         <TabBar />
         <Analytics />

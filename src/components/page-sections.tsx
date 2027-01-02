@@ -5,6 +5,8 @@ import { ButtonLink, Chevron } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { PointerParallax } from "@/components/ui/pointer-parallax";
 import type { CaseStudy } from "@/lib/content";
+import { lp, type Locale } from "@/i18n/config";
+import { categoryLabel, ui } from "@/i18n/ui";
 
 export const container = "mx-auto max-w-[1240px] px-4 md:px-6 xl:px-0";
 
@@ -246,11 +248,15 @@ function CoverFallback({ client }: { client: string }) {
 }
 
 /** Kartu proyek: miring 3D mengikuti kursor + kilau; `featured` = kartu besar di grid Home. */
-export function ProjectCard({ study, featured = false }: { study: CaseStudy; featured?: boolean }) {
+export function ProjectCard({ study, featured = false, locale = "id" }: { study: CaseStudy; featured?: boolean; locale?: Locale }) {
+  const t = ui[locale].card;
+  const href = lp(locale, `/works/${study.slug}`);
   return (
     <PointerParallax className="h-full">
       <Link
-        href={`/works/${study.slug}`}
+        href={href}
+        // Tahap 1: detail studi kasus masih Bahasa Indonesia.
+        hrefLang={locale === "en" && !href.startsWith("/en") ? "id" : undefined}
         className="tilt group relative flex h-full flex-col gap-4 overflow-hidden rounded-[24px] border border-line bg-surface pb-4 hover:border-ink/30 hover:shadow-[0_24px_50px_-28px_rgb(10_14_26/0.55)]"
       >
         <div
@@ -261,7 +267,7 @@ export function ProjectCard({ study, featured = false }: { study: CaseStudy; fea
           {study.cover ? (
             <Image
               src={study.cover}
-              alt={`Tampilan ${study.title} oleh ${study.client}`}
+              alt={t.shot(study.title, study.client)}
               fill
               sizes={featured ? "(min-width: 768px) 820px, calc(100vw - 32px)" : "(min-width: 768px) 400px, calc(100vw - 32px)"}
               className="object-cover transition duration-700 group-hover:scale-[1.06] motion-reduce:group-hover:scale-100"
@@ -273,10 +279,10 @@ export function ProjectCard({ study, featured = false }: { study: CaseStudy; fea
           <span className="absolute left-4 top-4 rounded-full bg-bg/85 px-3 py-1 text-xs font-semibold backdrop-blur">{study.year && !study.year.includes("[TBD") ? study.year : study.client}</span>
         </div>
         <div className="flex min-w-0 flex-col gap-0.5 px-4">
-          <p className="text-sm text-muted">{study.categories.join(" & ")}</p>
+          <p className="text-sm text-muted">{study.categories.map((c) => categoryLabel(locale, c)).join(" & ")}</p>
           <h3 className={`flex items-start gap-2 font-bold leading-snug ${featured ? "text-xl md:text-3xl" : "text-xl"}`}>
             <span className="line-clamp-2">
-              {study.title} oleh {study.client}
+              {study.title} {t.by} {study.client}
             </span>
             <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-accent text-on-accent opacity-0 transition duration-300 group-hover:opacity-100 motion-reduce:transition-none">
               <Chevron className="size-4" />

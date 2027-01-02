@@ -141,3 +141,23 @@ describe("submitInquiry", () => {
     expect(res.status).toBe("error");
   });
 });
+
+describe("submitInquiry (English form)", () => {
+  it("mengembalikan pesan error dalam English bila locale=en", async () => {
+    const res = await submitInquiry(idle, form({ locale: "en", name: "", services: [], message: "short" }));
+    expect(res).toMatchObject({
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: {
+        name: "Please enter your name.",
+        services: "Choose at least one service.",
+        message: "Your message must be at least 20 characters.",
+      },
+    });
+  });
+
+  it("nilai locale selain en tetap memakai Bahasa Indonesia", async () => {
+    const res = await submitInquiry(idle, form({ locale: "fr", startedAt: String(Date.now() - 500) }));
+    expect(res).toMatchObject({ status: "error", message: "Terjadi kesalahan. Coba kirim ulang." });
+  });
+});

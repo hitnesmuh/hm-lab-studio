@@ -2,10 +2,17 @@ import type { MetadataRoute } from "next";
 import { getCaseStudies, getServices } from "@/lib/content";
 import { getIndustries } from "@/lib/content/industries";
 import { getInsights } from "@/lib/content/insights";
-import { absUrl } from "@/lib/seo";
+import { absUrl, languageAlternates } from "@/lib/seo";
+import { lp } from "@/i18n/config";
 
 /** Tanggal pembaruan konten terakhir. Perbarui saat copy/karya berubah agar lastmod tetap jujur. */
-const CONTENT_UPDATED = new Date("2026-12-31");
+const CONTENT_UPDATED = new Date("2027-01-02");
+
+/** hreflang (xhtml:link) untuk halaman yang punya versi English; path tanpa awalan bahasa. */
+const alternates = (path: string) => {
+  const languages = languageAlternates(path);
+  return languages ? { alternates: { languages: Object.fromEntries(Object.entries(languages).map(([k, v]) => [k, absUrl(v)])) } } : {};
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
@@ -19,14 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/bandung", priority: 0.9, changeFrequency: "monthly" },
     { path: "/insights", priority: 0.7, changeFrequency: "weekly" },
   ];
+  const services = getServices().map((s) => ({ path: `/services/${s.slug}`, priority: 0.9, changeFrequency: "monthly" as const }));
+  // Setiap halaman yang punya versi English muncul dua kali (ID & EN), masing-masing dengan hreflang lengkap.
+  const english = [...pages, ...services].filter((p) => lp("en", p.path) !== p.path);
   return [
-    ...pages.map((p) => ({ url: absUrl(p.path), lastModified: CONTENT_UPDATED, changeFrequency: p.changeFrequency, priority: p.priority })),
-    ...getServices().map((s) => ({
-      url: absUrl(`/services/${s.slug}`),
-      lastModified: CONTENT_UPDATED,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    })),
+    ...[...pages, ...services].map((p) => ({ url: absUrl(p.path), lastModified: CONTENT_UPDATED, changeFrequency: p.changeFrequency, priority: p.priority, ...alternates(p.path) })),
+    ...english.map((p) => ({ url: absUrl(lp("en", p.path)), lastModified: CONTENT_UPDATED, changeFrequency: p.changeFrequency, priority: Math.round(p.priority * 0.8 * 10) / 10, ...alternates(p.path) })),
     ...getIndustries().map((i) => ({
       url: absUrl(`/industri/${i.slug}`),
       lastModified: CONTENT_UPDATED,

@@ -1,5 +1,6 @@
 import { addOns, extraServiceWeeks, rush, tiers, type Range } from "@/content/pricing";
 import { budgetOptions, serviceOptions } from "@/lib/inquiry/options";
+import { lp, type Locale } from "@/i18n/config";
 
 export type ServiceSlug = (typeof serviceOptions)[number];
 
@@ -62,14 +63,18 @@ export function computeEstimate(input: EstimateInput): Estimate | null {
   };
 }
 
-const juta = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 1 });
+const juta = (n: number, locale: Locale) => n.toLocaleString(locale === "en" ? "en-US" : "id-ID", { maximumFractionDigits: 1 });
 
-export function formatPrice([min, max]: Range) {
-  return `Rp${juta(min)}–${juta(max)} juta`;
+/** "Rp11,5–24 juta" / "IDR 11.5–24 million". */
+export function formatPrice([min, max]: Range, locale: Locale = "id") {
+  return locale === "en"
+    ? `IDR ${juta(min, locale)}–${juta(max, locale)} million`
+    : `Rp${juta(min, locale)}–${juta(max, locale)} juta`;
 }
 
-export function formatWeeks([min, max]: Range) {
-  return min === max ? `${min} minggu` : `${min}–${max} minggu`;
+export function formatWeeks([min, max]: Range, locale: Locale = "id") {
+  const unit = locale === "en" ? (max === 1 ? "week" : "weeks") : "minggu";
+  return min === max ? `${min} ${unit}` : `${min}–${max} ${unit}`;
 }
 
 /** Kisaran anggaran di form kontak yang paling cocok dengan nilai tengah estimasi. */
@@ -81,11 +86,11 @@ export function budgetBucket([min, max]: Range): (typeof budgetOptions)[number] 
 }
 
 /** Link ke form kontak dengan layanan, anggaran, dan ringkasan estimasi sudah terisi. */
-export function contactHref(input: EstimateInput, estimate: Estimate, summary: string) {
+export function contactHref(input: EstimateInput, estimate: Estimate, summary: string, locale: Locale = "id") {
   const params = new URLSearchParams({
     layanan: Object.keys(input.services).join(","),
     anggaran: budgetBucket(estimate.price),
     pesan: summary,
   });
-  return `/contact?${params.toString()}#form-inquiry`;
+  return lp(locale, `/contact?${params.toString()}#form-inquiry`);
 }

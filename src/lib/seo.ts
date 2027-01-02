@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { CaseStudy, Service } from "@/lib/content";
 import { getService } from "@/lib/content";
 import { site } from "@/lib/site";
+import { hasEnglish, localeMeta, lp, stripLocale, type Locale } from "@/i18n/config";
 
 export const baseUrl = site.url.replace(/\/$/, "");
 export const absUrl = (path: string) => (path === "/" ? baseUrl : `${baseUrl}${path}`);
@@ -24,14 +25,39 @@ export const ogBase = { type: "website", locale: "id_ID", siteName: site.name } 
  */
 const defaultImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — Software House di Bandung` };
 
-/** Metadata standar halaman: canonical + og:url selalu sama dengan path kanonis. */
-export function pageMetadata({ title, description, path, ownImage = false }: { title: Metadata["title"]; description: string; path: string; ownImage?: boolean }): Metadata {
+/** hreflang untuk path (tanpa awalan bahasa) yang punya versi English; kosong bila hanya Indonesia. */
+export function languageAlternates(path: string): Record<string, string> | undefined {
+  const base = stripLocale(path);
+  if (!hasEnglish(base)) return undefined;
+  return { id: base, en: lp("en", base), "x-default": base };
+}
+
+/**
+ * Metadata standar halaman: canonical + og:url selalu sama dengan path kanonis.
+ * `path` ditulis tanpa awalan bahasa; untuk `locale: "en"` awalan /en ditambahkan otomatis.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  ownImage = false,
+  locale = "id",
+}: {
+  title: Metadata["title"];
+  description: string;
+  path: string;
+  ownImage?: boolean;
+  locale?: Locale;
+}): Metadata {
   const images = ownImage ? {} : { images: [defaultImage] };
+  const url = lp(locale, path);
+  const languages = languageAlternates(path);
+  const og = { ...ogBase, locale: localeMeta[locale].og, ...(languages && { alternateLocale: [localeMeta[locale === "id" ? "en" : "id"].og] }) };
   return {
     title,
     description,
-    alternates: { canonical: path },
-    openGraph: { ...ogBase, url: path, ...images },
+    alternates: { canonical: url, ...(languages && { languages }) },
+    openGraph: { ...og, url, ...images },
     twitter: { card: "summary_large_image", ...images },
   };
 }
@@ -106,7 +132,7 @@ export function organizationSchema(services: Service[]) {
       telephone: "+6285111587733",
       url: absUrl("/contact"),
       areaServed: "ID",
-      availableLanguage: ["id"],
+      availableLanguage: ["id", "en"],
     },
     knowsAbout: ["UI/UX Design", "Website Development", "Web App Development", "Mobile App Development"],
     hasOfferCatalog: {
@@ -124,7 +150,7 @@ export function websiteSchema() {
     "@id": WEBSITE_ID,
     name: site.name,
     url: baseUrl,
-    inLanguage: "id-ID",
+    inLanguage: ["id-ID", "en"],
     publisher: { "@id": ORG_ID },
   };
 }
@@ -168,7 +194,7 @@ export function caseStudySchema(c: CaseStudy) {
 }
 
 /** CollectionPage + ItemList untuk halaman daftar (/works, /services). */
-export function collectionSchema({ path, name, description, items }: { path: string; name: string; description: string; items: { url: string; name: string }[] }) {
+export function collectionSchema({ path, name, description, items, locale = "id" }: { path: string; name: string; description: string; items: { url: string; name: string }[]; locale?: Locale }) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -176,7 +202,7 @@ export function collectionSchema({ path, name, description, items }: { path: str
     name,
     description,
     url: absUrl(path),
-    inLanguage: "id-ID",
+    inLanguage: localeMeta[locale].bcp47,
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORG_ID },
     mainEntity: {

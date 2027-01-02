@@ -64,3 +64,15 @@ describe("format & link", () => {
     expect(url.hash).toBe("#form-inquiry");
   });
 });
+
+describe("format English", () => {
+  it("menulis harga dalam IDR million dan durasi dalam weeks", async () => {
+    const { formatPrice, formatWeeks, contactHref } = await import("./estimate");
+    expect(formatPrice([11.5, 24], "en")).toBe("IDR 11.5–24 million");
+    expect(formatWeeks([4, 6], "en")).toBe("4–6 weeks");
+    expect(formatWeeks([1, 1], "en")).toBe("1 week");
+    const href = contactHref({ services: { "ui-ux-design": "dasar" }, addOns: [], rush: false }, { price: [5, 10], weeks: [2, 3] }, "x", "en");
+    expect(href.startsWith("/en/contact?")).toBe(true);
+    expect(href.endsWith("#form-inquiry")).toBe(true);
+  });
+});

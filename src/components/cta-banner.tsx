@@ -1,13 +1,17 @@
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { site, whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
+import { lp, type Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
 
 export function CtaBanner({
-  title = "Siap mewujudkan produk digital Anda?",
-  description = `Ceritakan kebutuhan Anda lewat form singkat. Kami balas dalam ${site.replyTime} dengan langkah awal yang jelas, tanpa komitmen.`,
+  locale = "id",
+  title = ui[locale].cta.title,
+  description = ui[locale].cta.description,
   href = "/contact",
   whatsappText,
 }: {
+  locale?: Locale;
   title?: string;
   description?: string;
   /** Tujuan tombol utama, mis. /contact?layanan=website-development#form-inquiry. */
@@ -34,8 +38,8 @@ export function CtaBanner({
           <p className="mt-3 text-[#FFFFFF]/75">{description}</p>
         </div>
         <div className="relative flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center md:flex-col md:items-stretch lg:flex-row lg:items-center">
-          <ButtonLink href={href} size="lg" variant="accent">
-            Konsultasikan Proyek
+          <ButtonLink href={lp(locale, href)} size="lg" variant="accent">
+            {ui[locale].cta.primary}
           </ButtonLink>
           {whatsappText && (
             <ButtonLink
@@ -46,7 +50,7 @@ export function CtaBanner({
               variant="ghost"
               className="!text-[#FFFFFF]"
             >
-              Chat WhatsApp
+              {ui[locale].cta.whatsapp}
             </ButtonLink>
           )}
         </div>

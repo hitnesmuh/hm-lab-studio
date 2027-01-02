@@ -6,6 +6,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { isActivePath } from "@/lib/nav";
 import { site } from "@/lib/site";
+import { localeFromPath, lp } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+import { LanguageSwitch } from "./language-switch";
 
 /** Ikon garis 24px; `filled` dipakai untuk tab aktif (seperti aplikasi mobile). */
 function Icon({ children, filled = false, className = "size-6" }: { children: ReactNode; filled?: boolean; className?: string }) {
@@ -26,10 +29,10 @@ function Icon({ children, filled = false, className = "size-6" }: { children: Re
 }
 
 const tabs = [
-  { href: "/", label: "Beranda", icon: <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z" /> },
+  { href: "/", key: "home", icon: <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z" /> },
   {
     href: "/services",
-    label: "Layanan",
+    key: "services",
     icon: (
       <>
         <rect x="4" y="4" width="7" height="7" rx="2" />
@@ -41,7 +44,7 @@ const tabs = [
   },
   {
     href: "/works",
-    label: "Karya",
+    key: "works",
     icon: (
       <>
         <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
@@ -52,14 +55,14 @@ const tabs = [
   },
 ] as const;
 
-/** Halaman yang tidak punya tab sendiri: ditaruh di lembar "Lainnya". */
+/** Halaman yang tidak punya tab sendiri: ditaruh di lembar "Lainnya". `idOnly` = belum ada versi English. */
 const more = [
-  { href: "/about", label: "Tentang Kami" },
-  { href: "/insights", label: "Insight" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Kontak" },
-  { href: "/bandung", label: "Software House Bandung" },
-];
+  { href: "/about", key: "about" },
+  { href: "/insights", key: "insights", idOnly: true },
+  { href: "/faq", key: "faq" },
+  { href: "/contact", key: "contact" },
+  { href: "/bandung", key: "bandung", idOnly: true },
+] as const;
 
 const tabClass =
   "flex h-full flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors active:scale-95 motion-reduce:active:scale-100";
@@ -69,23 +72,28 @@ const tabClass =
  * Lembar "Lainnya" memakai <dialog> bawaan: fokus terkunci, Escape menutup, latar inert.
  */
 export function TabBar() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
+  const locale = localeFromPath(pathname);
+  const t = ui[locale].tabbar;
+  const moreItems = more.filter((m) => locale === "id" || !("idOnly" in m)).map((m) => ({ href: lp(locale, m.href), label: t[m.key] }));
   const sheet = useRef<HTMLDialogElement>(null);
   const close = () => sheet.current?.close();
 
   // Pindah halaman (termasuk tombol back) selalu menutup lembar.
   useEffect(() => close(), [pathname]);
 
-  const moreActive = more.some((m) => isActivePath(pathname, m.href));
-  const estimasiActive = isActivePath(pathname, "/estimasi");
+  const moreActive = moreItems.some((m) => isActivePath(pathname, m.href));
+  const estimasiHref = lp(locale, "/estimasi");
+  const estimasiActive = isActivePath(pathname, estimasiHref);
 
-  const tab = (t: (typeof tabs)[number]) => {
-    const active = isActivePath(pathname, t.href);
+  const tab = (tb: (typeof tabs)[number]) => {
+    const href = lp(locale, tb.href);
+    const active = isActivePath(pathname, href);
     return (
-      <li key={t.href} className="flex flex-1">
-        <Link href={t.href} aria-current={active ? "page" : undefined} className={`${tabClass} ${active ? "text-ink" : "text-muted"}`}>
-          <Icon filled={active && t.href !== "/works"}>{t.icon}</Icon>
-          {t.label}
+      <li key={tb.href} className="flex flex-1">
+        <Link href={href} aria-current={active ? "page" : undefined} className={`${tabClass} ${active ? "text-ink" : "text-muted"}`}>
+          <Icon filled={active && tb.href !== "/works"}>{tb.icon}</Icon>
+          {t[tb.key]}
         </Link>
       </li>
     );
@@ -94,7 +102,7 @@ export function TabBar() {
   return (
     <>
       <nav
-        aria-label="Navigasi bawah"
+        aria-label={t.label}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg print:hidden lg:hidden"
       >
         <ul className="mx-auto flex h-16 max-w-md items-stretch px-2">
@@ -102,7 +110,7 @@ export function TabBar() {
           {tab(tabs[1])}
           <li className="flex flex-1">
             <Link
-              href="/estimasi"
+              href={estimasiHref}
               aria-current={estimasiActive ? "page" : undefined}
               className={`${tabClass} text-ink`}
             >
@@ -114,7 +122,7 @@ export function TabBar() {
                   <path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5" />
                 </Icon>
               </span>
-              Estimasi
+              {t.estimate}
             </Link>
           </li>
           {tab(tabs[2])}
@@ -128,7 +136,7 @@ export function TabBar() {
               <Icon>
                 <path d="M4 7h16M4 12h16M4 17h10" />
               </Icon>
-              Lainnya
+              {t.more}
             </button>
           </li>
         </ul>
@@ -136,18 +144,18 @@ export function TabBar() {
 
       <dialog
         ref={sheet}
-        aria-label="Menu lainnya"
+        aria-label={t.sheet}
         onClick={(e) => e.target === e.currentTarget && close()}
         className="sheet fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-none rounded-t-[28px] bg-bg p-0 text-ink backdrop:bg-ink/40 backdrop:backdrop-blur-sm lg:hidden"
       >
         <div className="px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3">
           <div aria-hidden="true" className="mx-auto h-1.5 w-10 rounded-full bg-line" />
           <div className="mt-4 flex items-center justify-between">
-            <p className="display text-lg font-bold">Menu</p>
+            <p className="display text-lg font-bold">{t.menu}</p>
             <button
               type="button"
               onClick={close}
-              aria-label="Tutup menu"
+              aria-label={t.close}
               className="grid size-10 place-items-center rounded-full bg-surface"
             >
               <Icon>
@@ -156,7 +164,7 @@ export function TabBar() {
             </button>
           </div>
           <ul className="mt-3 divide-y divide-line">
-            {more.map((m) => (
+            {moreItems.map((m) => (
               <li key={m.href}>
                 <Link
                   href={m.href}
@@ -172,11 +180,15 @@ export function TabBar() {
               </li>
             ))}
           </ul>
-          <ButtonLink href="/contact" size="lg" variant="accent" onClick={close} className="mt-4 w-full">
-            Diskusikan Proyek
+          <div className="mt-4 flex items-center justify-between rounded-2xl bg-surface px-4 py-2">
+            <span className="text-sm font-medium">{t.language}</span>
+            <LanguageSwitch />
+          </div>
+          <ButtonLink href={lp(locale, "/contact")} size="lg" variant="accent" onClick={close} className="mt-4 w-full">
+            {ui[locale].header.cta}
           </ButtonLink>
           <p className="mt-4 text-center text-sm text-muted">
-            atau chat{" "}
+            {t.orChat}{" "}
             <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline">
               WhatsApp {site.whatsapp}
             </a>

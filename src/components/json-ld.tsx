@@ -1,4 +1,6 @@
 import { site } from "@/lib/site";
+import { lp, type Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
@@ -9,10 +11,10 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   );
 }
 
-/** BreadcrumbList untuk halaman dalam; Beranda otomatis jadi item pertama. */
-export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
+/** BreadcrumbList untuk halaman dalam; Beranda otomatis jadi item pertama. Path ditulis tanpa awalan bahasa. */
+export function Breadcrumbs({ items, locale = "id" }: { items: { name: string; path: string }[]; locale?: Locale }) {
   const base = site.url.replace(/\/$/, "");
-  const all = [{ name: "Beranda", path: "/" }, ...items];
+  const all = [{ name: ui[locale].breadcrumbHome, path: "/" }, ...items].map((it) => ({ ...it, path: lp(locale, it.path) }));
   return (
     <JsonLd
       data={{

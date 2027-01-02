@@ -4,5 +4,6 @@ export const normalizePath = (pathname: string) => (pathname === "/index" ? "/" 
 
 export const isActivePath = (pathname: string, href: string) => {
   const p = normalizePath(pathname);
-  return href === "/" ? p === "/" : p === href || p.startsWith(`${href}/`);
+  // Beranda ("/" atau "/en") hanya aktif bila persis sama, bukan untuk semua halaman di bawahnya.
+  return href === "/" || href === "/en" ? p === href : p === href || p.startsWith(`${href}/`);
 };

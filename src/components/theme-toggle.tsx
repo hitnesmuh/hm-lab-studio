@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useUi } from "@/i18n/client";
 
 type Theme = "light" | "dark";
 const STORAGE_KEY = "theme";
@@ -20,6 +21,7 @@ const getTheme = (): Theme => (document.documentElement.dataset.theme === "dark"
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getTheme, () => "light" as Theme);
   const dark = theme === "dark";
+  const label = useUi().theme.dark;
 
   const toggle = () => {
     const next: Theme = dark ? "light" : "dark";
@@ -36,7 +38,7 @@ export function ThemeToggle() {
       type="button"
       role="switch"
       aria-checked={dark}
-      aria-label="Mode gelap"
+      aria-label={label}
       onClick={toggle}
       className="relative h-[30px] w-14 shrink-0 rounded-full border border-line bg-bg transition-colors"
     >
