@@ -8,6 +8,7 @@ import Link from "next/link";
 import { ButtonLink, HeroCover, ProjectCard, TwoTone, container } from "@/components/page-sections";
 import { Breadcrumbs, JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
+import { getTestimonialFor } from "@/lib/content/testimonials";
 import { caseStudyDescription, caseStudySchema, caseStudyTitle, pageMetadata } from "@/lib/seo";
 
 /** "A", "A dan B", "A, B, dan C". */
@@ -41,6 +42,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
     .slice(0, 3)
     .map(({ o }) => o);
 
+  const testimonial = getTestimonialFor(c.slug);
   const results = c.results.filter((r) => !`${r.label}${r.value}`.includes("[TBD"));
   const sections = [
     { id: "tantangan", title: "Tantangan", body: c.challenge },
@@ -195,6 +197,23 @@ export default async function CaseStudyPage({ params }: PageProps<"/works/[slug]
             ))}
           </dl>
         </Reveal>
+        )}
+
+        {testimonial && (
+          <Reveal as="section" aria-labelledby="kata-klien">
+            <h2 id="kata-klien" className="display text-3xl font-bold md:text-5xl md:leading-[1.5]">
+              <TwoTone title="Kata" accent="Klien" />
+            </h2>
+            <figure className="mt-6 rounded-[20px] bg-ink p-6 text-on-ink md:p-10">
+              <span aria-hidden="true" className="display text-5xl leading-none font-bold text-accent">
+                &ldquo;
+              </span>
+              <blockquote className="mt-2 max-w-4xl text-lg leading-relaxed md:text-2xl">
+                <p>{testimonial.quote}</p>
+              </blockquote>
+              <figcaption className="mt-6 text-sm font-bold md:text-base">{testimonial.client}</figcaption>
+            </figure>
+          </Reveal>
         )}
 
         {relatedWorks.length > 0 && (

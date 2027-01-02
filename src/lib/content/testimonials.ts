@@ -7,3 +7,7 @@ const isPublished = (t: Testimonial): t is PublishedTestimonial =>
 
 /** Hanya testimoni yang sudah disetujui klien (ada tanggal persetujuan YYYY-MM-DD). */
 export const getApprovedTestimonials = (list: Testimonial[] = testimonials) => list.filter(isPublished);
+
+/** Testimoni yang disetujui untuk satu studi kasus (hanya proyek yang dirujuk langsung). */
+export const getTestimonialFor = (caseStudy: string, list: Testimonial[] = testimonials) =>
+  getApprovedTestimonials(list).find((t) => t.caseStudy === caseStudy);

@@ -25,3 +25,16 @@ describe("testimonials", () => {
     }
   });
 });
+
+describe("getTestimonialFor", () => {
+  it("hanya mengembalikan testimoni yang disetujui untuk studi kasus yang sama", async () => {
+    const { getTestimonialFor } = await import("./testimonials");
+    const list = [
+      { client: "X", caseStudy: "a", quote: "Q", approved: "2027-01-01" },
+      { client: "X", caseStudy: "b", quote: "Q" },
+    ];
+    expect(getTestimonialFor("a", list)?.caseStudy).toBe("a");
+    expect(getTestimonialFor("b", list)).toBeUndefined();
+    expect(getTestimonialFor("c", list)).toBeUndefined();
+  });
+});
