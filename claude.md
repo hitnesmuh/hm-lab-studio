@@ -11,6 +11,7 @@ Instruksi proyek untuk Claude pada pengembangan website **Company Profile HITS D
 - **Halaman Standar:** `Home`, `About Us`, `Services/Capabilities`, `Portfolio/Case Studies`, dan `Contact/Inquiry` (serta `Blog/Insights` bila diaktifkan).
 - **Tujuan Utama:** Menyajikan profil, layanan, studi kasus, dan jalur _inquiry_ yang jelas bagi calon klien, mitra, dan talenta, sekaligus menjaga performa teknis, aksesibilitas, dan visibilitas SEO.
 - **Keputusan terkunci (2026-12-01):** Next.js 16 App Router + TypeScript, Tailwind v4 + CSS variables, animasi CSS murni (library Motion dilepas 2026-12-03 demi ukuran bundle), konten file di `src/content/` lewat `src/lib/content/`, form via Server Action + Zod + Resend, hosting Vercel, Bahasa Indonesia. Layanan: UI/UX Design, Website Development, Web App Development, Mobile Development. Visual monokrom (ink `#0A0E1A`), Montserrat + Inter. Detail lengkap di `AGENTS.md`.
+- **Multi-bahasa (2027-01-02):** Bahasa Indonesia tetap bahasa utama di URL tanpa awalan; English di `/en/...` dengan slug yang sama. Tahap 1 menerjemahkan Home, About, Services (+ detail), Works (daftar), Contact, Estimasi, FAQ; detail studi kasus, Insight, Industri, dan Bandung masih Indonesia saja (daftar di `src/i18n/config.ts`). Teks antarmuka bersama di `src/i18n/ui.ts`, teks halaman di `src/views/*`, konten English di `src/content/en/`. Halaman baru yang diterjemahkan wajib ditambahkan ke `englishRoutes`.
 - **Perintah:** `npm run dev` · `npm run build` · `npm run lint` · `npm test` (Vitest).
 
 ---
