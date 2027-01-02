@@ -59,8 +59,8 @@ const copy = {
     faqAccent: "Questions",
     faqAll: "See all questions",
     faq: servicesFaqEn,
-    industryTitle: "",
-    industryAccent: "",
+    industryTitle: "Solutions by",
+    industryAccent: "Industry",
   },
 } satisfies Record<Locale, unknown>;
 
@@ -173,16 +173,14 @@ export function ServicesView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Halaman industri baru tersedia dalam Bahasa Indonesia. */}
-      {locale === "id" && (
       <nav aria-labelledby="per-industri" className={`${container} mt-24 md:mt-[120px]`}>
         <h2 id="per-industri" className="display text-3xl font-bold md:text-5xl">
           {c.industryTitle} <span className="text-muted">{c.industryAccent}</span>
         </h2>
         <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          {getIndustries().map((ind) => (
+          {getIndustries(locale).map((ind) => (
             <li key={ind.slug}>
-              <Link href={`/industri/${ind.slug}`} className="group flex h-full flex-col gap-1 rounded-[20px] bg-surface p-6">
+              <Link href={lp(locale, `/industri/${ind.slug}`)} className="group flex h-full flex-col gap-1 rounded-[20px] bg-surface p-6">
                 <span className="font-semibold group-hover:underline">{ind.name}</span>
                 <span className="text-sm text-muted">{ind.seoTitle}</span>
               </Link>
@@ -190,7 +188,6 @@ export function ServicesView({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </nav>
-      )}
 
       <div className="mt-24 md:mt-[120px]">
         <CtaBanner locale={locale} />

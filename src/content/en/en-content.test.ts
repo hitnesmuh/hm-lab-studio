@@ -8,6 +8,8 @@ import { galleryAltsEn } from "./case-study-galleries";
 import { generalFaqEn, servicesFaqEn } from "./faq";
 import { addOnTextEn, tierTextEn } from "./pricing";
 import { getServices } from "@/lib/content";
+import { getIndustries } from "@/lib/content/industries";
+import { industriesEn } from "./industries";
 
 describe("konten English lengkap", () => {
   it("setiap studi kasus punya terjemahan lengkap dengan jumlah butir yang sama", () => {
@@ -36,6 +38,19 @@ describe("konten English lengkap", () => {
       expect(`${s.seoTitle} — HITS Digital Studio`.length, s.slug).toBeLessThanOrEqual(60);
       expect(s.seoDescription.length, s.slug).toBeGreaterThanOrEqual(120);
       expect(s.seoDescription.length, s.slug).toBeLessThanOrEqual(160);
+    }
+  });
+  it("setiap halaman industri punya terjemahan; judul ≤ 60 karakter, deskripsi 120–160", () => {
+    for (const i of getIndustries("id")) {
+      const e = industriesEn[i.slug];
+      expect(e, i.slug).toBeDefined();
+      expect(e.needs.length, i.slug).toBe(i.needs.length);
+      expect(e.solutions.length, i.slug).toBe(i.solutions.length);
+    }
+    for (const i of getIndustries("en")) {
+      expect(i.seoTitle.length, i.slug).toBeLessThanOrEqual(60);
+      expect(i.seoDescription.length, i.slug).toBeGreaterThanOrEqual(120);
+      expect(i.seoDescription.length, i.slug).toBeLessThanOrEqual(160);
     }
   });
 });
