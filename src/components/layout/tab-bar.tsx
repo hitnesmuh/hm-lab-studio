@@ -58,7 +58,7 @@ const tabs = [
 /** Halaman yang tidak punya tab sendiri: ditaruh di lembar "Lainnya". `idOnly` = belum ada versi English. */
 const more = [
   { href: "/about", key: "about" },
-  { href: "/insights", key: "insights", idOnly: true },
+  { href: "/insights", key: "insights" },
   { href: "/faq", key: "faq" },
   { href: "/contact", key: "contact" },
   { href: "/bandung", key: "bandung", idOnly: true },

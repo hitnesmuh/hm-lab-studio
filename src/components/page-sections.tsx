@@ -121,7 +121,8 @@ export function HeroDark({ covers, ...text }: HeroText & { covers: string[] }) {
 }
 
 /** Cover proyek penuh lebar ala sinematik + chip meta (detail studi kasus). */
-export function HeroCover({ cover, coverAlt, meta, ...text }: HeroText & { cover?: string; coverAlt: string; meta: string[] }) {
+export function HeroCover({ cover, coverAlt, meta, locale = "id", ...text }: HeroText & { cover?: string; coverAlt: string; meta: string[]; locale?: Locale }) {
+  const card = ui[locale].card;
   return (
     <section data-theme="dark" className={`${fullBleed} bg-bg text-ink`}>
       <div className="relative">
@@ -133,12 +134,12 @@ export function HeroCover({ cover, coverAlt, meta, ...text }: HeroText & { cover
         )}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/80 to-bg/10" />
         <div className={`${container} relative flex min-h-[620px] flex-col justify-end pb-12 pt-48 md:min-h-[760px] md:pb-20`}>
-          <Link href="/works" className="rise mb-6 inline-flex w-fit items-center gap-1 text-sm text-muted hover:text-ink hover:underline">
-            ← Semua karya
+          <Link href={lp(locale, "/works")} className="rise mb-6 inline-flex w-fit items-center gap-1 text-sm text-muted hover:text-ink hover:underline">
+            {card.allWorks}
           </Link>
           <HeroHeading {...text} />
           <HeroCopy {...text} />
-          <ul className="rise mt-8 flex flex-wrap gap-2 [--d:0.3s]" aria-label="Info proyek">
+          <ul className="rise mt-8 flex flex-wrap gap-2 [--d:0.3s]" aria-label={card.projectInfo}>
             {meta.map((m) => (
               <li key={m} className="rounded-full border border-line bg-bg/60 px-3 py-1 text-xs font-medium backdrop-blur md:text-sm">{m}</li>
             ))}

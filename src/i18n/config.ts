@@ -2,8 +2,8 @@
  * Multi-bahasa: Bahasa Indonesia = bahasa utama di URL tanpa awalan (/about),
  * English di bawah /en (/en/about). Slug halaman sama di kedua bahasa.
  *
- * Tahap 1 (2027-01): halaman di `englishRoutes` punya versi Inggris. Halaman lain
- * (detail studi kasus, Insight, Industri, Bandung) masih Bahasa Indonesia saja.
+ * Tahap 1 (2027-01): halaman di `englishRoutes` punya versi Inggris. Tahap 2: detail studi kasus
+ * dan Insight. Halaman lain (Industri, Bandung) masih Bahasa Indonesia saja.
  */
 export const locales = ["id", "en"] as const;
 export type Locale = (typeof locales)[number];
@@ -16,8 +16,8 @@ export const localeMeta = {
 } as const satisfies Record<Locale, unknown>;
 
 /** Path (tanpa awalan bahasa) yang sudah punya versi Inggris. */
-export const englishRoutes = ["/", "/about", "/services", "/works", "/contact", "/estimasi", "/faq"] as const;
-const englishPrefixes = ["/services/"];
+export const englishRoutes = ["/", "/about", "/services", "/works", "/contact", "/estimasi", "/faq", "/insights"] as const;
+const englishPrefixes = ["/services/", "/works/", "/insights/"];
 
 export const hasEnglish = (path: string) =>
   (englishRoutes as readonly string[]).includes(path) || englishPrefixes.some((p) => path.startsWith(p));

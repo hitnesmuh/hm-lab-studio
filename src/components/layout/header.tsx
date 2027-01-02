@@ -19,8 +19,7 @@ export function Header() {
     { href: "/about", label: t.nav.about },
     { href: "/services", label: t.nav.services },
     { href: "/works", label: t.nav.works },
-    // Insight baru tersedia dalam Bahasa Indonesia.
-    ...(locale === "id" ? [{ href: "/insights", label: t.nav.insights }] : []),
+    { href: "/insights", label: t.nav.insights },
     { href: "/contact", label: t.nav.contact },
   ].map((i) => ({ ...i, href: lp(locale, i.href) }));
 

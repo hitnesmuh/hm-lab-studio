@@ -214,7 +214,7 @@ export function HomeHero({ studies, locale = "id" }: { studies: CaseStudy[]; loc
             )}
             {/* Mockup utama */}
             <div className="layer relative z-10 mx-auto w-full md:w-[70%] [--depth:14px]">
-              <Link href={lp(locale, `/works/${main.slug}`)} hrefLang={locale === "en" ? "id" : undefined} className="group block">
+              <Link href={lp(locale, `/works/${main.slug}`)} className="group block">
                 <div className="overflow-hidden rounded-t-[20px] border-[8px] border-b-[14px] border-[#0A0E1A] bg-[#0A0E1A] shadow-[0_40px_80px_-30px_rgb(10_14_26/0.6)] md:rounded-t-[28px] md:border-[12px] md:border-b-[20px]">
                   <Image
                     src={main.cover!}
@@ -471,7 +471,7 @@ export function HomeTestimonials({ items, locale = "id" }: { items: PublishedTes
                 <span className="block font-bold">{t.client}</span>
                 <Link
                   href={lp(locale, `/works/${t.caseStudy}`)}
-                  hrefLang={locale === "en" ? "id" : undefined}
+                 
                   className="mt-2 block font-medium underline underline-offset-4 hover:text-muted"
                 >
                   {c.testiLink}<span className="sr-only"> {t.client}</span>

@@ -22,7 +22,7 @@ export function Footer({ links }: { links: FooterLinks }) {
     { href: "/about", label: t.nav.about },
     { href: "/services", label: t.nav.services },
     { href: "/works", label: t.nav.works },
-    ...(locale === "id" ? [{ href: "/insights", label: t.nav.insights }] : []),
+    { href: "/insights", label: t.nav.insights },
     { href: "/contact", label: t.nav.contact },
     { href: "/faq", label: t.footer.faq },
     { href: "/estimasi", label: t.footer.estimate },

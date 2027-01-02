@@ -5,10 +5,11 @@ import { caseStudies } from "@/content/case-studies";
 import { caseStudyGalleries } from "@/content/case-study-galleries";
 import { servicesEn } from "@/content/en/services";
 import { caseStudiesEn } from "@/content/en/case-studies";
+import { galleryAltsEn } from "@/content/en/case-study-galleries";
 import type { Locale } from "@/i18n/config";
 import type { CaseStudy, Service, ServiceSlug } from "./types";
 
-// English: teks layanan diganti utuh; studi kasus baru judul & industri (isi detail tahap 2).
+// English: teks layanan dan studi kasus diganti dengan terjemahan; data lain (slug, cover, stack) tetap.
 const servicesByLocale: Record<Locale, Service[]> = {
   id: services,
   en: services.map((s) => ({ ...s, ...servicesEn[s.slug] })),
@@ -25,6 +26,11 @@ export const getCaseStudy = (slug: string, locale: Locale = "id") => getCaseStud
 export const getCaseStudiesByService = (slug: ServiceSlug, locale: Locale = "id") =>
   getCaseStudies(locale).filter((c) => c.services.includes(slug));
 
-export const getCaseStudyGallery = (slug: string) => caseStudyGalleries[slug] ?? [];
+export const getCaseStudyGallery = (slug: string, locale: Locale = "id") => {
+  const list = caseStudyGalleries[slug] ?? [];
+  if (locale === "id") return list;
+  const alts = galleryAltsEn[slug] ?? [];
+  return list.map((g, i) => ({ ...g, alt: alts[i] ?? g.alt }));
+};
 
 export * from "./types";
