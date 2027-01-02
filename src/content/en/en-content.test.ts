@@ -2,15 +2,26 @@ import { describe, expect, it } from "vitest";
 import { caseStudies } from "@/content/case-studies";
 import { generalFaq, servicesFaq } from "@/content/faq";
 import { tiers, addOns } from "@/content/pricing";
+import { caseStudyGalleries } from "@/content/case-study-galleries";
 import { caseStudiesEn } from "./case-studies";
+import { galleryAltsEn } from "./case-study-galleries";
 import { generalFaqEn, servicesFaqEn } from "./faq";
 import { addOnTextEn, tierTextEn } from "./pricing";
 import { getServices } from "@/lib/content";
 
 describe("konten English lengkap", () => {
-  it("setiap studi kasus punya judul & industri English", () => {
-    for (const c of caseStudies) expect(caseStudiesEn[c.slug], c.slug).toBeDefined();
+  it("setiap studi kasus punya terjemahan lengkap dengan jumlah butir yang sama", () => {
+    for (const c of caseStudies) {
+      const e = caseStudiesEn[c.slug];
+      expect(e, c.slug).toBeDefined();
+      expect(e.results.length, c.slug).toBe(c.results.length);
+      expect(e.features?.length, c.slug).toBe(c.features?.length);
+      expect(e.deliverables?.length, c.slug).toBe(c.deliverables?.length);
+    }
     expect(Object.keys(caseStudiesEn).length).toBe(caseStudies.length);
+  });
+  it("setiap gambar galeri punya alt English", () => {
+    for (const [slug, list] of Object.entries(caseStudyGalleries)) expect(galleryAltsEn[slug]?.length, slug).toBe(list.length);
   });
   it("FAQ English sama jumlahnya dengan versi Indonesia", () => {
     expect(servicesFaqEn.length).toBe(servicesFaq.length);

@@ -66,12 +66,20 @@ export function pageMetadata({
 /* Studi kasus: judul & deskripsi unik dalam batas panjang SERP.        */
 /* ------------------------------------------------------------------ */
 
-const serviceNames = (c: CaseStudy) => c.services.map((s) => getService(s)?.name ?? s);
+const serviceNames = (c: CaseStudy, locale: Locale = "id") => c.services.map((s) => getService(s, locale)?.name ?? s);
+
+const csWords = {
+  id: { by: "oleh", label: "Studi Kasus", study: "Studi kasus" },
+  en: { by: "for", label: "Case Study", study: "Case study" },
+} as const satisfies Record<Locale, unknown>;
+
+/** "Judul oleh Klien" / "Title for Client" (English: karya dibuat untuk klien). */
+export const caseStudyName = (c: CaseStudy, locale: Locale = "id") => `${c.title} ${csWords[locale].by} ${c.client}`;
 
 /** Judul ≤ 60 karakter (termasuk brand); brand dilepas hanya bila nama proyek terlalu panjang. */
-export function caseStudyTitle(c: CaseStudy): Metadata["title"] {
-  const base = `${c.title} oleh ${c.client}`;
-  const withLabel = `${base} — Studi Kasus`;
+export function caseStudyTitle(c: CaseStudy, locale: Locale = "id"): Metadata["title"] {
+  const base = caseStudyName(c, locale);
+  const withLabel = `${base} — ${csWords[locale].label}`;
   if ((withLabel + BRAND_SUFFIX).length <= TITLE_MAX) return withLabel;
   if ((base + BRAND_SUFFIX).length <= TITLE_MAX) return base;
   if (withLabel.length <= TITLE_MAX) return { absolute: withLabel };
@@ -79,18 +87,19 @@ export function caseStudyTitle(c: CaseStudy): Metadata["title"] {
 }
 
 /** Deskripsi 120–160 karakter: ringkasan proyek, dilengkapi fakta proyek bila terlalu pendek. */
-export function caseStudyDescription(c: CaseStudy): string {
+export function caseStudyDescription(c: CaseStudy, locale: Locale = "id"): string {
   const summary = c.summary.trim();
+  const w = csWords[locale];
   if (summary.length >= 120 && summary.length <= 160) return summary;
   if (summary.length > 160) return `${summary.slice(0, 157).replace(/\s+\S*$/, "")}…`;
-  const names = serviceNames(c);
+  const names = serviceNames(c, locale);
   const year = c.year && !c.year.includes("[TBD") ? `, ${c.year}` : "";
   const candidates = [
-    `${summary} Studi kasus ${names.join(" & ")} oleh ${site.name}${year}.`,
-    `${summary} Studi kasus ${names.join(" & ")} oleh ${site.name}.`,
-    `${summary} Studi kasus ${names.join(" & ")}${year}.`,
-    `${summary} Studi kasus ${c.industry}${year}.`,
-    `${summary} Studi kasus oleh ${site.name}.`,
+    `${summary} ${w.study} ${names.join(" & ")} ${locale === "en" ? "by" : "oleh"} ${site.name}${year}.`,
+    `${summary} ${w.study} ${names.join(" & ")} ${locale === "en" ? "by" : "oleh"} ${site.name}.`,
+    `${summary} ${w.study} ${names.join(" & ")}${year}.`,
+    `${summary} ${w.study} ${c.industry}${year}.`,
+    `${summary} ${w.study} ${locale === "en" ? "by" : "oleh"} ${site.name}.`,
   ];
   return candidates.find((d) => d.length >= 120 && d.length <= 160) ?? candidates.find((d) => d.length <= 160) ?? summary;
 }
@@ -171,25 +180,25 @@ export function serviceSchema(s: Service, works: CaseStudy[]) {
   };
 }
 
-export function caseStudySchema(c: CaseStudy) {
+export function caseStudySchema(c: CaseStudy, locale: Locale = "id") {
   const year = c.year && /^\d{4}$/.test(c.year) ? c.year : undefined;
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "@id": caseStudyId(c),
-    name: `${c.title} oleh ${c.client}`,
-    headline: `${c.title} oleh ${c.client}`,
-    description: caseStudyDescription(c),
-    url: absUrl(`/works/${c.slug}`),
+    "@id": locale === "id" ? caseStudyId(c) : `${absUrl(lp(locale, `/works/${c.slug}`))}#creativework`,
+    name: caseStudyName(c, locale),
+    headline: caseStudyName(c, locale),
+    description: caseStudyDescription(c, locale),
+    url: absUrl(lp(locale, `/works/${c.slug}`)),
     ...(c.cover && { image: absUrl(c.cover) }),
-    inLanguage: "id-ID",
+    inLanguage: localeMeta[locale].bcp47,
     ...(year && { dateCreated: year }),
     genre: c.categories.join(", "),
-    keywords: [...c.categories, c.industry, ...serviceNames(c)].join(", "),
+    keywords: [...c.categories, c.industry, ...serviceNames(c, locale)].join(", "),
     creator: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: c.services.map((s) => ({ "@id": serviceId({ slug: s }) })),
-    isPartOf: { "@id": `${absUrl("/works")}#collection` },
+    isPartOf: { "@id": `${absUrl(lp(locale, "/works"))}#collection` },
   };
 }
 
@@ -214,8 +223,8 @@ export function collectionSchema({ path, name, description, items, locale = "id"
 }
 
 /** BlogPosting untuk artikel /insights/[slug]; penulis & penerbit = organisasi (tanpa nama orang). */
-export function articleSchema(a: { slug: string; title: string; description: string; published: string; updated?: string; category: string }) {
-  const url = absUrl(`/insights/${a.slug}`);
+export function articleSchema(a: { slug: string; title: string; description: string; published: string; updated?: string; category: string }, locale: Locale = "id") {
+  const url = absUrl(lp(locale, `/insights/${a.slug}`));
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -225,13 +234,13 @@ export function articleSchema(a: { slug: string; title: string; description: str
     url,
     mainEntityOfPage: url,
     image: absUrl("/opengraph-image"),
-    inLanguage: "id-ID",
+    inLanguage: localeMeta[locale].bcp47,
     datePublished: a.published,
     dateModified: a.updated ?? a.published,
     articleSection: a.category,
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
-    isPartOf: { "@id": `${absUrl("/insights")}#collection` },
+    isPartOf: { "@id": `${absUrl(lp(locale, "/insights"))}#collection` },
   };
 }
 

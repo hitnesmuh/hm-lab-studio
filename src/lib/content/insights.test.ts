@@ -23,4 +23,20 @@ describe("insights", () => {
     }
     expect(site.name).toBeTruthy();
   });
+  it("versi English lengkap: struktur sama, judul & deskripsi dalam batas SERP, tanpa sisa harga Rupiah", () => {
+    const id = getInsights("id");
+    const en = getInsights("en");
+    expect(en.length).toBe(id.length);
+    for (const a of id) {
+      const e = getInsight(a.slug, "en")!;
+      expect(e.title, a.slug).not.toBe(a.title);
+      expect(e.sections.length, a.slug).toBe(a.sections.length);
+      e.sections.forEach((s, i) => expect(s.blocks.map((b) => b.type), `${a.slug} §${i}`).toEqual(a.sections[i].blocks.map((b) => b.type)));
+      expect((e.seoTitle ?? e.title).length, a.slug).toBeLessThanOrEqual(60);
+      expect(e.description.length, a.slug).toBeGreaterThanOrEqual(120);
+      expect(e.description.length, a.slug).toBeLessThanOrEqual(160);
+      expect(JSON.stringify(e.sections), a.slug).not.toMatch(/Rp\d|juta|minggu/);
+      if (a.cta) expect(e.cta?.label, a.slug).not.toBe(a.cta.label);
+    }
+  });
 });

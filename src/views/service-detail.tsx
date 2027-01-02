@@ -109,7 +109,7 @@ export function ServiceDetailView({ slug, locale }: { slug: string; locale: Loca
             )}
             {main && (
               <div className="layer absolute -bottom-2 -left-3 w-[58%] [--depth:-30px] md:-left-12">
-                <Link href={lp(locale, `/works/${main.slug}`)} hrefLang={locale === "en" ? "id" : undefined} className="float group block overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl">
+                <Link href={lp(locale, `/works/${main.slug}`)} className="float group block overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl">
                   <Image src={main.cover!} alt={card.shot(main.title, main.client)} width={1200} height={780} sizes="320px" className="block h-auto w-full" />
                   <span className="block px-3 py-2 text-xs md:text-sm">
                     <span className="text-muted">{card.caseStudy}: </span>

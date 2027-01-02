@@ -38,18 +38,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...getInsights().map((a) => ({
-      url: absUrl(`/insights/${a.slug}`),
-      lastModified: new Date(a.updated ?? a.published),
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
-    })),
-    ...getCaseStudies().map((c) => ({
-      url: absUrl(`/works/${c.slug}`),
-      lastModified: CONTENT_UPDATED,
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
-      ...(c.cover && { images: [absUrl(c.cover)] }),
-    })),
+    // Artikel & studi kasus: versi ID dan EN, masing-masing dengan hreflang.
+    ...getInsights().flatMap((a) => {
+      const path = `/insights/${a.slug}`;
+      const base = { lastModified: new Date(a.updated ?? a.published), changeFrequency: "yearly" as const, ...alternates(path) };
+      return [{ url: absUrl(path), priority: 0.6, ...base }, { url: absUrl(lp("en", path)), priority: 0.5, ...base }];
+    }),
+    ...getCaseStudies().flatMap((c) => {
+      const path = `/works/${c.slug}`;
+      const base = { lastModified: CONTENT_UPDATED, changeFrequency: "yearly" as const, ...(c.cover && { images: [absUrl(c.cover)] }), ...alternates(path) };
+      return [{ url: absUrl(path), priority: 0.6, ...base }, { url: absUrl(lp("en", path)), priority: 0.5, ...base }];
+    }),
   ];
 }

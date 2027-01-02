@@ -20,16 +20,21 @@ describe("i18n config", () => {
     expect(lp("en", "/contact?layanan=a&anggaran=b#form-inquiry")).toBe("/en/contact?layanan=a&anggaran=b#form-inquiry");
     expect(lp("en", "#nilai")).toBe("#nilai");
     // Belum ada versi English: tetap ke halaman Indonesia, tidak pernah 404.
-    expect(lp("en", "/works/kasir-tantri")).toBe("/works/kasir-tantri");
-    expect(lp("en", "/insights")).toBe("/insights");
+    expect(lp("en", "/bandung")).toBe("/bandung");
+    expect(lp("en", "/industri/kesehatan")).toBe("/industri/kesehatan");
     expect(hasEnglish("/bandung")).toBe(false);
+    // Tahap 2: detail studi kasus & Insight punya versi English.
+    expect(lp("en", "/works/kasir-tantri")).toBe("/en/works/kasir-tantri");
+    expect(lp("en", "/insights")).toBe("/en/insights");
+    expect(lp("en", "/insights/website-vs-web-app")).toBe("/en/insights/website-vs-web-app");
   });
 
   it("switchPath: ke halaman yang sama bila ada, selain itu beranda bahasa tujuan", () => {
     expect(switchPath("/about", "en")).toBe("/en/about");
     expect(switchPath("/en/about", "id")).toBe("/about");
     expect(switchPath("/en", "id")).toBe("/");
-    expect(switchPath("/insights/biaya-membuat-website-dan-aplikasi", "en")).toBe("/en");
+    expect(switchPath("/insights/biaya-membuat-website-dan-aplikasi", "en")).toBe("/en/insights/biaya-membuat-website-dan-aplikasi");
+    expect(switchPath("/bandung", "en")).toBe("/en");
   });
 
   it("menu beranda /en tidak aktif di halaman English lain", () => {

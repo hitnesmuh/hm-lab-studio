@@ -32,7 +32,7 @@ const copy = {
     heroBody: `${n} selected projects that show our expertise and results: websites, web apps, information systems, e-commerce, and mobile apps.`,
     explore: "Explore Our Work",
     discuss: "Discuss a Project",
-    note: "Full case study pages are currently available in Bahasa Indonesia.",
+    note: null as string | null,
   },
 } satisfies Record<Locale, unknown>;
 
